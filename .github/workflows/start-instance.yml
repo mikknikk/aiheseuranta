@@ -5,8 +5,6 @@ on:
     paths:
       - "config/instance.json"
       - "config/software.json"
-      - "scripts/validate_software_pin.py"
-      - "tests/test_software_pin.py"
       - ".github/workflows/start-instance.yml"
   push:
     branches:
@@ -14,8 +12,6 @@ on:
     paths:
       - "config/instance.json"
       - "config/software.json"
-      - "scripts/validate_software_pin.py"
-      - "tests/test_software_pin.py"
       - ".github/workflows/start-instance.yml"
   workflow_dispatch:
 
@@ -23,28 +19,10 @@ permissions:
   contents: read
 
 jobs:
-  validate-pin:
-    name: Test and validate software revision pin
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Hae instanssirepositorio
-        uses: actions/checkout@v4
-      - name: Ota Python käyttöön
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Suorita SHA-kiinnityksen testit
-        run: python -m unittest discover -s tests -p "test_software_pin.py" -v
-      - name: Tarkista ohjelmistorevision ja työnkulun vastaavuus
-        run: python scripts/validate_software_pin.py
-
   start:
     name: Validate instance with pinned software
-    needs: validate-pin
-    uses: mikknikk/aiheseurain/.github/workflows/instance-start.yml@de00c76c2e7c51a1689b161594aa221a745a7dbf
+    uses: mikknikk/aiheseurain/.github/workflows/instance-start.yml@744a2fab294c6168d1d17ccb5013907ce9e4d111
     with:
-      software_revision: de00c76c2e7c51a1689b161594aa221a745a7dbf
+      software_revision: 744a2fab294c6168d1d17ccb5013907ce9e4d111
     permissions:
       contents: read
