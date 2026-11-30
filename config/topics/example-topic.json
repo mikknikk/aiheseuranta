@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "example-topic",
+  "tracking_id": "9c9b8b2e-8a11-4e31-bbf5-9d8b43ed16b7",
+  "task_type": "news-report",
+  "enabled": false,
+  "profiles": [
+    "general-news"
+  ],
+  "interval": {
+    "value": 7,
+    "unit": "day"
+  },
+  "settings": {
+    "search_terms": [],
+    "content_scope": "example-only"
+  },
+  "source_registry": {
+    "repository": "instance",
+    "path": "data/sources/registry.json"
+  },
+  "source_selection": {
+    "mode": "inherit",
+    "entries": []
+  },
+  "instruction": "docs/topics/example-topic.md"
+}
