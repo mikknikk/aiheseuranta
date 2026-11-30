@@ -6,14 +6,18 @@ Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. Se
 
 - **Tämä repositorio** sisältää instanssikohtaiset määritykset ja tiedot.
 - **[Aiheseurain-ohjelmisto](https://github.com/mikknikk/aiheseurain)** sisältää yhteisen ohjelmistokoodin, skeemat, uudelleenkäytettävät työnkulut, yhteiset promptit ja käyttöliittymät.
-- Instanssi käyttää ohjelmistorepositoriossa määriteltyä täsmällistä commit-revisiota. Käytettävä revisio määritellään tiedostossa `config/software.json`.
-- Instanssin käynnistystyönkulku kutsuu ohjelmistorepon täsmälliseen commit-SHA:han kiinnitettyä uudelleenkäytettävää validointityönkulkua. Yhteinen SHA-tarkistuslogiikka ja sen testit ylläpidetään vain ohjelmistorepossa; tarkistus lukee instanssirepon omat määritystiedostot.
+- Instanssi käyttää ohjelmistorepositoriossa määriteltyä täsmällistä commit-revisiota. Käytettävä revisio määritellään tiedostossa config/software.json.
+- Instanssin käynnistystyönkulku kutsuu ohjelmistorepon täsmälliseen commit-SHA:han kiinnitettyä uudelleenkäytettävää validointityönkulkua. Yhteinen tarkistuslogiikka ja sen testit ylläpidetään vain ohjelmistorepossa; tarkistus lukee instanssirepon omat määritystiedostot.
 
 ## Käyttöönoton tila
 
-Instanssin perustietojen ja ohjelmistorevision kiinnityksen validointi on nyt toteutettu. Varsinaista aiheiden seurantaa, vastaanottoa, RSS-julkaisua, Valvomoa tai RSS-lukijaa ei ole otettu käyttöön, eikä niitä saa pitää toimivina ennen vastaavien työnkulkujen ja tarkistusten toteutusta ja testausta.
+Instanssin perustietojen ja ohjelmistorevision kiinnityksen validointi on toteutettu. Vaiheen 3 määritysmalli on lisätty esimerkkiaineistona: tehtävätyypit, profiilit, yksi käytöstä poistettu esimerkkiaihe, yksi käytöstä poistettu ylläpitotehtävä sekä yhteisen lähderekisterin tyhjä perusrakenne.
 
-Instanssirepon GitHub-metatieto ilmoittaa 30.11.2026 `has_pages: false` ja `homepage: null`; Pages-julkaisu on siten tällä hetkellä pois käytöstä. Aiempi Pages-build ja -deploy -ajo 46488816879 valmistui onnistuneesti ennen nykyisen asetustilan tarkistusta. Uutta Pages-julkaisua ei oteta käyttöön ennen kuin erikseen muodostetun ja validoidun julkisen aineiston julkaisuketju on toteutettu.
+**Yhtään varsinaista seurantaa tai ylläpitotehtävää ei ole aktivoitu.** Esimerkkiaiheen ja ylläpitotehtävän enabled-arvo on false. Lähderekisteri on tarkoituksella tyhjä, koska käyttäjän hyväksymiä lähdejoukkoja ei ole vielä määritelty. Esimerkkien suoritusvälejä tai paikkamerkkitietoja ei tule tulkita käyttöön hyväksytyiksi asetuksiksi.
+
+Varsinaista tehtäväpyyntöjen muodostusta, ajastusta, raportintuotantoa, vastaanottoa, RSS-julkaisua, Valvomoa tai RSS-lukijaa ei ole otettu käyttöön. Niitä ei saa pitää toimivina ennen vastaavien työnkulkujen ja tarkistusten toteutusta ja testausta.
+
+Instanssirepon Pages-julkaisu on pois käytöstä (has_pages: false, homepage: null, tarkistettu 30.11.2026). Uutta Pages-julkaisua ei oteta käyttöön ennen kuin erikseen muodostetun ja validoidun julkisen aineiston julkaisuketju on toteutettu.
 
 ## Tietoturva ja julkisuus
 
@@ -21,11 +25,15 @@ Tämä repositorio on julkinen. Älä koskaan tallenna tänne salasanoja, API-av
 
 ## Hakemistorakenne
 
-- `.github/workflows/`: instanssin käynnistys- ja validointityönkulku.
-- `config/`: instanssin perustiedot ja ohjelmistokiinnitys sekä myöhemmin aiheet, profiilit ja tehtävätyypit.
-- `docs/`: instanssin toimintaa ja tietorakenteita kuvaava dokumentaatio.
-- `data/`: myöhemmin tehtäväpyynnöt, seurantatila, lähderekisteri, ajot, tapahtumat ja toimitukset.
-- `feeds/`: hyväksytyt RSS-syötteet aihe- ja tehtävätyyppikohtaisesti.
-- `site/`: myöhemmin erikseen muodostettavat Pages-sivuston julkaistavat tiedostot; niitä ei vielä ole. GitHubin repositoriometatiedon mukaan Pages on tällä hetkellä pois käytöstä (`has_pages: false`, `homepage: null`, tarkistettu 30.11.2026).
+- .github/workflows/: instanssin käynnistys- ja validointityönkulku.
+- config/instance.json ja config/software.json: instanssin perustiedot ja ohjelmistokiinnitys.
+- config/task-types/: esimerkinomaiset tehtävätyyppimääritykset.
+- config/profiles/: uudelleenkäytettävät esimerkkiprofiilit.
+- config/topics/: käytöstä poistettu esimerkkiaihe ja seurattavan yhdistelmän pysyvä tracking_id.
+- config/maintenance-tasks/: käytöstä poistettu ylläpitotehtävän esimerkki.
+- data/sources/registry.json: yhteinen lähderekisteri; tällä hetkellä tyhjä.
+- docs/: instanssin toimintaa, tehtävätyyppejä, profiileja, aiheita, ylläpitotehtäviä ja lähderekisteriä kuvaava dokumentaatio.
+- feeds/: myöhemmin hyväksytyt RSS-syötteet aihe- ja tehtävätyyppikohtaisesti.
+- site/: myöhemmin erikseen muodostettavat Pages-sivuston julkaistavat tiedostot.
 
 Tyhjät hakemistot luodaan vasta, kun niihin lisätään ensimmäiset varsinaiset tiedostot. Rakenteen tarkempi kuvaus on dokumentissa [docs/rakenne.md](docs/rakenne.md).
