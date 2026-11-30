@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "maintenance_task_id": "debd8b95-6f9c-4c39-8f20-8c4f4e3e3a9d",
+  "maintenance_type_id": "integrity-review",
+  "description": "ESIMERKKI: instanssin rakenteen ja määritysviittausten tarkistus.",
+  "enabled": false,
+  "scope": {
+    "kind": "instance",
+    "targets": []
+  },
+  "trigger": {
+    "mode": "manual",
+    "requester_id": "example-only"
+  },
+  "settings": {
+    "activity_level": "advisory",
+    "allowed_actions": []
+  },
+  "instruction": "docs/maintenance/integrity-review.md"
+}
