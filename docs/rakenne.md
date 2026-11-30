@@ -39,7 +39,7 @@ Sisältää instanssin pysyvän tunnisteen ja perustiedot:
 - `timezone`: instanssin IANA-aikavyöhyke.
 - `visibility`: repositorion todellinen näkyvyys, joka tarkistetaan GitHub API:sta. Arvo on metatietoa eikä muuta GitHub-asetusta.
 
-Tiedosto validoidaan ohjelmistorepon skeemalla `schemas/definitions/instance.schema.json`. Instanssi ei ylläpidä skeemasta omaa kopiota. Uudelleenkäytettävä työnkulku hakee skeeman täsmälleen `config/software.json)-tiedoston ohjelmistorevisiosta.
+Tiedosto validoidaan ohjelmistorepon skeemalla `schemas/definitions/instance.schema.json`. Instanssi ei ylläpidä skeemasta omaa kopiota. Uudelleenkäytettävä työnkulku hakee skeeman täsmälleen `config/software.json`-tiedoston ohjelmistorevisiosta.
 
 ### `config/software.json`
 
@@ -48,17 +48,17 @@ Määrittää yhteisen Aiheseurain-ohjelmiston käytettävän revision:
 - `schema_version`: tiedoston rakenteen version tunniste.
 - `software_repository`: yhteisen ohjelmistorepositorion tunniste.
 - `software_revision`: täsmällinen 40-merkkinen, pienaakkosin esitetty Git-commit-SHA.
-- `update_policy`: ensimmäisessä versiossa `manual), eli ohjelmistorevisio päivitetään hallitulla muutoksella.
+- `update_policy`: ensimmäisessä versiossa `manual`,  eli ohjelmistorevisio päivitetään hallitulla muutoksella.
 
-Tiedoston `software_revision` on ohjelmistorevision kanoninen määritys. Käynnistystyönkulun `uses)-viittauksen SHA-osan ja uudelleenkäytettävän työnkulun `software_revision)-syötteen on oltava täsmälleen sama arvo. Skripti `scripts/validate_software_pin.py` tarkistaa ohjelmistorepositorion, työnkulun polun, SHA:n ja syötteen. Puuttuva, virheellinen tai ristiriitainen arvo epäonnistuttaa tarkistuksen.
+Tiedoston `software_revision` on ohjelmistorevision kanoninen määritys. Käynnistystyönkulun `uses`-viittauksen SHA-osan ja uudelleenkäytettävän työnkulun `software_revision`-syötteen on oltava täsmälleen sama arvo. Skripti `scripts/validate_software_pin.py` tarkistaa ohjelmistorepositorion, työnkulun polun, SHA:n ja syötteen. Puuttuva, virheellinen tai ristiriitainen arvo epäonnistuttaa tarkistuksen.
 
-Ohjelmistorevision päivitys tehdään yhtenä muutoksena: `config/software.json), työnkulun `uses)-viittaus ja `software_revision)-syöte päivitetään samaan aikaan. Ohjelmistorevision päivityksen jälkeen testit ja validointi suoritetaan uudelleen.
+Ohjelmistorevision päivitys tehdään yhtenä muutoksena: `config/software.json`,  työnkulun `uses`-viittaus ja `software_revision`-syöte päivitetään samaan aikaan. Ohjelmistorevision päivityksen jälkeen testit ja validointi suoritetaan uudelleen.
 
 ## Käynnistys ja validointi
 
-`.github/workflows/start-instance.yml` käynnistyy, kun perustietoja, ohjelmistokiinnitystä tai käynnistystarkistusta muuttava pull request avataan tai kun vastaava muutos yhdistetään `main)-haaraan. Työnkulun voi käynnistää myös manuaalisesti. Se suorittaa ensin ohjelmistokiinnityksen testit ja staattisen SHA-tarkistuksen. Vasta niiden onnistuttua se kutsuu ohjelmistorepon uudelleenkäytettävää `workflow_call)-työnkulkua.
+`.github/workflows/start-instance.yml` käynnistyy, kun perustietoja, ohjelmistokiinnitystä tai käynnistystarkistusta muuttava pull request avataan tai kun vastaava muutos yhdistetään `main`-haaraan. Työnkulun voi käynnistää myös manuaalisesti. Se suorittaa ensin ohjelmistokiinnityksen testit ja staattisen SHA-tarkistuksen. Vasta niiden onnistuttua se kutsuu ohjelmistorepon uudelleenkäytettävää `workflow_call`-työnkulkua.
 
-Uudelleenkäytettävä työnkulku validoi instanssin perustiedot, tarkistaa IANA-aikavyöhykkeen ja vertaa repositorio- sekä näkyvyystiedot GitHub API:n todelliseen tilaan. Molemmat työnkulut käyttävät vain `contents: read)-oikeutta. Käynnistys ei muuta GitHubin asetuksia eikä julkaise instanssin aineistoja.
+Uudelleenkäytettävä työnkulku validoi instanssin perustiedot, tarkistaa IANA-aikavyöhykkeen ja vertaa repositorio- sekä näkyvyystiedot GitHub API:n todelliseen tilaan. Molemmat työnkulut käyttävät vain `contents: read`-oikeutta. Käynnistys ei muuta GitHubin asetuksia eikä julkaise instanssin aineistoja.
 
 ## Pages-julkaisun tila
 
