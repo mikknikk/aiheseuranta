@@ -5,7 +5,8 @@
   "task_type": "news-report",
   "enabled": false,
   "profiles": [
-    "general-news"
+    "general-news",
+    "regional-context"
   ],
   "interval": {
     "value": 7,
