@@ -10,13 +10,20 @@ Instanssin perustaminen on aloitettu. Alla erotetaan nykyiset tiedostot myöhemm
 
 ```text
 aiheseuranta/
+├── .github/
+│   └── workflows/
+│       └── start-instance.yml
 ├── README.md
 ├── SECURITY.md
 ├── config/
 │   ├── instance.json
 │   └── software.json
-└── docs/
-    └── rakenne.md
+├── docs/
+│   └── rakenne.md
+├── scripts/
+│   └── validate_software_pin.py
+└── tests/
+    └── test_software_pin.py
 ```
 
 ## Määritystiedostot
@@ -26,11 +33,13 @@ aiheseuranta/
 Sisältää instanssin pysyvän tunnisteen ja perustiedot:
 
 - `schema_version`: tiedoston rakenteen version tunniste.
-- `instance_id`: instanssin pysyvä UUID. Se ei muutu repositorion nimen tai Git-revision muuttuessa.
+- `instance_id`: instanssin pysyvä UUIDv4. Se ei muutu repositorion nimen tai Git-revision muuttuessa.
 - `name`: instanssin näyttönimi.
 - `repository`: GitHub-repositorion omistaja/nimi.
-- `timezone`: instanssin aikavyöhyke.
-- `visibility`: repositorion näkyvyys.
+- `timezone`: instanssin IANA-aikavyöhyke.
+- `visibility`: repositorion todellinen näkyvyys, joka tarkistetaan GitHub API:sta. Arvo on metatietoa eikä muuta GitHub-asetusta.
+
+Tiedosto validoidaan ohjelmistorepon skeemalla `schemas/definitions/instance.schema.json`. Instanssi ei ylläpidä skeemasta omaa kopiota. Uudelleenkäytettävä työnkulku hakee skeeman täsmälleen `config/software.json)-tiedoston ohjelmistorevisiosta.
 
 ### `config/software.json`
 
@@ -38,12 +47,22 @@ Määrittää yhteisen Aiheseurain-ohjelmiston käytettävän revision:
 
 - `schema_version`: tiedoston rakenteen version tunniste.
 - `software_repository`: yhteisen ohjelmistorepositorion tunniste.
-- `software_revision`: täsmällinen 40-merkkinen Git-commit-SHA.
-- `update_policy`: ensimmäisessä versiossa `manual`, eli ohjelmistorevisio päivitetään hallitulla muutoksella.
+- `software_revision`: täsmällinen 40-merkkinen, pienaakkosin esitetty Git-commit-SHA.
+- `update_policy`: ensimmäisessä versiossa `manual), eli ohjelmistorevisio päivitetään hallitulla muutoksella.
 
-Tiedoston `software_revision` on ohjelmistorevision kanoninen määritys. Kun instanssin käynnistystyönkulku lisätään, sen staattisen GitHub Actions `uses`-viittauksen on käytettävä täsmälleen samaa SHA:ta. Instanssin CI tarkistaa näiden arvojen vastaavuuden. Ohjelmistorevision päivityksessä JSON-arvo ja työnkulun viittaus muutetaan yhdessä.
+Tiedoston `software_revision` on ohjelmistorevision kanoninen määritys. Käynnistystyönkulun `uses)-viittauksen SHA-osan ja uudelleenkäytettävän työnkulun `software_revision)-syötteen on oltava täsmälleen sama arvo. Skripti `scripts/validate_software_pin.py` tarkistaa ohjelmistorepositorion, työnkulun polun, SHA:n ja syötteen. Puuttuva, virheellinen tai ristiriitainen arvo epäonnistuttaa tarkistuksen.
 
-Tällä hetkellä ohjelmistorevision SHA on kiinnitetty, mutta instanssissa ei vielä ole käynnistystyönkulkua. Ohjelmistorepositoriossa ei vielä ole instanssin käyttöön tarkoitettua uudelleenkäytettävää käynnistystyönkulkua. Siksi automaatiota ei ole aktivoitu.
+Ohjelmistorevision päivitys tehdään yhtenä muutoksena: `config/software.json), työnkulun `uses)-viittaus ja `software_revision)-syöte päivitetään samaan aikaan. Ohjelmistorevision päivityksen jälkeen testit ja validointi suoritetaan uudelleen.
+
+## Käynnistys ja validointi
+
+`.github/workflows/start-instance.yml` käynnistyy, kun perustietoja, ohjelmistokiinnitystä tai käynnistystarkistusta muuttava pull request avataan tai kun vastaava muutos yhdistetään `main)-haaraan. Työnkulun voi käynnistää myös manuaalisesti. Se suorittaa ensin ohjelmistokiinnityksen testit ja staattisen SHA-tarkistuksen. Vasta niiden onnistuttua se kutsuu ohjelmistorepon uudelleenkäytettävää `workflow_call)-työnkulkua.
+
+Uudelleenkäytettävä työnkulku validoi instanssin perustiedot, tarkistaa IANA-aikavyöhykkeen ja vertaa repositorio- sekä näkyvyystiedot GitHub API:n todelliseen tilaan. Molemmat työnkulut käyttävät vain `contents: read)-oikeutta. Käynnistys ei muuta GitHubin asetuksia eikä julkaise instanssin aineistoja.
+
+## Pages-julkaisun tila
+
+Instanssin GitHub Pages on poistettu käytöstä. Käynnistys- ja validointityönkulku ei ota Pagesia käyttöön. Tuleva julkaisu toteutetaan erikseen muodostetusta ja validoidusta julkisesta aineistosta; koko instanssirepositoriota ei julkaista.
 
 ## Myöhemmin lisättävät rakenteet
 
@@ -55,7 +74,7 @@ Seuraavat hakemistot luodaan vasta, kun niiden sisältö ja skeemat toteutetaan:
 - `docs/topics/`: aihekohtaiset ohjeet.
 - `data/`: tehtäväpyynnöt, seurantatila, lähderekisteri, lähde-ehdotukset, ajot, tapahtumat ja toimitukset.
 - `feeds/{topic_id}/{task_type_id}.xml`: erilliset RSS-syötteet kullekin aihe- ja tehtävätyyppiyhdistelmälle.
-- `site/`: Pages-sivuston julkaistavat tiedostot.
+- `site/`: erikseen muodostettavan Pages-sivuston julkaistavat tiedostot.
 
 Hakemistorakenne ei itsessään määritä tietomuotoja. Varsinaiset tiedostot lisätään vasta, kun niitä vastaavat ohjelmistorepon skeemat ja validoinnit ovat käytettävissä.
 
