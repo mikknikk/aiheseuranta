@@ -7,7 +7,7 @@ Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. Se
 - **Tämä repositorio** sisältää instanssikohtaiset määritykset ja tiedot.
 - **[Aiheseurain-ohjelmisto](https://github.com/mikknikk/aiheseurain)** sisältää yhteisen ohjelmistokoodin, skeemat, uudelleenkäytettävät työnkulut, yhteiset promptit ja käyttöliittymät.
 - Instanssi käyttää ohjelmistorepositoriossa määriteltyä täsmällistä commit-revisiota. Käytettävä revisio määritellään tiedostossa `config/software.json`.
-- Instanssin käynnistystyönkulku kutsuu ohjelmistorepon uudelleenkäytettävää validointityönkulkua; ohjelmistorevision SHA, kutsun syöte ja `uses`-viittaus tarkistetaan CI:ssä.
+- Instanssin käynnistystyönkulku kutsuu ohjelmistorepon täsmälliseen commit-SHA:han kiinnitettyä uudelleenkäytettävää validointityönkulkua. Yhteinen SHA-tarkistuslogiikka ja sen testit ylläpidetään vain ohjelmistorepossa; tarkistus lukee instanssirepon omat määritystiedostot.
 
 ## Käyttöönoton tila
 
