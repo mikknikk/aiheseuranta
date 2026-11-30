@@ -3,15 +3,19 @@ name: Start Aiheseurain instance
 on:
   pull_request:
     paths:
-      - "config/instance.json"
-      - "config/software.json"
+      - "config/**"
+      - "data/**"
+      - "docs/**"
+      - "README.md"
       - ".github/workflows/start-instance.yml"
   push:
     branches:
       - main
     paths:
-      - "config/instance.json"
-      - "config/software.json"
+      - "config/**"
+      - "data/**"
+      - "docs/**"
+      - "README.md"
       - ".github/workflows/start-instance.yml"
   workflow_dispatch:
 
@@ -21,8 +25,8 @@ permissions:
 jobs:
   start:
     name: Validate instance with pinned software
-    uses: mikknikk/aiheseurain/.github/workflows/instance-start.yml@744a2fab294c6168d1d17ccb5013907ce9e4d111
+    uses: mikknikk/aiheseurain/.github/workflows/instance-start.yml@4ddd2f6b32af9962bb0b66078fad236bc03b4666
     with:
-      software_revision: 744a2fab294c6168d1d17ccb5013907ce9e4d111
+      software_revision: 4ddd2f6b32af9962bb0b66078fad236bc03b4666
     permissions:
       contents: read
