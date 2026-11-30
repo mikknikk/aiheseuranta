@@ -48,11 +48,11 @@ Määrittää yhteisen Aiheseurain-ohjelmiston käytettävän revision:
 - `schema_version`: tiedoston rakenteen version tunniste.
 - `software_repository`: yhteisen ohjelmistorepositorion tunniste.
 - `software_revision`: täsmällinen 40-merkkinen, pienaakkosin esitetty Git-commit-SHA.
-- `update_policy`: ensimmäisessä versiossa `manual`,  eli ohjelmistorevisio päivitetään hallitulla muutoksella.
+- `update_policy`: ensimmäisessä versiossa `manual`, eli ohjelmistorevisio päivitetään hallitulla muutoksella.
 
 Tiedoston `software_revision` on ohjelmistorevision kanoninen määritys. Käynnistystyönkulun `uses`-viittauksen SHA-osan ja uudelleenkäytettävän työnkulun `software_revision`-syötteen on oltava täsmälleen sama arvo. Skripti `scripts/validate_software_pin.py` tarkistaa ohjelmistorepositorion, työnkulun polun, SHA:n ja syötteen. Puuttuva, virheellinen tai ristiriitainen arvo epäonnistuttaa tarkistuksen.
 
-Ohjelmistorevision päivitys tehdään yhtenä muutoksena: `config/software.json`,  työnkulun `uses`-viittaus ja `software_revision`-syöte päivitetään samaan aikaan. Ohjelmistorevision päivityksen jälkeen testit ja validointi suoritetaan uudelleen.
+Ohjelmistorevision päivitys tehdään yhtenä muutoksena: `config/software.json`, työnkulun `uses`-viittaus ja `software_revision`-syöte päivitetään samaan aikaan. Ohjelmistorevision päivityksen jälkeen testit ja validointi suoritetaan uudelleen.
 
 ## Käynnistys ja validointi
 
@@ -62,7 +62,7 @@ Uudelleenkäytettävä työnkulku validoi instanssin perustiedot, tarkistaa IANA
 
 ## Pages-julkaisun tila
 
-Instanssin GitHub Pages on poistettu käytöstä. Käynnistys- ja validointityönkulku ei ota Pagesia käyttöön. Tuleva julkaisu toteutetaan erikseen muodostetusta ja validoidusta julkisesta aineistosta; koko instanssirepositoriota ei julkaista.
+Käynnistys- ja validointityönkulku ei ota Pagesia käyttöön. Koko instanssirepositoriota ei julkaista. Pages-asetuksen todellinen tila tarkistetaan erikseen ennen vaiheen 2 hyväksyntää. Mahdollinen tuleva julkaisu toteutetaan erikseen muodostetusta ja validoidusta julkisesta aineistosta.
 
 ## Myöhemmin lisättävät rakenteet
 
