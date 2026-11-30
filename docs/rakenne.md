@@ -18,12 +18,8 @@ aiheseuranta/
 ├── config/
 │   ├── instance.json
 │   └── software.json
-├── docs/
-│   └── rakenne.md
-├── scripts/
-│   └── validate_software_pin.py
-└── tests/
-    └── test_software_pin.py
+└── docs/
+    └── rakenne.md
 ```
 
 ## Määritystiedostot
