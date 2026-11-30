@@ -4,7 +4,7 @@
   "description": "ESIMERKKI: yleinen tapahtumien seurannan tehtävätyyppi. Määritys ei aktivoi seurantaa.",
   "config_schema": {
     "repository": "software",
-    "path": "schemas/definitions/task-type-config/event-monitor.schema.json"
+    "path": "schemas/configuration/task-type-config/event-monitor.schema.json"
   },
   "defaults": {
     "source_discovery": {

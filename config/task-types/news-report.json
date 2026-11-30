@@ -4,7 +4,7 @@
   "description": "ESIMERKKI: yleinen uutisraportin tehtävätyyppi. Määritys ei aktivoi seurantaa.",
   "config_schema": {
     "repository": "software",
-    "path": "schemas/definitions/task-type-config/news-report.schema.json"
+    "path": "schemas/configuration/task-type-config/news-report.schema.json"
   },
   "defaults": {
     "source_discovery": {
