@@ -2,84 +2,93 @@
 
 ## Tarkoitus ja rajaus
 
-`mikknikk/aiheseuranta` on yhden käyttäjän Aiheseurain-instanssi. Ohjelmiston yhteinen toteutus pidetään repositoriossa `mikknikk/aiheseurain`; tämä repositorio sisältää vain instanssikohtaiset määritykset ja tiedot.
+mikknikk/aiheseuranta on yhden käyttäjän Aiheseurain-instanssi. Ohjelmiston yhteinen toteutus pidetään repositoriossa mikknikk/aiheseurain; tämä repositorio sisältää vain instanssikohtaiset määritykset ja tiedot.
 
-Instanssin perustaminen on aloitettu. Alla erotetaan nykyiset tiedostot myöhemmin lisättävistä rakenteista, jotta suunniteltua toiminnallisuutta ei tulkita jo toteutetuksi.
+Vaiheen 3 määritysmalli on lisätty. Määritykset ovat vielä esimerkkejä: seurantoja tai ylläpitotehtäviä ei ole aktivoitu. JSON Schema -skeemat ja yleinen skeemavalidointi toteutetaan vaiheessa 4. Tässä vaiheessa ohjelmistorepon yhteinen tarkistus tarkistaa JSON-tiedostojen perusrakenteen, tunnisteet ja viittaukset.
 
 ## Nykyinen rakenne
 
-```text
-aiheseuranta/
-├── .github/
-│   └── workflows/
-│       └── start-instance.yml
-├── README.md
-├── SECURITY.md
-├── config/
-│   ├── instance.json
-│   └── software.json
-└── docs/
-    └── rakenne.md
-```
+- .github/workflows/start-instance.yml: instanssin käynnistys- ja validointityönkulku.
+- config/instance.json ja config/software.json: instanssin perustiedot ja ohjelmistokiinnitys.
+- config/task-types/: tehtävätyyppien esimerkkimääritykset.
+- config/profiles/: uudelleenkäytettävät profiilit.
+- config/topics/: käytöstä poistettu esimerkkiaihe.
+- config/maintenance-tasks/: käytöstä poistettu ylläpitotehtävän esimerkki.
+- data/sources/registry.json: yhteinen lähderekisteri.
+- docs/task-types/, docs/profiles/, docs/topics/, docs/maintenance/ ja docs/sources/: määrityksiä vastaavat Markdown-ohjeet.
 
-## Määritystiedostot
+## Tehtävätyypit
 
-### `config/instance.json`
+config/task-types/{id}.json sisältää tehtävätyypin pysyvän id-tunnisteen, kuvauksen, ohjelmistorepon tulevan asetusskeeman viitteen, oletukset, ylikirjoitettavat JSON Pointer -polut, käsittely- ja raportointivaatimukset, oletuslähteet, pakolliset lähde–kanava-parit ja Markdown-ohjeviittauksen.
 
-Sisältää instanssin pysyvän tunnisteen ja perustiedot:
+Oletusarvot ovat määritystiedostossa, eivät skeemassa. Yleistä aikavyöhykettä, tunnisteita, revisioita tai tehtäväpyynnön rakenteellisia kenttiä ei voi ylikirjoittaa. Oletuslähteet ja pakolliset lähde–kanava-parit ovat nyt tyhjiä. Lähdehaku ja rekisteriin lisääminen ovat esimerkeissä pois käytöstä.
 
-- `schema_version`: tiedoston rakenteen version tunniste.
-- `instance_id`: instanssin pysyvä UUIDv4. Se ei muutu repositorion nimen tai Git-revision muuttuessa.
-- `name`: instanssin näyttönimi.
-- `repository`: GitHub-repositorion omistaja/nimi.
-- `timezone`: instanssin IANA-aikavyöhyke.
-- `visibility`: repositorion todellinen näkyvyys, joka tarkistetaan GitHub API:sta. Arvo on metatietoa eikä muuta GitHub-asetusta.
+Tehtävätyyppikohtainen asetusskeema sijaitsee yhteisessä ohjelmistorepossa. Vaiheessa 3 määritykset viittaavat suunniteltuun skeemapolkuun; itse skeema lisätään vaiheessa 4.
 
-Tiedosto validoidaan ohjelmistorepon skeemalla `schemas/definitions/instance.schema.json`. Instanssi ei ylläpidä skeemasta omaa kopiota. Uudelleenkäytettävä työnkulku hakee skeeman täsmälleen `config/software.json`-tiedoston ohjelmistorevisiosta.
+## Määritysprofiilit
 
-### `config/software.json`
+config/profiles/{id}.json sisältää pysyvän profiilitunnisteen, täsmälleen yhden tehtävätyypin, kuvauksen, asetukset ja Markdown-ohjeviittauksen.
 
-Määrittää yhteisen Aiheseurain-ohjelmiston käytettävän revision:
+Profiilit eivät peri toisiaan. Yksi aihe voi käyttää useita saman tehtävätyypin profiileja; järjestys säilyy aihekohtaisessa määrityksessä. Myöhempi profiili korvaa aiemman saman asetuksen arvon. Profiili ei voi muuttaa järjestelmätason asetuksia tai lisätä tehtävätyypin tuntemattomia asetuksia.
 
-- `schema_version`: tiedoston rakenteen version tunniste.
-- `software_repository`: yhteisen ohjelmistorepositorion tunniste.
-- `software_revision`: täsmällinen 40-merkkinen, pienaakkosin esitetty Git-commit-SHA.
-- `update_policy`: ensimmäisessä versiossa `manual`, eli ohjelmistorevisio päivitetään hallitulla muutoksella.
+## Aihekohtaiset seurattavat yhdistelmät
 
-Tiedoston `software_revision` on ohjelmistorevision kanoninen määritys. Käynnistystyönkulun `uses`-viittauksen SHA-osan ja uudelleenkäytettävän työnkulun `software_revision`-syötteen on oltava täsmälleen sama arvo. Ohjelmistorepon uudelleenkäytettävä työnkulku suorittaa yhteisen tarkistusskriptin ohjelmistorepon kiinnitetystä revisiosta. Tarkistus lukee tämän instanssirepon JSON-määrityksen ja käynnistystyönkulun sekä varmistaa myös, että käynnissä olevan uudelleenkäytettävän työnkulun revisio vastaa JSON-määritystä. Tarkistuslogiikka ja sen testit sijaitsevat yksinomaan ohjelmistorepossa.
+config/topics/{topic_id}.json yksilöi aiheen ja seurattavan yhdistelmän:
 
-Ohjelmistorevision päivitys tehdään yhtenä muutoksena: `config/software.json`, työnkulun `uses`-viittaus ja `software_revision`-syöte päivitetään samaan aikaan. Ohjelmistorevision päivityksen jälkeen testit ja validointi suoritetaan uudelleen.
+- topic_id yksilöi aiheen.
+- tracking_id on pysyvä, instanssin sisällä yksilöllinen UUIDv4-tunniste yhdistelmälle.
+- task_type viittaa olemassa olevaan tehtävätyyppiin.
+- profiles on järjestetty luettelo saman tehtävätyypin profiileista.
+- enabled määrää, onko yhdistelmä käytössä.
+- interval sisältää yhdistelmäkohtaisen suoritusvälin. Tarkka skeema ja yksiköiden lopullinen validointi täsmennetään vaiheessa 4.
+- source_registry viittaa yhteiseen lähderekisteriin.
+- source_selection määrittää lähteiden inherit-, extend- tai replace-valinnan.
+- settings sisältää aihekohtaiset ylikirjoitukset.
+- instruction viittaa Markdown-ohjeeseen.
+
+Esimerkkiaihe on pois käytöstä (enabled: false). Sen tunnisteita tai seitsemän päivän esimerkkiväliä ei tule tulkita hyväksytyksi tuotantoasetukseksi. Aihetta ei aktivoida automaattisesti.
+
+## Ylläpitotehtävät
+
+config/maintenance-tasks/{id}.json sisältää pysyvän UUIDv4-maintenance_task_id-tunnisteen, slug-muotoisen maintenance_type_id-tunnisteen, eksplisiittisen laajuuden, käynnistystavan, asetukset ja Markdown-ohjeviittauksen.
+
+Käynnistystavat ovat scheduled (aikataulun tunniste ja todennettava erääntymishetki), event (tapahtuman tunniste) ja manual (pyytäjän tunniste). Käynnistystapa ei laajenna toimintaoikeuksia. A20:n toimintatasot ovat advisory, preparatory ja bounded_autonomous. Oletuksena käytetään neuvovaa tai valmistelevaa tasoa. Rajattu itsenäinen toiminta edellyttää täsmällistä allowlistiä ja onnistuneita pakollisia deterministisiä tarkistuksia. Esimerkin taso on neuvova, allowlist on tyhjä ja tehtävä on pois käytöstä.
+
+## Yhteinen lähderekisteri
+
+data/sources/registry.json sisältää schema_version- ja sources-kentät. Lähteen perustiedot ja sisältökanavat ylläpidetään yhdessä paikassa. Lähdetunnisteet ovat pysyviä ja yksilöllisiä; kanavatunnisteet ovat globaalisti yksilöllisiä.
+
+Rekisteri on tällä hetkellä tyhjä. Lähteitä ei lisätä ennen kuin niiden soveltuvuus ja kanavat on tarkistettu ja hyväksytty. Lähteen luotettavuusluokitus kuvaa lähteen yleistä käyttökelpoisuutta, ei yksittäisen väitteen oikeellisuutta. Katso [lähderekisterin ohje](sources/registry.md).
 
 ## Käynnistys ja validointi
 
-`.github/workflows/start-instance.yml` käynnistyy, kun perustietoja, ohjelmistokiinnitystä tai käynnistystarkistusta muuttava pull request avataan tai kun vastaava muutos yhdistetään `main`-haaraan. Työnkulun voi käynnistää myös manuaalisesti. Se kutsuu ohjelmistorepon täsmälliseen commit-SHA:han kiinnitettyä uudelleenkäytettävää `workflow_call`-työnkulkua. Yhteinen työnkulku suorittaa SHA-tarkistuksen ja sen testit ennen instanssin perustietojen validointia.
+.github/workflows/start-instance.yml käynnistyy määritysten ja niiden ohjeiden muutoksista sekä manuaalisesti. Se kutsuu ohjelmistorepon täsmälliseen commit-SHA:han kiinnitettyä uudelleenkäytettävää työnkulkua.
 
-Uudelleenkäytettävä työnkulku validoi instanssin perustiedot, tarkistaa IANA-aikavyöhykkeen ja vertaa repositorio- sekä näkyvyystiedot GitHub API:n todelliseen tilaan. Molemmat työnkulut käyttävät vain `contents: read`-oikeutta. Käynnistys ei muuta GitHubin asetuksia eikä julkaise instanssin aineistoja.
+Ohjelmistorepon yhteinen työnkulku tarkistaa ohjelmistokiinnityksen ja instanssin perustiedot sekä suorittaa vaiheen 3 määritysten eheyden tarkistuksen. Tarkistus varmistaa tunnisteiden yksilöllisyyden, tehtävätyyppi- ja profiiliviittaukset, lähde–kanava-parit, ohjetiedostojen olemassaolon ja esimerkkien pois käytöstä olemisen. Yleinen JSON Schema -validointi toteutetaan vaiheessa 4.
 
 ## Pages-julkaisun tila
 
-GitHubin repositoriometatieto ilmoittaa 30.11.2026 `has_pages: false` ja `homepage: null`; Pages-julkaisu on siten tällä hetkellä pois käytöstä. Aiempi Pages-build ja -deploy -ajo 46488816879 valmistui onnistuneesti ennen nykyisen asetustilan tarkistusta. Käynnistys- ja validointityönkulku ei ota Pagesia käyttöön eikä määritä julkaistavaa aineistoa.
+GitHub Pages on pois käytöstä (has_pages: false, homepage: null, tarkistettu 30.11.2026). Käynnistys- ja validointityönkulku ei ota Pagesia käyttöön eikä määritä julkaistavaa aineistoa.
 
 Pages-julkaisua ei oteta uudelleen käyttöön ennen kuin suunnitelman mukainen erikseen muodostetun ja validoidun julkisen aineiston julkaisuketju on toteutettu. Koko instanssirepositoriota tai sen luottamuksellisia tietoja ei saa julkaista.
 
 ## Myöhemmin lisättävät rakenteet
 
-Seuraavat hakemistot luodaan vasta, kun niiden sisältö ja skeemat toteutetaan:
+Seuraavat hakemistot luodaan vasta, kun niiden sisältö toteutetaan:
 
-- `config/task-types/`: tehtävätyyppien määritykset.
-- `config/profiles/`: uudelleenkäytettävät profiilit.
-- `config/topics/`: seurattavien aiheiden ja aihe–profiili–tehtävätyyppi-yhdistelmien määritykset.
-- `docs/topics/`: aihekohtaiset ohjeet.
-- `data/`: tehtäväpyynnöt, seurantatila, lähderekisteri, lähde-ehdotukset, ajot, tapahtumat ja toimitukset.
-- `feeds/{topic_id}/{task_type_id}.xml`: erilliset RSS-syötteet kullekin aihe- ja tehtävätyyppiyhdistelmälle.
-- `site/`: erikseen muodostettavan Pages-sivuston julkaistavat tiedostot.
+- data/: tehtäväpyynnöt, seurantatila, lähde-ehdotukset, ajot, tapahtumat ja toimitukset.
+- feeds/{topic_id}/{task_type_id}.xml: erilliset RSS-syötteet kullekin aihe- ja tehtävätyyppiyhdistelmälle.
+- site/: erikseen muodostettavan Pages-sivuston julkaistavat tiedostot.
 
-Hakemistorakenne ei itsessään määritä tietomuotoja. Varsinaiset tiedostot lisätään vasta, kun niitä vastaavat ohjelmistorepon skeemat ja validoinnit ovat käytettävissä.
+Vaiheen 4 JSON Schema -skeemat ja yleinen validointikerros ylläpidetään ohjelmistorepossa; instanssirepo ei sisällä yhteisiä skeemoja tai yhteisiä testejä.
 
 ## Tunnisteiden ja revisioiden erottelu
 
-- `instance_id` yksilöi instanssin pysyvästi.
-- `software_revision` yksilöi ajossa käytettävän yhteisen ohjelmiston commitin.
-- `instance_revision` yksilöi ajossa käytetyn instanssirepositorion commitin.
+- instance_id yksilöi instanssin pysyvästi.
+- topic_id yksilöi aiheen.
+- tracking_id yksilöi seurattavan aihe–profiili–tehtävätyyppi-yhdistelmän.
+- maintenance_task_id yksilöi pysyvän ylläpitotehtävän.
+- software_revision yksilöi ajossa käytettävän yhteisen ohjelmiston commitin.
+- instance_revision yksilöi ajossa käytetyn instanssirepositorion commitin.
 
 Näitä tunnisteita ei saa käyttää toistensa sijasta. Ajokohtaiset revisiot tallennetaan myöhemmin tehtäväpyyntöön ja ajohistoriaan.
