@@ -13,7 +13,7 @@ Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. Se
 
 Instanssin perustietojen ja ohjelmistorevision kiinnityksen validointi on nyt toteutettu. Varsinaista aiheiden seurantaa, vastaanottoa, RSS-julkaisua, Valvomoa tai RSS-lukijaa ei ole otettu käyttöön, eikä niitä saa pitää toimivina ennen vastaavien työnkulkujen ja tarkistusten toteutusta ja testausta.
 
-Instanssin koko repositoriota ei julkaista Pages-sivustona. Käynnistystyönkulku ei ota Pages-julkaisua käyttöön. Pages-asetuksen todellinen tila varmistetaan erikseen ennen vaiheen 2 hyväksyntää.
+Tavoitteena on, ettei koko instanssirepositoriota julkaista Pages-sivustona. Käynnistystyönkulku ei ota Pages-julkaisua käyttöön. GitHubin repositoriometadata ilmoittaa tällä hetkellä `has_pages: true`, joten Pages-asetuksen ja todellisen julkaistavan sisällön tila on vielä tarkistettava erikseen ennen vaiheen 2 hyväksyntää.
 
 ## Tietoturva ja julkisuus
 
