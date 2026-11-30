@@ -23,8 +23,6 @@ Tämä repositorio on julkinen. Älä koskaan tallenna tänne salasanoja, API-av
 
 - `.github/workflows/`: instanssin käynnistys- ja validointityönkulku.
 - `config/`: instanssin perustiedot ja ohjelmistokiinnitys sekä myöhemmin aiheet, profiilit ja tehtävätyypit.
-- `scripts/`: instanssin ohjelmistorevision kiinnityksen tarkistus.
-- `tests/`: ohjelmistorevision kiinnityksen testit.
 - `docs/`: instanssin toimintaa ja tietorakenteita kuvaava dokumentaatio.
 - `data/`: myöhemmin tehtäväpyynnöt, seurantatila, lähderekisteri, ajot, tapahtumat ja toimitukset.
 - `feeds/`: hyväksytyt RSS-syötteet aihe- ja tehtävätyyppikohtaisesti.
