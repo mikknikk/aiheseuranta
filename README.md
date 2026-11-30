@@ -28,6 +28,6 @@ Tämä repositorio on julkinen. Älä koskaan tallenna tänne salasanoja, API-av
 - `docs/`: instanssin toimintaa ja tietorakenteita kuvaava dokumentaatio.
 - `data/`: myöhemmin tehtäväpyynnöt, seurantatila, lähderekisteri, ajot, tapahtumat ja toimitukset.
 - `feeds/`: hyväksytyt RSS-syötteet aihe- ja tehtävätyyppikohtaisesti.
-- `site/`: myöhemmin erikseen muodostettavat Pages-sivuston julkaistavat tiedostot; niitä ei vielä ole eikä Pages ole käytössä.
+- `site/`: myöhemmin erikseen muodostettavat Pages-sivuston julkaistavat tiedostot; niitä ei vielä ole. GitHubin repositoriometadata ilmoittaa tällä hetkellä `has_pages: true`, joten Pages-asetuksen poistamista ja julkaisutilan tarkistamista ei ole vielä vahvistettu.
 
 Tyhjät hakemistot luodaan vasta, kun niihin lisätään ensimmäiset varsinaiset tiedostot. Rakenteen tarkempi kuvaus on dokumentissa [docs/rakenne.md](docs/rakenne.md).
