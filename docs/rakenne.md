@@ -62,9 +62,9 @@ Uudelleenkäytettävä työnkulku validoi instanssin perustiedot, tarkistaa IANA
 
 ## Pages-julkaisun tila
 
-Käynnistys- ja validointityönkulku ei ota Pagesia käyttöön eikä määritä julkaistavaa aineistoa. GitHubin repositoriometadata ilmoittaa tällä hetkellä `has_pages: true`, joten Pages-asetuksen poistamista ei ole vahvistettu. Tämän vuoksi ei pidä väittää, että Pages olisi poissa käytöstä tai että koko instanssirepositorion julkaiseminen olisi varmasti estetty.
+GitHubin repositoriometatieto ilmoittaa 30.11.2026 `has_pages: false` ja `homepage: null`; Pages-julkaisu on siten tällä hetkellä pois käytöstä. Aiempi Pages-build ja -deploy -ajo 46488816879 valmistui onnistuneesti ennen nykyisen asetustilan tarkistusta. Käynnistys- ja validointityönkulku ei ota Pagesia käyttöön eikä määritä julkaistavaa aineistoa.
 
-Vaiheen 2 hyväksymiskatselmoinnissa tarkistetaan erikseen Pages-asetuksen tila, julkaisuhaara tai muu julkaisulähde sekä se, mitä sisältöä Pages todella tarjoilee. Koko instanssirepositoriota tai sen luottamuksellisia tietoja ei saa julkaista. Mahdollinen tuleva julkaisu toteutetaan vain erikseen muodostetusta ja validoidusta julkisesta aineistosta.
+Pages-julkaisua ei oteta uudelleen käyttöön ennen kuin suunnitelman mukainen erikseen muodostetun ja validoidun julkisen aineiston julkaisuketju on toteutettu. Koko instanssirepositoriota tai sen luottamuksellisia tietoja ei saa julkaista.
 
 ## Myöhemmin lisättävät rakenteet
 
