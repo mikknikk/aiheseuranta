@@ -62,7 +62,9 @@ Uudelleenkäytettävä työnkulku validoi instanssin perustiedot, tarkistaa IANA
 
 ## Pages-julkaisun tila
 
-Käynnistys- ja validointityönkulku ei ota Pagesia käyttöön. Koko instanssirepositoriota ei julkaista. Pages-asetuksen todellinen tila tarkistetaan erikseen ennen vaiheen 2 hyväksyntää. Mahdollinen tuleva julkaisu toteutetaan erikseen muodostetusta ja validoidusta julkisesta aineistosta.
+Käynnistys- ja validointityönkulku ei ota Pagesia käyttöön eikä määritä julkaistavaa aineistoa. GitHubin repositoriometadata ilmoittaa tällä hetkellä `has_pages: true`, joten Pages-asetuksen poistamista ei ole vahvistettu. Tämän vuoksi ei pidä väittää, että Pages olisi poissa käytöstä tai että koko instanssirepositorion julkaiseminen olisi varmasti estetty.
+
+Vaiheen 2 hyväksymiskatselmoinnissa tarkistetaan erikseen Pages-asetuksen tila, julkaisuhaara tai muu julkaisulähde sekä se, mitä sisältöä Pages todella tarjoilee. Koko instanssirepositoriota tai sen luottamuksellisia tietoja ei saa julkaista. Mahdollinen tuleva julkaisu toteutetaan vain erikseen muodostetusta ja validoidusta julkisesta aineistosta.
 
 ## Myöhemmin lisättävät rakenteet
 
