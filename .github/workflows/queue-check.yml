@@ -2,7 +2,7 @@ name: Check Aiheseurain task queue
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "3,18,33,48 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,9 +16,9 @@ concurrency:
 jobs:
   queue:
     name: Select next eligible task
-    uses: mikknikk/aiheseurain/.github/workflows/queue-instance.yml@0a173d5aec2b5b0f2d10925e8d8217d8c449f596
+    uses: mikknikk/aiheseurain/.github/workflows/queue-instance.yml@0a173d5aec2b5b0f8f2f1ef451cb03c4adee4fd
     with:
-      software_revision: 0a173d5aec2b5b0f2d10925e8d8217d8c449f596
+      software_revision: 0a173d5aec2b5b0f8f2f1ef451cb03c4adee4fd
       trigger_type: ${{ github.event_name == 'schedule' && 'scheduled' || 'manual' }}
     permissions:
       contents: write
