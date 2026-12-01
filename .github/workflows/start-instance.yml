@@ -8,6 +8,7 @@ on:
       - "docs/**"
       - "README.md"
       - ".github/workflows/start-instance.yml"
+      - ".github/workflows/queue-check.yml"
   push:
     branches:
       - main
@@ -17,6 +18,7 @@ on:
       - "docs/**"
       - "README.md"
       - ".github/workflows/start-instance.yml"
+      - ".github/workflows/queue-check.yml"
   workflow_dispatch:
 
 permissions:
@@ -25,8 +27,8 @@ permissions:
 jobs:
   start:
     name: Validate instance with pinned software
-    uses: mikknikk/aiheseurain/.github/workflows/instance-start.yml@30945c286e7cf9e65ca98b82ec935d7040ee995d
+    uses: mikknikk/aiheseurain/.github/workflows/instance-start.yml@e7f0255efd751e86ffb18b591e93acdff79021ff
     with:
-      software_revision: 30945c286e7cf9e65ca98b82ec935d7040ee995d
+      software_revision: e7f0255efd751e86ffb18b591e93acdff79021ff
     permissions:
       contents: read
