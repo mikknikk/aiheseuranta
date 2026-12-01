@@ -6,7 +6,7 @@ mikknikk/aiheseuranta on yhden käyttäjän Aiheseurain-instanssi. Ohjelmiston y
 
 Vaiheiden 3–5 määritysmalli, yhteiset skeemat ja tehtäväpyynnön validointi on lisätty. Määritykset ovat vielä esimerkkejä: seurantoja tai ylläpitotehtäviä ei ole aktivoitu. Instanssissa ei ole aktiivista tehtäväpyyntöä.
 
-## Nykyinen rakenne
+## Yleiskäyttöisyyden tavoite ja nykyinen sopimusraja\n\nYhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokumentti](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md) määrittelee tavoitteen: aihe, tehtävätyyppi, suoritustapa, tulosaineisto ja julkaisu ovat toisistaan riippumattomia käsitteitä. Instanssi voi myöhemmin sisältää myös kertaluonteisia tutkimus- ja sisällöntuotantotehtäviä sekä muita julkaisuformaatteja kuin RSS.\n\nNykyinen instanssin määritysmalli ja ohjelmiston tietosopimukset eivät vielä toteuta tätä tavoitetta kokonaan. Nykyiset `tracking`- ja `maintenance`-tehtäväluokat, tehtäväpyyntö, toimitusmetatiedot ja RSS-syöterakenne kuvaavat nykyistä toteutusvaihetta. Niitä ei laajenneta epämuodollisesti eikä kertaluonteista sisällöntuotantoa mallinneta ylläpitotehtävänä. Uudet instanssimääritykset otetaan käyttöön vasta, kun yhteisen ohjelmiston vastaavat versioidut skeemat, validointi, vastaanotto ja julkaisuketju ovat valmiit.\n\n## Nykyinen rakenne
 
 - .github/workflows/start-instance.yml: instanssin käynnistys- ja validointityönkulku.
 - config/instance.json ja config/software.json: instanssin perustiedot ja ohjelmistokiinnitys.
@@ -20,7 +20,7 @@ Vaiheiden 3–5 määritysmalli, yhteiset skeemat ja tehtäväpyynnön validoint
 
 ## Tehtävätyypit
 
-config/task-types/{id}.json sisältää tehtävätyypin pysyvän id-tunnisteen, kuvauksen, ohjelmistorepon tulevan asetusskeeman viitteen, oletukset, ylikirjoitettavat JSON Pointer -polut, käsittely- ja raportointivaatimukset, oletuslähteet, pakolliset lähde–kanava-parit ja Markdown-ohjeviittauksen.
+config/task-types/{id}.json sisältää nykyisessä sopimusversiossa tehtävätyypin pysyvän id-tunnisteen, kuvauksen, ohjelmistorepon asetusskeeman viitteen, oletukset, ylikirjoitettavat JSON Pointer -polut, käsittely- ja raportointivaatimukset, oletuslähteet, pakolliset lähde–kanava-parit ja Markdown-ohjeviittauksen. Yleiskäyttöisessä tavoitemallissa tehtävätyyppi ei lukitse julkaisumuotoa; tämä edellyttää myöhempää skeemalaajennusta.
 
 Oletusarvot ovat määritystiedostossa, eivät skeemassa. Yleistä aikavyöhykettä, tunnisteita, revisioita tai tehtäväpyynnön rakenteellisia kenttiä ei voi ylikirjoittaa. Oletuslähteet ja pakolliset lähde–kanava-parit ovat nyt tyhjiä. Lähdehaku ja rekisteriin lisääminen ovat esimerkeissä pois käytöstä.
 
@@ -85,7 +85,7 @@ Seuraavat hakemistot luodaan vasta, kun niiden sisältö toteutetaan:
 
 - data/: `tehtava.json` on aktiivisen tehtäväpyynnön ainoa lähde; muut tila-, ajo-, tapahtuma- ja toimitusaineistot lisätään myöhemmissä vaiheissa omien tietosopimustensa mukaisesti.
 - feeds/{topic_id}/{task_type_id}.xml: erilliset RSS-syötteet kullekin aihe- ja tehtävätyyppiyhdistelmälle.
-- site/: erikseen muodostettavan Pages-sivuston julkaistavat tiedostot.
+- site/: erikseen muodostettavan Pages-sivuston julkaistavat tiedostot.\n- Tulosaineistojen ja muiden julkaisujen mahdolliset hakemistot ja polut määritellään yleisen toimitus- ja julkaisusopimuksen yhteydessä; niitä ei lukita ennen skeemojen ja tietoturvarajojen suunnittelua.
 
 Vaiheiden 4–5 JSON Schema -skeemat, yleinen rakenteellinen validointi ja tehtäväpyynnön toiminnallinen validointi ylläpidetään ohjelmistorepossa; instanssirepo ei sisällä yhteisiä skeemoja tai yhteisiä testejä.
 
