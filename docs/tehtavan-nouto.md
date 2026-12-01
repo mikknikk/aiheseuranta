@@ -17,6 +17,6 @@ Noutaja lukee tehtäväpyynnön `software_revision`- ja `instance_revision`-arvo
 
 Tracking-tehtävän RSS-historia haetaan erikseen `history.repository`-, `history.path`- ja `history.revision`-arvojen perusteella. RSS-sisältöä ei kopioida tehtäväpyyntöön.
 
-## Rajaus tässä vaiheessa
+## Yleiskäyttöisyyden tavoite\n\nTuleva tehtäväpyyntösopimus erottaa tehtävän aiheen, tehtävätyypin, suoritustavan, syöteaineistot ja julkaisut. Se tukee myös kertaluonteista sisällöntuotantoa, jossa raportointijakso tai aiempi RSS-historia ei välttämättä ole tarpeen. Nykyinen nouto-ohje ja nykyinen tehtäväpyyntöskeema eivät vielä toteuta tätä laajennusta. Kun sopimus muuttuu, nouto-ohje päivitetään samassa toteutuskokonaisuudessa; noutaja ei saa päätellä puuttuvia kenttiä tai käsitellä nykyistä tehtäväpyyntöä uuden sopimuksen mukaisena. Katso [yleiskäyttöisen tiedonkeruun ja julkaisemisen tavoite](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md).\n\n## Rajaus tässä vaiheessa
 
 Tämä ohje ei vielä toteuta noutajaa, tehtävien muodostusta, varaamista, jonotusta, määräaikojen hallintaa tai raportintuottajan käynnistystä. Näiden toteutus kuuluu myöhempiin vaiheisiin. Instanssissa ei ole tällä hetkellä aktiivista tehtävää, eikä tämä ohje muuta ajastuksia tai automaatioita.
