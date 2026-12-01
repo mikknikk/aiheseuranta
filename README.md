@@ -2,7 +2,11 @@
 
 Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. Se sisältää tämän instanssin aiheet, profiilit, tehtävätyypit, lähderekisterin, seurannan tilan, ajotiedot, toimitukset ja julkaisut. Yleiskäyttöisen tiedonkeruun tavoite ei rajoita instanssia uutisiin, tapahtumiin tai RSS:ään; nykyiset määritykset ja sopimukset ovat kuitenkin vielä kehitysvaiheen tracking-/maintenance- ja RSS-esimerkkejä.
 
-## Yleiskäyttöisyyden tavoite\n\nYhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokumentti](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md) määrittelee tavoitteen. Aihe, tehtävätyyppi, suoritustapa, tulosaineisto ja julkaisu erotetaan toisistaan. Tämä instanssirepo ei vielä sisällä uusia tulos- tai julkaisusopimuksia; nykyinen RSS- ja tehtäväpyyntörakenne säilyy käytössä, kunnes yhteisen ohjelmiston versioidut skeema- ja validointimuutokset toteutetaan.\n\n## Repositorion vastuuraja
+## Yleiskäyttöisyyden tavoite
+
+Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokumentti](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md) määrittelee tavoitteen. Aihe, tehtävätyyppi, suoritustapa, tulosaineisto ja julkaisu erotetaan toisistaan. Tämä instanssirepo ei vielä sisällä uusia tulos- tai julkaisusopimuksia; nykyinen RSS- ja tehtäväpyyntörakenne säilyy käytössä, kunnes yhteisen ohjelmiston versioidut skeema- ja validointimuutokset toteutetaan.
+
+## Repositorion vastuuraja
 
 - **Tämä repositorio** sisältää instanssikohtaiset määritykset ja tiedot.
 - **[Aiheseurain-ohjelmisto](https://github.com/mikknikk/aiheseurain)** sisältää yhteisen ohjelmistokoodin, skeemat, uudelleenkäytettävät työnkulut, yhteiset promptit ja käyttöliittymät.
@@ -34,7 +38,8 @@ Tämä repositorio on julkinen. Älä koskaan tallenna tänne salasanoja, API-av
 - data/sources/registry.json: yhteinen lähderekisteri; tällä hetkellä tyhjä.
 - data/tehtava.json: ainoa sallittu aktiivisen tehtäväpyynnön tiedosto; sitä ei ole luotu, koska aktiivista tehtävää ei ole.
 - docs/: instanssin toimintaa, tehtävätyyppejä, profiileja, aiheita, ylläpitotehtäviä, tehtävän noutoa ja lähderekisteriä kuvaava dokumentaatio.
-- feeds/: nykyisen toteutusmallin RSS-syötteet aihe- ja tehtävätyyppikohtaisesti; RSS ei ole yleiskäyttöisen tavoitemallin ainoa julkaisumuoto.\n- Muiden tulosaineistojen ja julkaisujen hakemisto- ja tiedostorakenne määritellään vasta yleisen toimitus- ja julkaisusopimuksen toteutuksen yhteydessä.
+- feeds/: nykyisen toteutusmallin RSS-syötteet aihe- ja tehtävätyyppikohtaisesti; RSS ei ole yleiskäyttöisen tavoitemallin ainoa julkaisumuoto.
+- Muiden tulosaineistojen ja julkaisujen hakemisto- ja tiedostorakenne määritellään vasta yleisen toimitus- ja julkaisusopimuksen toteutuksen yhteydessä.
 - site/: myöhemmin erikseen muodostettavat Pages-sivuston julkaistavat tiedostot.
 
 Tyhjät hakemistot luodaan vasta, kun niihin lisätään ensimmäiset varsinaiset tiedostot. Rakenteen tarkempi kuvaus on dokumentissa [docs/rakenne.md](docs/rakenne.md).
