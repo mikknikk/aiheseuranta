@@ -1,0 +1,1 @@
+{"schema_version":"1.0.0","check_id":"2c0fb397-dffa-47fe-b751-7c6e8430d793","trigger":"manual","observed_at":"2026-12-01T13:06:34+02:00","status":"success","result":"empty_queue","software_revision":"0a173d5aec2b5b0f2d10925e8d8217d8c449f596","instance_revision":"9477e05c2fc4156d56eed3720635e3f325a1c990","gap_detected":false,"workflow_run_id":"46633139934"}
