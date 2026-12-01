@@ -27,8 +27,8 @@ permissions:
 jobs:
   start:
     name: Validate instance with pinned software
-    uses: mikknikk/aiheseurain/.github/workflows/instance-start.yml@8f7f3c8e320c125cc041db4929877e324aec5227
+    uses: mikknikk/aiheseurain/.github/workflows/instance-start.yml@919fd8f2300a4c6cadebc4362d932cebefe61eb7
     with:
-      software_revision: 8f7f3c8e320c125cc041db4929877e324aec5227
+      software_revision: 919fd8f2300a4c6cadebc4362d932cebefe61eb7
     permissions:
       contents: read
