@@ -10,7 +10,7 @@ Vaiheiden 3–5 nykyinen v1-määritysmalli on säilytetty. Sen rinnalle on lis�
 
 Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokumentti](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md) määrittelee tavoitteen: aihe, tehtävätyyppi, suoritustapa, tulosaineisto ja julkaisu ovat toisistaan riippumattomia käsitteitä. Instanssi voi myöhemmin sisältää myös erillisen `production`-tehtäväluokan kertaluonteisille tai toistuville tutkimus- ja sisällöntuotantotehtäville sekä muita julkaisuformaatteja kuin RSS.
 
-V2-määritysskeemat ja tehtäväpyynnön v2-skeema sekä niiden rakenteellinen ja toiminnallinen validointi on nyt toteutettu. Instanssin käynnistystyönkulku valitsee tehtäväpyynnön skeeman `schema_version`-arvon perusteella. Nykyinen jono muodostaa silti edelleen v1-pyyntöjä, eikä v2:n tuotantotehtävien suoritus-, vastaanotto- tai julkaisuketjua ole otettu käyttöön. Kertaluonteista sisällöntuotantoa ei mallinneta ylläpitotehtävänä.
+V2-määritysskeemat ja tehtäväpyynnön v2-skeema sekä niiden rakenteellinen ja toiminnallinen validointi on nyt toteutettu. Instanssin käynnistystyönkulku valitsee tehtäväpyynnön skeeman `schema_version`-arvon perusteella. Nykyinen jono muodostaa silti edelleen v1-pyyntöjä ja hylkää v2-pyynnön ennen v2-jonotustuen toteutusta. V2:n tuotantotehtävien suoritus-, vastaanotto- tai julkaisuketjua ei ole otettu käyttöön. Kertaluonteista sisällöntuotantoa ei mallinneta ylläpitotehtävänä.
 
 ## Nykyinen rakenne
 
@@ -78,7 +78,7 @@ Rekisteri on tällä hetkellä tyhjä. Lähteitä ei lisätä ennen kuin niiden 
 
 `data/tehtava.json` on ainoa aktiivisen tehtäväpyynnön lähde. Tiedostoa ei luoda tyhjänä eikä esimerkkitehtävää kopioida siihen: jos tiedostoa ei ole, aktiivista tehtävää ei ole. Rinnakkaisia tehtäväpyyntötiedostoja tai vaihtoehtoisia aktiivisia tehtävälähteitä ei sallita.
 
-Tehtävän nouto-ohje on erillinen Markdown-tiedosto [tehtävän nouto-ohje](tehtavan-nouto.md); se ei sisällä yksittäisen tehtävän tietoja. V1- ja v2-tehtäväpyyntöjen esimerkit sijaitsevat ohjelmistorepon skeemaesimerkeissä, eivät instanssin aktiivisen tehtävän polussa. V2-pyynnön validointi ei vielä tarkoita, että nykyinen jono voisi muodostaa tai suorittaa sen.
+Tehtävän nouto-ohje on erillinen Markdown-tiedosto [tehtävän nouto-ohje](tehtavan-nouto.md); se ei sisällä yksittäisen tehtävän tietoja. V1- ja v2-tehtäväpyyntöjen esimerkit sijaitsevat ohjelmistorepon skeemaesimerkeissä, eivät instanssin aktiivisen tehtävän polussa. V2-pyynnön validointi ei vielä tarkoita, että nykyinen jono voisi muodostaa tai suorittaa sen; jonotustyönkulku pysäyttää v2-pyynnön ennen vanhaa v1-käsittelyä.
 
 ## Käynnistys ja validointi
 
