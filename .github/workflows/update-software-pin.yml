@@ -1,0 +1,27 @@
+name: Update Aiheseurain software pin
+
+on:
+  workflow_dispatch:
+    inputs:
+      software_revision:
+        description: "Manuaalisesti valittava 40-merkkinen ohjelmistorevision commit-SHA."
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+# Estä päällekkäiset päivitysajot samassa instanssissa.
+concurrency:
+  group: aiheseurain-pin-update-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update pinned software revision
+    uses: mikknikk/aiheseurain/.github/workflows/update-instance-software-pin.yml@37522944c0184d06c42629e84b2938d2ce92d623
+    with:
+      software_revision: ${{ inputs.software_revision }}
+      updater_revision: 37522944c0184d06c42629e84b2938d2ce92d623
+    permissions:
+      contents: write
