@@ -19,5 +19,6 @@ jobs:
     uses: mikknikk/aiheseurain/.github/workflows/queue-instance.yml@47c65f4541d95961f859586010fab5b63e3e7cc1
     with:
       software_revision: 47c65f4541d95961f859586010fab5b63e3e7cc1
+      trigger_type: ${{ github.event_name == 'schedule' && 'scheduled' || 'manual' }}
     permissions:
       contents: write
