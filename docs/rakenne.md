@@ -4,7 +4,7 @@
 
 mikknikk/aiheseuranta on yhden käyttäjän Aiheseurain-instanssi. Ohjelmiston yhteinen toteutus pidetään repositoriossa mikknikk/aiheseurain; tämä repositorio sisältää vain instanssikohtaiset määritykset ja tiedot.
 
-Vaiheiden 3–5 määritysmalli, yhteiset skeemat ja tehtäväpyynnön validointi on lisätty. Määritykset ovat vielä esimerkkejä: seurantoja tai ylläpitotehtäviä ei ole aktivoitu. Instanssissa ei ole aktiivista tehtäväpyyntöä.
+Vaiheiden 3–5 nykyinen v1-määritysmalli on säilytetty. Sen rinnalle on lisätty passiiviset v2-tehtävätyypin ja aiheen sekä production-tehtävän määritysesimerkit. Mikään seuranta-, production- tai ylläpitotehtävä ei ole aktivoitu, eikä instanssissa ole aktiivista tehtäväpyyntöä.
 
 ## Yleiskäyttöisyyden tavoite ja nykyinen sopimusraja
 
@@ -19,6 +19,7 @@ Nykyinen instanssin määritysmalli ja ohjelmiston tietosopimukset eivät vielä
 - config/task-types/: tehtävätyyppien esimerkkimääritykset.
 - config/profiles/: uudelleenkäytettävät profiilit.
 - config/topics/: käytöstä poistettu esimerkkiaihe.
+- config/production-tasks/: käytöstä poistettu production-tehtävän esimerkki.
 - config/maintenance-tasks/: käytöstä poistettu ylläpitotehtävän esimerkki.
 - data/sources/registry.json: yhteinen lähderekisteri.
 - data/tehtava.json: ainoa sallittu aktiivisen tehtäväpyynnön tiedosto; puuttuminen tarkoittaa, ettei aktiivista tehtävää ole.
@@ -26,7 +27,7 @@ Nykyinen instanssin määritysmalli ja ohjelmiston tietosopimukset eivät vielä
 
 ## Tehtävätyypit
 
-config/task-types/{id}.json sisältää nykyisessä sopimusversiossa tehtävätyypin pysyvän id-tunnisteen, kuvauksen, ohjelmistorepon asetusskeeman viitteen, oletukset, ylikirjoitettavat JSON Pointer -polut, käsittely- ja raportointivaatimukset, oletuslähteet, pakolliset lähde–kanava-parit ja Markdown-ohjeviittauksen. Yleiskäyttöisessä tavoitemallissa tehtävätyyppi ei lukitse julkaisumuotoa; tämä edellyttää myöhempää skeemalaajennusta.
+config/task-types/{id}.json sisältää nykyisessä sopimusversiossa tehtävätyypin pysyvän id-tunnisteen, kuvauksen, ohjelmistorepon asetusskeeman viitteen, oletukset, ylikirjoitettavat JSON Pointer -polut, käsittely- ja raportointivaatimukset, oletuslähteet, pakolliset lähde–kanava-parit ja Markdown-ohjeviittauksen. V1-määritys säilyttää nykyisen raportointilohkon. V2-määritys poistaa julkaisumuodon tehtävätyypistä ja määrittää käsittelyn periodivaatimuksen erikseen. Production-tehtävät käyttävät v2-tehtävätyyppiä.
 
 Oletusarvot ovat määritystiedostossa, eivät skeemassa. Yleistä aikavyöhykettä, tunnisteita, revisioita tai tehtäväpyynnön rakenteellisia kenttiä ei voi ylikirjoittaa. Oletuslähteet ja pakolliset lähde–kanava-parit ovat nyt tyhjiä. Lähdehaku ja rekisteriin lisääminen ovat esimerkeissä pois käytöstä.
 
@@ -40,7 +41,7 @@ Profiilit eivät peri toisiaan. Yksi aihe voi käyttää useita saman tehtävät
 
 ## Aihekohtaiset seurattavat yhdistelmät
 
-config/topics/{topic_id}.json yksilöi aiheen ja seurattavan yhdistelmän:
+config/topics/{topic_id}.json yksilöi aiheen ja seurattavan yhdistelmän. V2-määrityksessä on lisäksi `publication_targets`-luettelo, joka voi olla tyhjä tai sisältää useita kohteita:
 
 - topic_id yksilöi aiheen.
 - tracking_id on pysyvä, instanssin sisällä yksilöllinen UUIDv4-tunniste yhdistelmälle.
@@ -54,6 +55,12 @@ config/topics/{topic_id}.json yksilöi aiheen ja seurattavan yhdistelmän:
 - instruction viittaa Markdown-ohjeeseen.
 
 Esimerkkiaihe on pois käytöstä (enabled: false). Sen tunnisteita tai seitsemän päivän esimerkkiväliä ei tule tulkita hyväksytyksi tuotantoasetukseksi. Aihetta ei aktivoida automaattisesti.
+
+## Production-tehtävät
+
+config/production-tasks/{id}.json sisältää erillisen sisällöntuotantotehtävän. Se viittaa v2-tehtävätyyppiin; aihe ja profiilit ovat valinnaisia. Määritys sisältää tehtäväkohtaiset asetukset, mahdolliset syöteaineistot, valinnaisen lähdevalinnan, julkaisukohteet, ohjeen ja suoritustavan (manual, scheduled tai event).
+
+Kertaluonteinen manuaalinen pyyntö ei edellytä pysyvää ajastusmääritystä. Esimerkin production-tehtävä on pois käytöstä, eikä tehtäväpyynnön v2-sopimusta tai production-suoritusohjausta ole vielä otettu käyttöön.
 
 ## Ylläpitotehtävät
 
