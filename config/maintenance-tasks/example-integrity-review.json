@@ -9,12 +9,33 @@
     "targets": []
   },
   "trigger": {
-    "mode": "manual",
-    "requester_id": "example-only"
+    "mode": "manual"
   },
   "settings": {
     "activity_level": "advisory",
     "allowed_actions": []
   },
-  "instruction": "docs/maintenance/integrity-review.md"
+  "instruction": "docs/maintenance/integrity-review.md",
+  "execution_policy": {
+    "task": {
+      "deadline_seconds": 86400,
+      "retry": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 60,
+        "multiplier": 2,
+        "max_delay_seconds": 3600,
+        "jitter_percent": 10
+      }
+    },
+    "receiver": {
+      "deadline_seconds": 3600,
+      "retry": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 30,
+        "multiplier": 2,
+        "max_delay_seconds": 1800,
+        "jitter_percent": 10
+      }
+    }
+  }
 }
