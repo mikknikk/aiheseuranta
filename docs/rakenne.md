@@ -8,7 +8,7 @@ Vaiheiden 3–5 määritysmalli, yhteiset skeemat ja tehtäväpyynnön validoint
 
 ## Yleiskäyttöisyyden tavoite ja nykyinen sopimusraja
 
-Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokumentti](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md) määrittelee tavoitteen: aihe, tehtävätyyppi, suoritustapa, tulosaineisto ja julkaisu ovat toisistaan riippumattomia käsitteitä. Instanssi voi myöhemmin sisältää myös kertaluonteisia tutkimus- ja sisällöntuotantotehtäviä sekä muita julkaisuformaatteja kuin RSS.
+Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokumentti](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md) määrittelee tavoitteen: aihe, tehtävätyyppi, suoritustapa, tulosaineisto ja julkaisu ovat toisistaan riippumattomia käsitteitä. Instanssi voi myöhemmin sisältää myös erillisen `production`-tehtäväluokan kertaluonteisille tai toistuville tutkimus- ja sisällöntuotantotehtäville sekä muita julkaisuformaatteja kuin RSS.
 
 Nykyinen instanssin määritysmalli ja ohjelmiston tietosopimukset eivät vielä toteuta tätä tavoitetta kokonaan. Nykyiset `tracking`- ja `maintenance`-tehtäväluokat, tehtäväpyyntö, toimitusmetatiedot ja RSS-syöterakenne kuvaavat nykyistä toteutusvaihetta. Niitä ei laajenneta epämuodollisesti eikä kertaluonteista sisällöntuotantoa mallinneta ylläpitotehtävänä. Uudet instanssimääritykset otetaan käyttöön vasta, kun yhteisen ohjelmiston vastaavat versioidut skeemat, validointi, vastaanotto ja julkaisuketju ovat valmiit.
 
