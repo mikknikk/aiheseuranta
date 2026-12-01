@@ -24,7 +24,7 @@ config/task-types/{id}.json sisältää tehtävätyypin pysyvän id-tunnisteen, 
 
 Oletusarvot ovat määritystiedostossa, eivät skeemassa. Yleistä aikavyöhykettä, tunnisteita, revisioita tai tehtäväpyynnön rakenteellisia kenttiä ei voi ylikirjoittaa. Oletuslähteet ja pakolliset lähde–kanava-parit ovat nyt tyhjiä. Lähdehaku ja rekisteriin lisääminen ovat esimerkeissä pois käytöstä.
 
-Tehtävätyyppikohtainen asetusskeema sijaitsee yhteisessä ohjelmistorepossa. Vaiheessa 3 määritykset viittaavat suunniteltuun skeemapolkuun; itse skeema lisätään vaiheessa 4.
+Tehtävätyyppikohtainen asetusskeema sijaitsee yhteisessä ohjelmistorepossa. Vaiheen 4 JSON Schema -skeemat validoivat tehtävätyyppien ja muiden instanssimääritysten rakenteen. Ohjelmistorepon toiminnallinen validointi tarkistaa lisäksi viittausten, asetusten ja tehtäväpyyntöjen keskinäisen eheyden.
 
 ## Määritysprofiilit
 
@@ -41,7 +41,7 @@ config/topics/{topic_id}.json yksilöi aiheen ja seurattavan yhdistelmän:
 - task_type viittaa olemassa olevaan tehtävätyyppiin.
 - profiles on järjestetty luettelo saman tehtävätyypin profiileista.
 - enabled määrää, onko yhdistelmä käytössä.
-- interval sisältää yhdistelmäkohtaisen suoritusvälin. Tarkka skeema ja yksiköiden lopullinen validointi täsmennetään vaiheessa 4.
+- interval sisältää yhdistelmäkohtaisen suoritusvälin. Sen rakenne ja arvot validoidaan ohjelmistorepon yhteisillä skeemoilla.
 - source_registry viittaa yhteiseen lähderekisteriin.
 - source_selection määrittää lähteiden inherit-, extend- tai replace-valinnan.
 - settings sisältää aihekohtaiset ylikirjoitukset.
@@ -87,7 +87,7 @@ Seuraavat hakemistot luodaan vasta, kun niiden sisältö toteutetaan:
 - feeds/{topic_id}/{task_type_id}.xml: erilliset RSS-syötteet kullekin aihe- ja tehtävätyyppiyhdistelmälle.
 - site/: erikseen muodostettavan Pages-sivuston julkaistavat tiedostot.
 
-Vaiheen 4 JSON Schema -skeemat ja yleinen validointikerros ylläpidetään ohjelmistorepossa; instanssirepo ei sisällä yhteisiä skeemoja tai yhteisiä testejä.
+Vaiheiden 4–5 JSON Schema -skeemat, yleinen rakenteellinen validointi ja tehtäväpyynnön toiminnallinen validointi ylläpidetään ohjelmistorepossa; instanssirepo ei sisällä yhteisiä skeemoja tai yhteisiä testejä.
 
 ## Tunnisteiden ja revisioiden erottelu
 
