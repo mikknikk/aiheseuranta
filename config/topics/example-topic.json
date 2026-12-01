@@ -24,5 +24,6 @@
     "mode": "inherit",
     "entries": []
   },
-  "instruction": "docs/topics/example-topic.md"
+  "instruction": "docs/topics/example-topic.md",
+  "initial_due_at": "2026-12-02T09:00:00+02:00"
 }
