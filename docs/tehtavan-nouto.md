@@ -8,19 +8,19 @@ Tämä ohje kuvaa myöhemmin käyttöön otettavan raportintuottajan tehtävän 
 
 - Ainoa aktiivisen tehtäväpyynnön polku on instanssirepositorion `data/tehtava.json`.
 - Jos tiedostoa ei ole, aktiivista tehtävää ei ole. Noutaja ei muodosta tehtävää itse eikä etsi vaihtoehtoista tiedostoa.
-- Tiedoston on sisällettävä yksi JSON-objekti, joka vastaa ohjelmistorepon `schemas/task/task-request.schema.json`-skeemaa.
+- Tiedoston on sisällettävä yksi JSON-objekti. `schema_version` valitsee täsmällisen skeeman: `1.0.0` käyttää `schemas/task/task-request.schema.json`-skeemaa ja `2.0.0` käyttää `schemas/task/task-request-v2.schema.json`-skeemaa. Tuntematonta versiota ei hyväksytä.
 - Tehtäväpyyntö validoidaan instanssin käynnistys- ja validointityönkulussa ennen kuin se on noudettavissa. Virheellinen tehtäväpyyntö estää validoinnin.
 
 ## Revisiot ja viittaukset
 
 Noutaja lukee tehtäväpyynnön `software_revision`- ja `instance_revision`-arvojen mukaiset repositoriot. Jokainen `inputs`-, `instructions`- ja `profiles`-viittaus sisältää lisäksi repositorion, polun ja saman repositorion muuttumattoman commit-SHA:n. Noutaja ei käytä liikkuvaa `main`-haaraa eikä päättele repositoriota pelkän polun perusteella.
 
-Tracking-tehtävän RSS-historia haetaan erikseen `history.repository`-, `history.path`- ja `history.revision`-arvojen perusteella. RSS-sisältöä ei kopioida tehtäväpyyntöön.
+V1-tracking-tehtävän RSS-historia haetaan erikseen `history.repository`-, `history.path`- ja `history.revision`-arvojen perusteella. V2:ssa yleistä `history`-kenttää ei ole; mahdollinen RSS-adapterin tila välitetään tyypitettynä `inputs`-viittauksena. RSS-sisältöä ei kopioida tehtäväpyyntöön.
 
 ## Yleiskäyttöisyyden tavoite
 
-Tuleva tehtäväpyyntösopimus erottaa tehtävän aiheen, tehtävätyypin, suoritustavan, syöteaineistot ja julkaisut. Se tukee erillistä `production`-tehtäväluokkaa kertaluonteiseen ja tarvittaessa toistuvaan sisällöntuotantoon, jossa raportointijakso tai aiempi RSS-historia ei välttämättä ole tarpeen. Production-tehtävän käynnistystapa voi olla manuaalinen, ajastettu tai tapahtumaperusteinen. Nykyinen nouto-ohje ja nykyinen tehtäväpyyntöskeema eivät vielä toteuta tätä laajennusta. Kun sopimus muuttuu, nouto-ohje päivitetään samassa toteutuskokonaisuudessa; noutaja ei saa päätellä puuttuvia kenttiä tai käsitellä nykyistä tehtäväpyyntöä uuden sopimuksen mukaisena. Katso [yleiskäyttöisen tiedonkeruun ja julkaisemisen tavoite](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md).
+Tehtäväpyynnön v2-sopimus erottaa tehtävän aiheen, tehtävätyypin, tehtäväluokan, käynnistystavan, syöteaineistot ja julkaisut. Se tukee erillistä `production`-luokkaa kertaluonteiseen ja toistuvaan sisällöntuotantoon. V2-skeema ja instanssin toiminnallinen validointi tukevat tracking-, production- ja maintenance-luokkia. Tehtäväpyynnön muodostava jono tuottaa kuitenkin toistaiseksi v1-pyyntöjä; v2-pyynnön muodostus ja production-suoritusohjaus kuuluvat myöhempään vaiheeseen. Noutaja ei saa päätellä puuttuvia kenttiä tai käsitellä v1-pyyntöä v2-sopimuksen mukaisena. Katso [yleiskäyttöisen tiedonkeruun ja julkaisemisen tavoite](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md).
 
 ## Rajaus tässä vaiheessa
 
-Tämä ohje ei vielä toteuta noutajaa, tehtävien muodostusta, varaamista, jonotusta, määräaikojen hallintaa tai raportintuottajan käynnistystä. Näiden toteutus kuuluu myöhempiin vaiheisiin. Instanssissa ei ole tällä hetkellä aktiivista tehtävää, eikä tämä ohje muuta ajastuksia tai automaatioita.
+Tämä ohje ei vielä toteuta noutajaa, v2-tehtäväpyyntöjen muodostusta, varaamista, production-jonotusta tai raportintuottajan käynnistystä. Nykyinen jono tuottaa v1-tehtäväpyyntöjä. Instanssissa ei ole tällä hetkellä aktiivista tehtävää, eikä tämä ohje muuta ajastuksia tai automaatioita.
