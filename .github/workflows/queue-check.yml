@@ -4,6 +4,15 @@ on:
   schedule:
     - cron: "3,18,33,48 * * * *"
   workflow_dispatch:
+    inputs:
+      trigger_type:
+        description: "Ajokirjaukseen tallennettava käynnistystapa"
+        required: false
+        type: choice
+        options:
+          - manual
+          - scheduled
+        default: manual
 
 permissions:
   contents: write
@@ -19,6 +28,6 @@ jobs:
     uses: mikknikk/aiheseurain/.github/workflows/queue-instance.yml@8f7f3c8e320c125cc041db4929877e324aec5227
     with:
       software_revision: 8f7f3c8e320c125cc041db4929877e324aec5227
-      trigger_type: ${{ github.event_name == 'schedule' && 'scheduled' || 'manual' }}
+      trigger_type: ${{ github.event_name == 'schedule' && 'scheduled' || (github.event.inputs.trigger_type == 'scheduled' && 'scheduled' || 'manual') }}
     permissions:
       contents: write
