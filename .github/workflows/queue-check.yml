@@ -10,7 +10,7 @@ permissions:
 
 # Jonotustyönkulkuja ei peruta kesken kirjoituksen; saman instanssin tarkistukset sarjallistetaan.
 concurrency:
-  group: aiheseurain-queue-\${{ github.repository }}
+  group: aiheseurain-queue-${{ github.repository }}
   cancel-in-progress: false
 
 jobs:
