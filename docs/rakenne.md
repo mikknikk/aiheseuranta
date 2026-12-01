@@ -99,3 +99,9 @@ Vaiheiden 4–5 JSON Schema -skeemat, yleinen rakenteellinen validointi ja teht�
 - instance_revision yksilöi ajossa käytetyn instanssirepositorion commitin.
 
 Näitä tunnisteita ei saa käyttää toistensa sijasta. Ajokohtaiset revisiot tallennetaan myöhemmin tehtäväpyyntöön ja ajohistoriaan.
+
+## Vaihtoehtoinen ulkoinen ajastus
+
+GitHub Actionsin omaa `schedule`-tapahtumaa voidaan tarvittaessa korvata ulkoisen Linux-palvelimen cron-ajastuksella. Palvelin lähettää GitHub API:n `workflow_dispatch`-pyynnön instanssin `queue-check.yml`-työnkululle; varsinainen jonotarkistus ja Aiheseuraimen käsittely pysyvät GitHub Actionsissa.
+
+Tämä on vaihtoehto, ei nykyinen käyttöönotettu toimintamalli. Siirtyminen edellyttää erillistä päätöstä, ulkoisen palvelimen ja rajatun GitHub-tokenin käyttöönottoa sekä GitHubin `schedule`-käynnistyksen poistamista käytöstä, jotta ajastuslähteet eivät käynnistä samaa työtä rinnakkain. Ohjelmistorepon [ulkoisen cron-ajastuksen ohje](https://github.com/mikknikk/aiheseurain/blob/main/docs/external-cron-trigger.md) sisältää asennettavan skriptin, ympäristötiedoston mallin, käyttöoikeudet ja crontab-esimerkin.
