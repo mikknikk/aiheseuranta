@@ -32,7 +32,8 @@ Tämä repositorio on julkinen. Älä koskaan tallenna tänne salasanoja, API-av
 - config/topics/: käytöstä poistettu esimerkkiaihe ja seurattavan yhdistelmän pysyvä tracking_id.
 - config/maintenance-tasks/: käytöstä poistettu ylläpitotehtävän esimerkki.
 - data/sources/registry.json: yhteinen lähderekisteri; tällä hetkellä tyhjä.
-- docs/: instanssin toimintaa, tehtävätyyppejä, profiileja, aiheita, ylläpitotehtäviä ja lähderekisteriä kuvaava dokumentaatio.
+- data/tehtava.json: ainoa sallittu aktiivisen tehtäväpyynnön tiedosto; sitä ei ole luotu, koska aktiivista tehtävää ei ole.
+- docs/: instanssin toimintaa, tehtävätyyppejä, profiileja, aiheita, ylläpitotehtäviä, tehtävän noutoa ja lähderekisteriä kuvaava dokumentaatio.
 - feeds/: myöhemmin hyväksytyt RSS-syötteet aihe- ja tehtävätyyppikohtaisesti.
 - site/: myöhemmin erikseen muodostettavat Pages-sivuston julkaistavat tiedostot.
 

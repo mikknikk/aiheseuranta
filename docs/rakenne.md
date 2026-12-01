@@ -4,7 +4,7 @@
 
 mikknikk/aiheseuranta on yhden käyttäjän Aiheseurain-instanssi. Ohjelmiston yhteinen toteutus pidetään repositoriossa mikknikk/aiheseurain; tämä repositorio sisältää vain instanssikohtaiset määritykset ja tiedot.
 
-Vaiheen 3 määritysmalli on lisätty. Määritykset ovat vielä esimerkkejä: seurantoja tai ylläpitotehtäviä ei ole aktivoitu. JSON Schema -skeemat ja yleinen skeemavalidointi toteutetaan vaiheessa 4. Tässä vaiheessa ohjelmistorepon yhteinen tarkistus tarkistaa JSON-tiedostojen perusrakenteen, tunnisteet ja viittaukset.
+Vaiheiden 3–5 määritysmalli, yhteiset skeemat ja tehtäväpyynnön validointi on lisätty. Määritykset ovat vielä esimerkkejä: seurantoja tai ylläpitotehtäviä ei ole aktivoitu. Instanssissa ei ole aktiivista tehtäväpyyntöä.
 
 ## Nykyinen rakenne
 
@@ -15,6 +15,7 @@ Vaiheen 3 määritysmalli on lisätty. Määritykset ovat vielä esimerkkejä: s
 - config/topics/: käytöstä poistettu esimerkkiaihe.
 - config/maintenance-tasks/: käytöstä poistettu ylläpitotehtävän esimerkki.
 - data/sources/registry.json: yhteinen lähderekisteri.
+- data/tehtava.json: ainoa sallittu aktiivisen tehtäväpyynnön tiedosto; puuttuminen tarkoittaa, ettei aktiivista tehtävää ole.
 - docs/task-types/, docs/profiles/, docs/topics/, docs/maintenance/ ja docs/sources/: määrityksiä vastaavat Markdown-ohjeet.
 
 ## Tehtävätyypit
@@ -60,11 +61,17 @@ data/sources/registry.json sisältää schema_version- ja sources-kentät. Läht
 
 Rekisteri on tällä hetkellä tyhjä. Lähteitä ei lisätä ennen kuin niiden soveltuvuus ja kanavat on tarkistettu ja hyväksytty. Lähteen luotettavuusluokitus kuvaa lähteen yleistä käyttökelpoisuutta, ei yksittäisen väitteen oikeellisuutta. Katso [lähderekisterin ohje](sources/registry.md).
 
+## Aktiivinen tehtäväpyyntö
+
+`data/tehtava.json` on ainoa aktiivisen tehtäväpyynnön lähde. Tiedostoa ei luoda tyhjänä eikä esimerkkitehtävää kopioida siihen: jos tiedostoa ei ole, aktiivista tehtävää ei ole. Rinnakkaisia tehtäväpyyntötiedostoja tai vaihtoehtoisia aktiivisia tehtävälähteitä ei sallita.
+
+Tehtävän nouto-ohje on erillinen Markdown-tiedosto [tehtävän nouto-ohje](tehtavan-nouto.md); se ei sisällä yksittäisen tehtävän tietoja. Tracking- ja maintenance-esimerkit sijaitsevat ohjelmistorepon skeemaesimerkeissä, eivät instanssin aktiivisen tehtävän polussa.
+
 ## Käynnistys ja validointi
 
 .github/workflows/start-instance.yml käynnistyy määritysten ja niiden ohjeiden muutoksista sekä manuaalisesti. Se kutsuu ohjelmistorepon täsmälliseen commit-SHA:han kiinnitettyä uudelleenkäytettävää työnkulkua.
 
-Ohjelmistorepon yhteinen työnkulku tarkistaa ohjelmistokiinnityksen ja instanssin perustiedot sekä suorittaa vaiheen 3 määritysten eheyden tarkistuksen. Tarkistus varmistaa tunnisteiden yksilöllisyyden, tehtävätyyppi- ja profiiliviittaukset, lähde–kanava-parit, ohjetiedostojen olemassaolon ja esimerkkien pois käytöstä olemisen. Yleinen JSON Schema -validointi toteutetaan vaiheessa 4.
+Ohjelmistorepon yhteinen työnkulku tarkistaa ohjelmistokiinnityksen ja instanssin perustiedot, määritysten eheyden sekä mahdollisen kanonisen tehtäväpyynnön. Jos `data/tehtava.json` on olemassa, se validoidaan ensin tehtäväpyynnön JSON Schemaa ja sen jälkeen toiminnallisia viittaus-, revisio-, aikavyöhyke- ja snapshot-sääntöjä vasten. Tehtäväpyyntöä ei tarjota raportintuottajalle, jos jokin tarkistus epäonnistuu.
 
 ## Pages-julkaisun tila
 
@@ -76,7 +83,7 @@ Pages-julkaisua ei oteta uudelleen käyttöön ennen kuin suunnitelman mukainen 
 
 Seuraavat hakemistot luodaan vasta, kun niiden sisältö toteutetaan:
 
-- data/: tehtäväpyynnöt, seurantatila, lähde-ehdotukset, ajot, tapahtumat ja toimitukset.
+- data/: `tehtava.json` on aktiivisen tehtäväpyynnön ainoa lähde; muut tila-, ajo-, tapahtuma- ja toimitusaineistot lisätään myöhemmissä vaiheissa omien tietosopimustensa mukaisesti.
 - feeds/{topic_id}/{task_type_id}.xml: erilliset RSS-syötteet kullekin aihe- ja tehtävätyyppiyhdistelmälle.
 - site/: erikseen muodostettavan Pages-sivuston julkaistavat tiedostot.
 
