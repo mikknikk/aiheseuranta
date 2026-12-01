@@ -1,6 +1,6 @@
 # Aiheseuranta
 
-Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. Se sisältää tämän instanssin aiheet, profiilit, tehtävätyypit, lähderekisterin, seurannan tilan, ajotiedot, toimitukset ja julkaisut. Yleiskäyttöisen tiedonkeruun tavoite ei rajoita instanssia uutisiin, tapahtumiin tai RSS:ään; nykyiset määritykset ja sopimukset ovat kuitenkin vielä kehitysvaiheen tracking-/maintenance- ja RSS-esimerkkejä.
+Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. Se sisältää tämän instanssin aiheet, profiilit, tehtävätyypit, lähderekisterin, seurannan tilan, ajotiedot, toimitukset ja julkaisut. Yleiskäyttöisen tiedonkeruun tavoite ei rajoita instanssia uutisiin, tapahtumiin tai RSS:ään. Tavoitemalliin kuuluu myös erillinen `production`-tehtäväluokka kertaluonteiselle ja tarvittaessa toistuvalle sisällöntuotannolle; nykyiset määritykset ja sopimukset ovat kuitenkin vielä kehitysvaiheen tracking-/maintenance- ja RSS-esimerkkejä.
 
 ## Yleiskäyttöisyyden tavoite
 
