@@ -16,9 +16,9 @@ concurrency:
 jobs:
   queue:
     name: Select next eligible task
-    uses: mikknikk/aiheseurain/.github/workflows/queue-instance.yml@8868e00ad3b5d6f8fc79230f8b58ff1803c90af7
+    uses: mikknikk/aiheseurain/.github/workflows/queue-instance.yml@0a173d5aec2b5b0f2d10925e8d8217d8c449f596
     with:
-      software_revision: 8868e00ad3b5d6f8fc79230f8b58ff1803c90af7
+      software_revision: 0a173d5aec2b5b0f2d10925e8d8217d8c449f596
       trigger_type: ${{ github.event_name == 'schedule' && 'scheduled' || 'manual' }}
     permissions:
       contents: write
