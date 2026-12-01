@@ -1,10 +1,10 @@
 # Aiheseuranta
 
-Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. Se sisältää tämän instanssin aiheet, profiilit, tehtävätyypit, lähderekisterin, seurannan tilan, ajotiedot, toimitukset ja julkaisut. Yleiskäyttöisen tiedonkeruun tavoite ei rajoita instanssia uutisiin, tapahtumiin tai RSS:ään. Tavoitemalliin kuuluu myös erillinen `production`-tehtäväluokka kertaluonteiselle ja tarvittaessa toistuvalle sisällöntuotannolle; nykyiset määritykset ja sopimukset ovat kuitenkin vielä kehitysvaiheen tracking-/maintenance- ja RSS-esimerkkejä.
+Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. Se sisältää tämän instanssin aiheet, profiilit, tehtävätyypit, lähderekisterin, seurannan tilan, ajotiedot, toimitukset ja julkaisut. Yleiskäyttöisen tiedonkeruun tavoite ei rajoita instanssia uutisiin, tapahtumiin tai RSS:ään. Tavoitemalliin kuuluu myös erillinen `production`-tehtäväluokka kertaluonteiselle ja tarvittaessa toistuvalle sisällöntuotannolle; instanssiin on nyt lisätty myös passiivinen, pois käytöstä oleva production-tehtävän esimerkki ja rinnakkainen v2-määritysmalli. Tehtäväpyyntö, jonotus, toimitus ja julkaisukerros eivät vielä tue production-tehtävien suorittamista.
 
 ## Yleiskäyttöisyyden tavoite
 
-Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokumentti](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md) määrittelee tavoitteen. Aihe, tehtävätyyppi, suoritustapa, tulosaineisto ja julkaisu erotetaan toisistaan. Tämä instanssirepo ei vielä sisällä uusia tulos- tai julkaisusopimuksia; nykyinen RSS- ja tehtäväpyyntörakenne säilyy käytössä, kunnes yhteisen ohjelmiston versioidut skeema- ja validointimuutokset toteutetaan.
+Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokumentti](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md) määrittelee tavoitteen. Aihe, tehtävätyyppi, suoritustapa, tulosaineisto ja julkaisu erotetaan toisistaan. Määritysten v2-skeemat ja passiivinen production-esimerkki on lisätty. Nykyinen aktiivisen tehtäväpyynnön ja toimituksen sopimus on silti v1; production-tehtävien suorittamista, vastaanottoa tai julkaisemista ei ole otettu käyttöön.
 
 ## Repositorion vastuuraja
 
@@ -15,9 +15,9 @@ Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokume
 
 ## Käyttöönoton tila
 
-Instanssin perustietojen ja ohjelmistorevision kiinnityksen validointi on toteutettu. Vaiheen 3 määritysmalli on lisätty esimerkkiaineistona: tehtävätyypit, profiilit, yksi käytöstä poistettu esimerkkiaihe, yksi käytöstä poistettu ylläpitotehtävä sekä yhteisen lähderekisterin tyhjä perusrakenne.
+Instanssin perustietojen ja ohjelmistorevision kiinnityksen validointi on toteutettu. Vaiheen 3 määritysmalli sisältää v1-esimerkkien lisäksi uuden v2-tutkimustehtävätyypin, v2-aihemäärityksen sekä yhden käytöstä poistetun production-tehtävän. Uudet esimerkit on lisätty vain sopimusten ja validoinnin testaamiseksi.
 
-**Yhtään varsinaista seurantaa tai ylläpitotehtävää ei ole aktivoitu.** Esimerkkiaiheen ja ylläpitotehtävän enabled-arvo on false. Lähderekisteri on tarkoituksella tyhjä, koska käyttäjän hyväksymiä lähdejoukkoja ei ole vielä määritelty. Esimerkkien suoritusvälejä tai paikkamerkkitietoja ei tule tulkita käyttöön hyväksytyiksi asetuksiksi.
+**Yhtään varsinaista seurantaa, production-tehtävää tai ylläpitotehtävää ei ole aktivoitu.** Esimerkkiaiheen ja ylläpitotehtävän enabled-arvo on false. Lähderekisteri on tarkoituksella tyhjä, koska käyttäjän hyväksymiä lähdejoukkoja ei ole vielä määritelty. Esimerkkien suoritusvälejä tai paikkamerkkitietoja ei tule tulkita käyttöön hyväksytyiksi asetuksiksi.
 
 Varsinaista tehtäväpyyntöjen muodostusta, ajastusta, raportintuotantoa, vastaanottoa, RSS-julkaisua, Valvomoa tai RSS-lukijaa ei ole otettu käyttöön. Niitä ei saa pitää toimivina ennen vastaavien työnkulkujen ja tarkistusten toteutusta ja testausta.
 
@@ -34,6 +34,7 @@ Tämä repositorio on julkinen. Älä koskaan tallenna tänne salasanoja, API-av
 - config/task-types/: esimerkinomaiset tehtävätyyppimääritykset.
 - config/profiles/: uudelleenkäytettävät esimerkkiprofiilit.
 - config/topics/: käytöstä poistettu esimerkkiaihe ja seurattavan yhdistelmän pysyvä tracking_id.
+- config/production-tasks/: käytöstä poistettu production-tehtävän esimerkki.
 - config/maintenance-tasks/: käytöstä poistettu ylläpitotehtävän esimerkki.
 - data/sources/registry.json: yhteinen lähderekisteri; tällä hetkellä tyhjä.
 - data/tehtava.json: ainoa sallittu aktiivisen tehtäväpyynnön tiedosto; sitä ei ole luotu, koska aktiivista tehtävää ei ole.
