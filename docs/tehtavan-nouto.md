@@ -19,7 +19,7 @@ Tracking-tehtävän RSS-historia haetaan erikseen `history.repository`-, `histor
 
 ## Yleiskäyttöisyyden tavoite
 
-Tuleva tehtäväpyyntösopimus erottaa tehtävän aiheen, tehtävätyypin, suoritustavan, syöteaineistot ja julkaisut. Se tukee myös kertaluonteista sisällöntuotantoa, jossa raportointijakso tai aiempi RSS-historia ei välttämättä ole tarpeen. Nykyinen nouto-ohje ja nykyinen tehtäväpyyntöskeema eivät vielä toteuta tätä laajennusta. Kun sopimus muuttuu, nouto-ohje päivitetään samassa toteutuskokonaisuudessa; noutaja ei saa päätellä puuttuvia kenttiä tai käsitellä nykyistä tehtäväpyyntöä uuden sopimuksen mukaisena. Katso [yleiskäyttöisen tiedonkeruun ja julkaisemisen tavoite](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md).
+Tuleva tehtäväpyyntösopimus erottaa tehtävän aiheen, tehtävätyypin, suoritustavan, syöteaineistot ja julkaisut. Se tukee erillistä `production`-tehtäväluokkaa kertaluonteiseen ja tarvittaessa toistuvaan sisällöntuotantoon, jossa raportointijakso tai aiempi RSS-historia ei välttämättä ole tarpeen. Production-tehtävän käynnistystapa voi olla manuaalinen, ajastettu tai tapahtumaperusteinen. Nykyinen nouto-ohje ja nykyinen tehtäväpyyntöskeema eivät vielä toteuta tätä laajennusta. Kun sopimus muuttuu, nouto-ohje päivitetään samassa toteutuskokonaisuudessa; noutaja ei saa päätellä puuttuvia kenttiä tai käsitellä nykyistä tehtäväpyyntöä uuden sopimuksen mukaisena. Katso [yleiskäyttöisen tiedonkeruun ja julkaisemisen tavoite](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md).
 
 ## Rajaus tässä vaiheessa
 
