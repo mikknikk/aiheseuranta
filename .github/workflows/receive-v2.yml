@@ -1,0 +1,16 @@
+name: Process Aiheseurain v2 inbox
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  receive:
+    name: Run pinned v2 receiver
+    uses: mikknikk/aiheseurain/.github/workflows/receive-v2-instance.yml@70bc56ac4e5f2c46cb0e5b43e510eddff11a11dc
+    with:
+      software_revision: 70bc56ac4e5f2c46cb0e5b43e510eddff11a11dc
+    permissions:
+      contents: write
