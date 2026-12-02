@@ -1,10 +1,6 @@
 name: Publish approved V2 content to GitHub Pages
 
 on:
-  # Poll the canonical archive for newly approved publications.
-  # Empty runs are safe: the reusable workflow exits without publishing.
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       confirm_publication:
