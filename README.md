@@ -19,7 +19,7 @@ Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokume
 Instanssirepoon on luotu kaksi erillistä, aluksi tyhjää v2-haaraa:
 
 - `raportit-inbox`: vain käsittelemättömät toimituspaketit polussa `deliveries/{delivery_id}/`.
-- `raportit-arkisto`: v2:n kanoninen operatiivisen tilan haara. Ennen tuottajan käynnistymistä sinne tallennetaan `data/tehtava.json`, `runs/{run_id}/run.json` ja `runs/{run_id}/events.jsonl`. Käsitellyt toimitukset ja niiden artefaktit arkistoidaan samaan haaraan.
+- `raportit-arkisto`: v2:n kanoninen operatiivisen tilan haara. Ennen tuottajan käynnistymistä sinne tallennetaan `tasks/{run_id}/task.json`, `runs/{run_id}/run.json` ja `runs/{run_id}/events.jsonl`. Käsitellyt toimitukset ja niiden artefaktit arkistoidaan samaan haaraan.
 
 `main` säilyttää nykyisen instanssisisällön ja v1-jonotuksen. V2:n toimituksia, run-tietueita tai tapahtumahistoriaa ei kirjoiteta `main`-haaraan. V2:n tuottajaa tai automaattista vastaanottoa ei ole aktivoitu; operatiiviset haarat ovat tässä vaiheessa tyhjiä lukuun ottamatta Gitin vaatimaa `.gitkeep`-paikkamerkkiä.
 
