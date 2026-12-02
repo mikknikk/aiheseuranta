@@ -47,7 +47,7 @@ Tämä repositorio on julkinen. Älä koskaan tallenna tänne salasanoja, API-av
 - config/production-tasks/: käytöstä poistettu production-tehtävän esimerkki.
 - config/maintenance-tasks/: käytöstä poistettu ylläpitotehtävän esimerkki.
 - data/sources/registry.json: yhteinen lähderekisteri; tällä hetkellä tyhjä.
-- data/tehtava.json: ainoa sallittu aktiivisen tehtäväpyynnön tiedosto; sitä ei ole luotu, koska aktiivista tehtävää ei ole.
+- data/tehtava.json: v1-jonon ainoa aktiivisen tehtäväpyynnön tiedosto `main`-haarassa; sitä ei ole luotu, koska aktiivista v1-tehtävää ei ole.
 - docs/: instanssin toimintaa, tehtävätyyppejä, profiileja, aiheita, ylläpitotehtäviä, tehtävän noutoa ja lähderekisteriä kuvaava dokumentaatio.
 - feeds/: nykyisen toteutusmallin RSS-syötteet aihe- ja tehtävätyyppikohtaisesti; RSS ei ole yleiskäyttöisen tavoitemallin ainoa julkaisumuoto.
 - Muiden tulosaineistojen ja julkaisujen hakemisto- ja tiedostorakenne määritellään vasta yleisen toimitus- ja julkaisusopimuksen toteutuksen yhteydessä.
