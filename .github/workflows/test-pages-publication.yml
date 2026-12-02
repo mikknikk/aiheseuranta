@@ -1,6 +1,7 @@
 name: Temporary Pages publication-path test
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
