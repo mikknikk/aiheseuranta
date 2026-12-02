@@ -2,10 +2,6 @@ name: A16 security audit
 
 on:
   push:
-    branches:
-      - main
-      - raportit-inbox
-      - raportit-arkisto
   workflow_dispatch:
 
 permissions:
@@ -18,10 +14,10 @@ concurrency:
 jobs:
   audit:
     name: Audit all public instance branches and dependencies
-    uses: mikknikk/aiheseurain/.github/workflows/security-audit-instance.yml@286dd6b61959f6108736aa0682e3b642f582f021
+    uses: mikknikk/aiheseurain/.github/workflows/security-audit-instance.yml@29d3277c72f5354605d74c9a018b8b1b75252930
     with:
       instance_repository: ${{ github.repository }}
       instance_revision: ${{ github.sha }}
-      software_revision: 286dd6b61959f6108736aa0682e3b642f582f021
+      software_revision: 29d3277c72f5354605d74c9a018b8b1b75252930
     permissions:
       contents: read
