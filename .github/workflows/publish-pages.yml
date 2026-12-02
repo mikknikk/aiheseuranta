@@ -1,0 +1,27 @@
+name: Publish approved V2 content to GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_publication:
+        description: "Vahvista, että hyväksytyt V2-julkaisut kirjoitetaan main-haaraan ja julkaistaan Pagesissa."
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    if: inputs.confirm_publication == true
+    name: Publish approved V2 content
+    uses: mikknikk/aiheseurain/.github/workflows/publish-pages-instance.yml@29b77fe749a5d86127e36e6d3d5041a9454121a8
+    with:
+      software_revision: 29b77fe749a5d86127e36e6d3d5041a9454121a8
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
