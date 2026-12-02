@@ -21,7 +21,7 @@ Instanssirepoon on luotu kaksi erillistä, aluksi tyhjää v2-haaraa:
 - `raportit-inbox`: vain käsittelemättömät toimituspaketit polussa `deliveries/{delivery_id}/`.
 - `raportit-arkisto`: v2:n kanoninen operatiivisen tilan haara. Ennen tuottajan käynnistymistä sinne tallennetaan `tasks/{run_id}/task.json`, `runs/{run_id}/run.json` ja `runs/{run_id}/events.jsonl`. Käsitellyt toimitukset ja niiden artefaktit arkistoidaan samaan haaraan.
 
-`main` säilyttää nykyisen instanssisisällön ja v1-jonotuksen. V2:n toimituksia, run-tietueita tai tapahtumahistoriaa ei kirjoiteta `main`-haaraan. V2:n tuottajaa tai automaattista vastaanottoa ei ole aktivoitu; operatiiviset haarat ovat tässä vaiheessa tyhjiä lukuun ottamatta Gitin vaatimaa `.gitkeep`-paikkamerkkiä.
+`main` säilyttää nykyisen instanssisisällön ja v1-jonotuksen. V2:n toimituksia, run-tietueita tai tapahtumahistoriaa ei kirjoiteta `main`-haaraan. V2-tuottajaa tai automaattista vastaanoton käynnistystä ei ole aktivoitu. Instanssirepossa on manuaalisesti käynnistettävä vastaanottotyönkulku (`.github/workflows/receive-v2.yml`), mutta sitä ei ole vielä ajettu. Operatiiviset haarat ovat tässä vaiheessa tyhjiä lukuun ottamatta Gitin vaatimaa `.gitkeep`-paikkamerkkiä.
 
 ## Käyttöönoton tila
 
@@ -29,7 +29,7 @@ Instanssin perustietojen ja ohjelmistorevision kiinnityksen validointi on toteut
 
 **Yhtään varsinaista seurantaa, production-tehtävää tai ylläpitotehtävää ei ole aktivoitu.** Esimerkkiaiheen ja ylläpitotehtävän enabled-arvo on false. Lähderekisteri on tarkoituksella tyhjä, koska käyttäjän hyväksymiä lähdejoukkoja ei ole vielä määritelty. Esimerkkien suoritusvälejä tai paikkamerkkitietoja ei tule tulkita käyttöön hyväksytyiksi asetuksiksi.
 
-Varsinaista tehtäväpyyntöjen muodostusta, ajastusta, raportintuotantoa, vastaanottoa, RSS-julkaisua, Valvomoa tai RSS-lukijaa ei ole otettu käyttöön. Niitä ei saa pitää toimivina ennen vastaavien työnkulkujen ja tarkistusten toteutusta ja testausta.
+Varsinaista v2-tehtäväpyyntöjen muodostusta, ajastusta tai raportintuotantoa ei ole otettu käyttöön. Manuaalinen v2-vastaanottotyönkulku on lisätty mutta sitä ei ole ajettu. RSS-julkaisua, Valvomoa tai RSS-lukijaa ei ole otettu käyttöön. Niitä ei saa pitää toimivina ennen vastaavien työnkulkujen ja tarkistusten toteutusta ja testausta.
 
 Instanssirepon Pages-julkaisu on pois käytöstä (has_pages: false, homepage: null, tarkistettu 30.11.2026). Uutta Pages-julkaisua ei oteta käyttöön ennen kuin erikseen muodostetun ja validoidun julkisen aineiston julkaisuketju on toteutettu.
 
@@ -39,7 +39,7 @@ Tämä repositorio on julkinen. Älä koskaan tallenna tänne salasanoja, API-av
 
 ## Hakemistorakenne
 
-- .github/workflows/: instanssin käynnistys- ja validointityönkulku.
+- .github/workflows/: instanssin käynnistys- ja validointityönkulku sekä manuaalinen v2-vastaanoton käynnistys.
 - config/instance.json ja config/software.json: instanssin perustiedot ja ohjelmistokiinnitys.
 - config/task-types/: esimerkinomaiset tehtävätyyppimääritykset.
 - config/profiles/: uudelleenkäytettävät esimerkkiprofiilit.
