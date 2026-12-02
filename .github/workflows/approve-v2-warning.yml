@@ -25,7 +25,7 @@ permissions:
 jobs:
   review:
     name: Record manual warning review
-    uses: mikknikk/aiheseurain/.github/workflows/approve-v2-warning-instance.yml@d3c366825f35eef23352ae448f9aa1cfc61b59c5
+    uses: mikknikk/aiheseurain/.github/workflows/approve-v2-warning-instance.yml@f231ea4932ad53d7d690010dfc868a230d5c44a7
     with:
       software_revision: 1f350d7a3d686d2d1810bff9f01f6d4cb611a5ef
       run_id: ${{ inputs.run_id }}
