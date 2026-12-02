@@ -10,11 +10,12 @@ Vaiheiden 3–5 nykyinen v1-määritysmalli on säilytetty. Sen rinnalle on lis�
 
 Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokumentti](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md) määrittelee tavoitteen: aihe, tehtävätyyppi, suoritustapa, tulosaineisto ja julkaisu ovat toisistaan riippumattomia käsitteitä. Instanssi voi myöhemmin sisältää myös erillisen `production`-tehtäväluokan kertaluonteisille tai toistuville tutkimus- ja sisällöntuotantotehtäville sekä muita julkaisuformaatteja kuin RSS.
 
-V2-määritysskeemat ja tehtäväpyynnön v2-skeema sekä niiden rakenteellinen ja toiminnallinen validointi on nyt toteutettu. Instanssin käynnistystyönkulku valitsee tehtäväpyynnön skeeman `schema_version`-arvon perusteella. Nykyinen jono muodostaa silti edelleen v1-pyyntöjä ja hylkää v2-pyynnön ennen v2-jonotustuen toteutusta. V2:n tuotantotehtävien suoritus-, vastaanotto- tai julkaisuketjua ei ole otettu käyttöön. Kertaluonteista sisällöntuotantoa ei mallinneta ylläpitotehtävänä.
+V2-määritysskeemat ja tehtäväpyynnön v2-skeema sekä niiden rakenteellinen ja toiminnallinen validointi on nyt toteutettu. Instanssin käynnistystyönkulku valitsee tehtäväpyynnön skeeman `schema_version`-arvon perusteella. Nykyinen jono muodostaa silti edelleen v1-pyyntöjä ja hylkää v2-pyynnön ennen v2-jonotustuen toteutusta. V2-tuottajaa tai automaattista vastaanottoa ei ole aktivoitu. Manuaalisesti käynnistettävä vastaanottotyönkulku on lisätty, mutta sitä ei ole ajettu. Kertaluonteista sisällöntuotantoa ei mallinneta ylläpitotehtävänä.
 
 ## Nykyinen rakenne
 
 - .github/workflows/start-instance.yml: instanssin käynnistys- ja validointityönkulku.
+- .github/workflows/receive-v2.yml: manuaalisesti käynnistettävä v2-inboxin vastaanottotyönkulku; ei ajastusta eikä automaattista push-triggeriä.
 - config/instance.json ja config/software.json: instanssin perustiedot ja ohjelmistokiinnitys.
 - config/task-types/: tehtävätyyppien esimerkkimääritykset.
 - config/profiles/: uudelleenkäytettävät profiilit.
