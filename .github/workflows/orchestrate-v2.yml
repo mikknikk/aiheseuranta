@@ -11,9 +11,9 @@ permissions:
 jobs:
   cycle:
     name: Run the complete V2 cycle
-    uses: mikknikk/aiheseurain/.github/workflows/orchestrate-v2-instance.yml@5bde060efd5f9642de6dbdf44d7913fc15229c56
+    uses: mikknikk/aiheseurain/.github/workflows/orchestrate-v2-instance.yml@44be92b42201d14b7ddf8497949f8298a17f2d43
     with:
-      software_revision: 5bde060efd5f9642de6dbdf44d7913fc15229c56
+      software_revision: 44be92b42201d14b7ddf8497949f8298a17f2d43
     permissions:
       contents: write
       pages: write
