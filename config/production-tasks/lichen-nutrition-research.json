@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "production_task_id": "3b1a2c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+  "description": "Kertaluonteinen, ajallisesti rajaamaton tutkimus jäkälien käytöstä ihmisravintona ja ravintoaineiden lähteenä.",
+  "enabled": true,
+  "task_type": "research",
+  "profiles": [],
+  "settings": {
+    "question": "Millaisia mahdollisuuksia, rajoitteita ja riskejä jäkälien käyttämiseen ihmisravintona liittyy?",
+    "scope": "Laadi kattava, ajallisesti rajaamaton tutkimus jäkälien ravintosisällöstä ja ravitsemuksellisesta merkityksestä; historiallisesta ja kulttuurisesta ravintokäytöstä; ravintokäyttöön soveltuvista lajeista ja tunnistamisen vaikeuksista; haitallisista yhdisteistä, myrkyllisyydestä ja turvallisuuteen liittyvästä käsittelystä; käsittely- ja valmistusmenetelmistä; nykyisestä tutkimuksesta, kaupallisista sovelluksista ja tulevaisuuden mahdollisuuksista; sekä keruun ekologisesta kestävyydestä. Erota tutkimusnäyttö, historialliset tiedot, epävarmuudet ja johtopäätökset. Käytä ensisijaisia tutkimusjulkaisuja ja luotettavia viranomais- tai asiantuntijalähteitä aina kun mahdollista. Älä esitä yleistä luonnonjäkälien keruu- tai syöntiohjetta äläkä anna ymmärtää, että tunnistamaton tai käsittelemätön jäkälä olisi turvallista syödä."
+  },
+  "inputs": [],
+  "publication_targets": [
+    {
+      "id": "lichen-research-html",
+      "format": "html",
+      "enabled": true,
+      "settings": {
+        "title": "Jäkälien käyttö ravintona ja ravintoaineiden lähteenä",
+        "description": "Tutkimus jäkälien ravintokäytön mahdollisuuksista, rajoitteista ja riskeistä.",
+        "language": "fi"
+      }
+    }
+  ],
+  "instruction": "docs/production-tasks/lichen-nutrition-research.md",
+  "execution": {
+    "mode": "manual"
+  },
+  "execution_policy": {
+    "task": {
+      "deadline_seconds": 86400,
+      "retry": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 60,
+        "multiplier": 2,
+        "max_delay_seconds": 3600,
+        "jitter_percent": 10
+      }
+    },
+    "receiver": {
+      "deadline_seconds": 3600,
+      "retry": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 30,
+        "multiplier": 2,
+        "max_delay_seconds": 1800,
+        "jitter_percent": 10
+      }
+    }
+  }
+}
