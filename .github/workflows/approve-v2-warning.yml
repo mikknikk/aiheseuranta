@@ -1,0 +1,35 @@
+name: Review v2 warning findings
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Kanonisen ajon run_id"
+        required: true
+        type: string
+      delivery_id:
+        description: "Varoitustarkistukseen pysäytetyn toimituksen delivery_id"
+        required: true
+        type: string
+      decision:
+        description: "Ihmisen tekemä päätös"
+        required: true
+        type: choice
+        options:
+          - approve
+          - reject
+
+permissions:
+  contents: write
+
+jobs:
+  review:
+    name: Record manual warning review
+    uses: mikknikk/aiheseurain/.github/workflows/approve-v2-warning-instance.yml@d3c366825f35eef23352ae448f9aa1cfc61b59c5
+    with:
+      software_revision: 1f350d7a3d686d2d1810bff9f01f6d4cb611a5ef
+      run_id: ${{ inputs.run_id }}
+      delivery_id: ${{ inputs.delivery_id }}
+      decision: ${{ inputs.decision }}
+    permissions:
+      contents: write
