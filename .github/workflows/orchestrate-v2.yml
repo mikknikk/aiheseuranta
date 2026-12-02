@@ -1,4 +1,4 @@
-name: Orchestrate scheduled Aiheseurain V2 cycle
+name: Aiheseurain V2 orchestration
 
 on:
   workflow_dispatch:
