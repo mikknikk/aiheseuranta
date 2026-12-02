@@ -20,8 +20,8 @@ jobs:
     name: Audit all public instance branches and dependencies
     uses: mikknikk/aiheseurain/.github/workflows/security-audit-instance.yml@286dd6b61959f6108736aa0682e3b642f582f021
     with:
-      instance_repository: \${{ github.repository }}
-      instance_revision: \${{ github.sha }}
+      instance_repository: ${{ github.repository }}
+      instance_revision: ${{ github.sha }}
       software_revision: 286dd6b61959f6108736aa0682e3b642f582f021
     permissions:
       contents: read
