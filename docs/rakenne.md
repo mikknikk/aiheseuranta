@@ -23,7 +23,7 @@ V2-määritysskeemat ja tehtäväpyynnön v2-skeema sekä niiden rakenteellinen 
 - config/production-tasks/: käytöstä poistettu production-tehtävän esimerkki.
 - config/maintenance-tasks/: käytöstä poistettu ylläpitotehtävän esimerkki.
 - data/sources/registry.json: yhteinen lähderekisteri.
-- data/tehtava.json: ainoa sallittu aktiivisen tehtäväpyynnön tiedosto; puuttuminen tarkoittaa, ettei aktiivista tehtävää ole.
+- data/tehtava.json: v1-jonon ainoa aktiivisen tehtäväpyynnön tiedosto `main`-haarassa; puuttuminen tarkoittaa, ettei aktiivista v1-tehtävää ole.
 - docs/task-types/, docs/profiles/, docs/topics/, docs/maintenance/ ja docs/sources/: määrityksiä vastaavat Markdown-ohjeet.
 
 
