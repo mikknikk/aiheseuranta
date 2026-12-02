@@ -1,6 +1,10 @@
 name: Publish approved V2 content to GitHub Pages
 
 on:
+  # Poll the canonical archive for newly approved publications.
+  # Empty runs are safe: the reusable workflow exits without publishing.
+  schedule:
+    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       confirm_publication:
@@ -16,7 +20,7 @@ permissions:
 
 jobs:
   publish:
-    if: inputs.confirm_publication == true
+    if: github.event_name == 'schedule' || inputs.confirm_publication == true
     name: Publish approved V2 content
     uses: mikknikk/aiheseurain/.github/workflows/publish-pages-instance.yml@d77f84f3a8625ef666ee83e5088d87cf599e5368
     with:
