@@ -2,7 +2,7 @@
 
 # Aiheseuranta
 
-Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. Ohjelmistokiinnitys käyttää yksinkertaistettua yhden raportintuottajan mallia. Se sisältää tämän instanssin aiheet, profiilit, tehtävätyypit, lähderekisterin, seurannan tilan, ajotiedot, toimitukset ja julkaisut. Yleiskäyttöisen tiedonkeruun tavoite ei rajoita instanssia uutisiin, tapahtumiin tai RSS:ään. Tavoitemalliin kuuluu myös erillinen `production`-tehtäväluokka. Cron-käynnisteinen yhteinen jono muodostaa nyt production-tehtäväpyyntöjä manuaalisten, ajastettujen ja tapahtumaperusteisten triggerien perusteella. Tehtäväpyynnöt ja kanoninen run-/event-historia tallennetaan V2:n `arkisto`-haaraan. Raportintuottajaa ei ole aktivoitu, joten tehtäväpyynnön muodostuminen ei vielä tuota raporttia.
+Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. Ohjelmistokiinnitys käyttää yksinkertaistettua yhden raportintuottajan mallia. Se sisältää tämän instanssin aiheet, profiilit, tehtävätyypit, lähderekisterin, seurannan tilan, ajotiedot, toimitukset ja julkaisut. Yleiskäyttöisen tiedonkeruun tavoite ei rajoita instanssia uutisiin, tapahtumiin tai RSS:ään. Tavoitemalliin kuuluu myös erillinen `production`-tehtäväluokka. Cron-käynnisteinen yhteinen jono muodostaa nyt production-tehtäväpyyntöjä manuaalisten, ajastettujen ja tapahtumaperusteisten triggerien perusteella. Tehtäväpyynnöt, aktiivinen tehtävä ja kanoninen run-/event-historia tallennetaan `main`-haaraan. Tehtävä ja sen ajohistoria siirretään `arkisto`-haaraan vasta terminaalitilassa. Raportintuottajaa ei ole aktivoitu, joten tehtäväpyynnön muodostuminen ei vielä tuota raporttia.
 
 ## Yleiskäyttöisyyden tavoite
 
@@ -18,18 +18,18 @@ Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokume
 
 ### V2:n operatiiviset haarat
 
-Instanssirepoon on luotu kaksi erillistä, aluksi tyhjää v2-haaraa:
+Instanssirepon operatiiviset haarat ovat:
 
 - `inbox`: vain käsittelemättömät toimituspaketit polussa `deliveries/{delivery_id}/`.
-- `arkisto`: v2:n kanoninen operatiivisen tilan haara. Sinne tallennetaan tehtäväpyynnöt `tasks/{run_id}/task.json`, kanoniset ajot `runs/{run_id}/run.json` ja tapahtumat `runs/{run_id}/events.jsonl`. Käsitellyt toimitukset ja niiden artefaktit arkistoidaan samaan haaraan; julkaisut siirtyvät hyväksytyn julkaisuketjun kautta `main`-haaraan.
+- `arkisto`: terminaalitilaan päätyneiden tehtävien, ajojen, tapahtumien ja käsiteltyjen toimitusten säilytyspaikka.
 
-`main` säilyttää nykyisen instanssisisällön ja v1-jonotuksen. V2:n toimituksia, run-tietueita tai tapahtumahistoriaa ei kirjoiteta `main`-haaraan. V2-tuottajaa ei ole aktivoitu. Vastaanotto ja julkaisu suoritetaan cronin käynnistämän V2-orkestroinnin osana. `inbox` sisältää vain käsittelemättömät toimitukset; hyväksytyt ja hylätyt toimitukset säilyvät arkistossa.
+`main` sisältää määritykset, aktiivisen tehtävän manifestin sekä jonossa ja käsittelyssä olevat tehtävät, run-tietueet ja tapahtumat. `arkisto` sisältää vain terminaalitilaan siirretyt tiedot. `inbox` sisältää vain käsittelemättömät toimitukset. Kaikki vanhat tehtäväpyynnöt, ajot, toimitukset ja julkaisut on poistettu nykyisestä haarasisällöstä; aktiivista tehtävää ei ole.
 
 ## Käyttöönoton tila
 
 Instanssin perustietojen ja ohjelmistorevision kiinnityksen validointi on toteutettu. Vaiheen 3 määritysmalli sisältää v1-esimerkkien lisäksi uuden v2-tutkimustehtävätyypin, v2-aihemäärityksen sekä yhden käytöstä poistetun production-tehtävän. Uudet esimerkit on lisätty vain sopimusten ja validoinnin testaamiseksi.
 
-Jäkälien ravintokäyttöä koskeva production-tehtävä on määritelty käyttöön otetuksi ja manuaalisesti käynnistettäväksi (`execution.mode=manual`). Sen voi lisätä jonoon erillisellä ihmiskäyttäjän pyynnöllä. Tämä ei tarkoita, että raportintuottaja olisi aktiivinen tai että tehtävä olisi jo jonossa. Lähderekisterin ja aihekohtaisten määritysten käyttöönotto edellyttää niiden omaa hyväksyntää.
+Jäkälien ravintokäyttöä koskeva tehtävämääritys säilyy uudelleenkäytettävänä konfiguraationa. Sen vanha tehtäväpyyntö ja ajotiedot on poistettu. Tehtävää ei ole jonossa eikä aktiivista tehtävää ole. Lähderekisterin ja aihekohtaisten määritysten käyttöönotto edellyttää niiden omaa hyväksyntää.
 
 V2-tehtäväpyyntöjen muodostus on toteutettu cron-käynnisteisessä jonotarkistuksessa. Production-tehtävien manuaalinen, ajastettu ja tapahtumaperusteinen jonotus on tuettu. Raportintuottajan automaattinen käynnistys on edelleen toteuttamatta/aktivoimatta. RSS-julkaisun ja käyttöliittymäkomponenttien tila on arvioitava niiden omien toteutus- ja hyväksymiskriteerien perusteella.
 
@@ -57,3 +57,6 @@ Tämä repositorio on julkinen. Älä koskaan tallenna tänne salasanoja, API-av
 
 Tyhjät hakemistot luodaan vasta, kun niihin lisätään ensimmäiset varsinaiset tiedostot. Rakenteen tarkempi kuvaus on dokumentissa [docs/rakenne.md](docs/rakenne.md).
 
+
+
+**Nollaus 4.12.2026:** vanhat raportit, tehtäväpyynnöt, ajot ja toimitukset poistettiin aktiivisista haarasisällöistä. `data/producer/active-task.json` on tilassa `none`. Uudet operatiiviset haarat ovat `inbox` ja `arkisto`. Aiemmat suojatut haaranimet `raportit-inbox` ja `raportit-arkisto` ovat toistaiseksi jäädytettyjä; niitä ei käytetä uudessa toimintamallissa.

@@ -12,12 +12,12 @@ Vaiheiden 3–5 nykyinen v1-määritysmalli on säilytetty. Sen rinnalle on lis�
 
 Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokumentti](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md) määrittelee tavoitteen: aihe, tehtävätyyppi, suoritustapa, tulosaineisto ja julkaisu ovat toisistaan riippumattomia käsitteitä. Instanssi voi myöhemmin sisältää myös erillisen `production`-tehtäväluokan kertaluonteisille tai toistuville tutkimus- ja sisällöntuotantotehtäville sekä muita julkaisuformaatteja kuin RSS.
 
-V2-määritysskeemat ja tehtäväpyynnön v2-skeema sekä niiden rakenteellinen ja toiminnallinen validointi on nyt toteutettu. Instanssin käynnistystyönkulku valitsee tehtäväpyynnön skeeman `schema_version`-arvon perusteella. Nykyinen jono muodostaa silti edelleen v1-pyyntöjä ja hylkää v2-pyynnön ennen v2-jonotustuen toteutusta. V2-tuottajaa tai automaattista vastaanottoa ei ole aktivoitu. Manuaalisesti käynnistettävä vastaanottotyönkulku on lisätty, mutta sitä ei ole ajettu. Kertaluonteista sisällöntuotantoa ei mallinneta ylläpitotehtävänä.
+V2-määritysskeemat ja tehtäväpyynnön v2-skeema sekä niiden rakenteellinen ja toiminnallinen validointi on nyt toteutettu. Instanssin käynnistystyönkulku valitsee tehtäväpyynnön skeeman `schema_version`-arvon perusteella. Nykyinen jono muodostaa silti edelleen v1-pyyntöjä ja hylkää v2-pyynnön ennen v2-jonotustuen toteutusta. V2-tuottajan käynnistysprompti on määritelty, mutta ajastettua tehtävää ei ole vielä luotu. `inbox`-haaran push käynnistää vastaanottotyönkulun. Kertaluonteista sisällöntuotantoa ei mallinneta ylläpitotehtävänä.
 
 ## Nykyinen rakenne
 
 - .github/workflows/start-instance.yml: instanssin käynnistys- ja validointityönkulku.
-- .github/workflows/receive-v2.yml: manuaalisesti käynnistettävä v2-inboxin vastaanottotyönkulku; ei ajastusta eikä automaattista push-triggeriä.
+- .github/workflows/receive-v2.yml: `inbox`-haaran toimituspushista käynnistyvä vastaanottotyönkulku.
 - config/instance.json ja config/software.json: instanssin perustiedot ja ohjelmistokiinnitys.
 - config/task-types/: tehtävätyyppien esimerkkimääritykset.
 - config/profiles/: uudelleenkäytettävät profiilit.
@@ -31,12 +31,12 @@ V2-määritysskeemat ja tehtäväpyynnön v2-skeema sekä niiden rakenteellinen 
 
 ### V2:n operatiiviset haarat
 
-Instanssirepoon on luotu kaksi erillistä, aluksi tyhjää v2-haaraa:
+Instanssin operatiiviset haarat ovat:
 
 - `inbox`: vain käsittelemättömät toimituspaketit polussa `deliveries/{delivery_id}/`.
-- `arkisto`: v2:n kanoninen operatiivisen tilan haara. Ennen tuottajan käynnistymistä sinne tallennetaan `tasks/{run_id}/task.json`, `runs/{run_id}/run.json` ja `runs/{run_id}/events.jsonl`. Käsitellyt toimitukset ja niiden artefaktit arkistoidaan samaan haaraan.
+- `arkisto`: vain terminaalitilaan päätyneiden tehtävien, ajojen, tapahtumien ja käsiteltyjen toimitusten säilytyspaikka.
 
-`main` säilyttää nykyisen instanssisisällön ja v1-jonotuksen. V2:n toimituksia, run-tietueita tai tapahtumahistoriaa ei kirjoiteta `main`-haaraan. V2:n tuottajaa tai automaattista vastaanottoa ei ole aktivoitu; operatiiviset haarat ovat tässä vaiheessa tyhjiä lukuun ottamatta Gitin vaatimaa `.gitkeep`-paikkamerkkiä.
+`main` sisältää määritykset, aktiivisen tehtävän manifestin sekä jonossa ja käsittelyssä olevat tehtävät, run-tietueet ja tapahtumat. `arkisto` saa tietueet vasta tehtävän päätyttyä. `inbox` sisältää vain käsittelemättömät toimitukset. Nollauksen jälkeen kaikki kolme haaraa ovat puhtaita: manifestissa ei ole aktiivista tehtävää eikä arkistossa tai inboxissa ole vanhoja aineistoja.
 
 ## Tehtävätyypit
 
@@ -132,3 +132,6 @@ Näitä tunnisteita ei saa käyttää toistensa sijasta. Ajokohtaiset revisiot t
 GitHub Actionsin omaa `schedule`-tapahtumaa voidaan tarvittaessa korvata ulkoisen Linux-palvelimen cron-ajastuksella. Palvelin lähettää GitHub API:n `workflow_dispatch`-pyynnön instanssin `queue-check.yml`-työnkululle; varsinainen jonotarkistus ja Aiheseuraimen käsittely pysyvät GitHub Actionsissa.
 
 Tämä on vaihtoehto, ei nykyinen käyttöönotettu toimintamalli. Siirtyminen edellyttää erillistä päätöstä, ulkoisen palvelimen ja rajatun GitHub-tokenin käyttöönottoa sekä GitHubin `schedule`-käynnistyksen poistamista käytöstä, jotta ajastuslähteet eivät käynnistä samaa työtä rinnakkain. Ohjelmistorepon [ulkoisen cron-ajastuksen ohje](https://github.com/mikknikk/aiheseurain/blob/main/docs/external-cron-trigger.md) sisältää asennettavan skriptin, ympäristötiedoston mallin, käyttöoikeudet ja crontab-esimerkin.
+
+
+Aiemmat suojatut haaranimet `raportit-inbox` ja `raportit-arkisto` ovat jäädytettyjä legacy-haaroja, eivätkä uudet työnkulut tai promptit käytä niitä. Niiden poistaminen GitHubista edellyttää erillistä haarasuojauksen hallintaa.

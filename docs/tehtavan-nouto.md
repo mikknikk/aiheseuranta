@@ -1,28 +1,22 @@
-> **Yhden tuottajan toimintamalli (4.12.2026):** Raportintuottaja lukee aktiivisen tehtävän suoraan main-haaran manifestista. Se ei varaa tehtävää eikä käytä claim-, lease- tai heartbeat-mekanismeja. Ennen työtä se tarkistaa, ettei samaa run_id:tä ole jo toimitettu inbox-haaraan. Tuottaja päättää työn heti varmennetun inbox-commitin jälkeen; inbox-haaran push käynnistää vastaanoton itsenäisesti. Alla olevat mahdolliset varaus- ja odotuskuvaukset ovat vanhentuneita.
-
 # Tehtävän nouto-ohje
-
-## Tarkoitus
-
-Tämä ohje kuvaa myöhemmin käyttöön otettavan raportintuottajan tehtävän noutamisen periaatteen. Se on erillinen aktiivisen tehtäväpyynnön tietueesta: `data/tehtava.json` sisältää yhden suorituksen tiedot, kun taas tämä ohje kuvaa, mistä ja miten tietue luetaan.
 
 ## Kanoninen lähde
 
-- Ainoa aktiivisen tehtäväpyynnön polku on instanssirepositorion `data/tehtava.json`.
-- Jos tiedostoa ei ole, aktiivista tehtävää ei ole. Noutaja ei muodosta tehtävää itse eikä etsi vaihtoehtoista tiedostoa.
-- Tiedoston on sisällettävä yksi JSON-objekti. `schema_version` valitsee täsmällisen skeeman: `1.0.0` käyttää `schemas/task/task-request.schema.json`-skeemaa ja `2.0.0` käyttää `schemas/task/task-request-v2.schema.json`-skeemaa. Tuntematonta versiota ei hyväksytä.
-- Tehtäväpyyntö validoidaan instanssin käynnistys- ja validointityönkulussa ennen kuin se on noudettavissa. Virheellinen tehtäväpyyntö estää validoinnin.
+Ainoa aktiivisen tehtävän osoitin on instanssirepositorion `main`-haaran `data/producer/active-task.json`.
 
-## Revisiot ja viittaukset
+- Kun `status=none`, tuottaja päättää ajon normaalina no-op-suorituksena.
+- Kun `status=active`, `readiness`-arvon on oltava `ready` ja `blockers`-taulukon tyhjä.
+- Tuottaja noutaa tehtäväsnapshotin ja run-tietueen manifestin täsmällisistä repository-, branch-, path- ja revision-viitteistä. Se tarkistaa viitteiden tunnisteet ja tiivisteet.
+- Tehtäväpyyntö, syötteet, ohjeet ja tuottajaprompti noudetaan niiden omista muuttumattomista revisioista. Uusinta versiota ei käytetä vanhan viitteen korvikkeena.
 
-Noutaja lukee tehtäväpyynnön `software_revision`- ja `instance_revision`-arvojen mukaiset repositoriot. Jokainen `inputs`-, `instructions`- ja `profiles`-viittaus sisältää lisäksi repositorion, polun ja saman repositorion muuttumattoman commit-SHA:n. Noutaja ei käytä liikkuvaa `main`-haaraa eikä päättele repositoriota pelkän polun perusteella.
+## Yhden tuottajan toimintamalli
 
-V1-tracking-tehtävän RSS-historia haetaan erikseen `history.repository`-, `history.path`- ja `history.revision`-arvojen perusteella. V2:ssa yleistä `history`-kenttää ei ole; mahdollinen RSS-adapterin tila välitetään tyypitettynä `inputs`-viittauksena. RSS-sisältöä ei kopioida tehtäväpyyntöön.
+Tuottajia on yksi. Varaus-, claim-, lease-, heartbeat- tai rinnakkaisuudenhallintaa ei käytetä. Ennen tutkimusta tuottaja tarkistaa `inbox`-haarasta, onko sama `run_id` jo toimitettu.
 
-## Yleiskäyttöisyyden tavoite
+Tuottaja tekee tehtävän mukaisen tutkimuksen tai tuotantotyön, muodostaa toimituspaketin ja kirjoittaa sen yhtenä atomisena commitina `inbox`-haaraan. Se varmistaa commitin ja lopettaa heti. Se ei käynnistä eikä odota Actions-vastaanottoa, arkistointia tai julkaisua.
 
-Tehtäväpyynnön v2-sopimus erottaa tehtävän aiheen, tehtävätyypin, tehtäväluokan, käynnistystavan, syöteaineistot ja julkaisut. Se tukee erillistä `production`-luokkaa kertaluonteiseen ja toistuvaan sisällöntuotantoon. V2-skeema ja instanssin toiminnallinen validointi tukevat tracking-, production- ja maintenance-luokkia. Tehtäväpyynnön muodostava jono tuottaa kuitenkin toistaiseksi v1-pyyntöjä. Jos kanoninen tehtäväpyyntö on v2, jonotustyönkulku hylkää sen selkeällä ilmoituksella eikä yritä käsitellä sitä v1-logiikalla. V2-pyynnön muodostus ja production-suoritusohjaus kuuluvat myöhempään vaiheeseen. Noutaja ei saa päätellä puuttuvia kenttiä tai käsitellä v1-pyyntöä v2-sopimuksen mukaisena. Katso [yleiskäyttöisen tiedonkeruun ja julkaisemisen tavoite](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md).
+## Tehtävien säilytys
 
-## Rajaus tässä vaiheessa
+Jonossa ja käsittelyssä oleva tehtävä, sen run-tietue ja tapahtumat säilyvät `main`-haarassa. Tehtävä siirretään `arkisto`-haaraan vasta terminaalitilassa, kuten onnistuneen valmistumisen tai lopullisen epäonnistumisen jälkeen. `inbox` sisältää vain käsittelemättömiä toimituspaketteja.
 
-Tämä ohje ei vielä toteuta noutajaa, v2-tehtäväpyyntöjen muodostusta, varaamista, production-jonotusta tai raportintuottajan käynnistystä. Nykyinen jono tuottaa v1-tehtäväpyyntöjä ja kieltäytyy käsittelemästä v2-pyyntöä ennen vaiheen 6 jonotustukea. Instanssissa ei ole tällä hetkellä aktiivista tehtävää, eikä tämä ohje muuta ajastuksia tai automaatioita.
+Tuottaja ei muuta tehtävän tai runin tilaa, tehtäväpyyntöä, ajastuksia, aikavyöhykettä, promptin käyttöönottoa eikä kohdekeskustelua. Jos manifestin viitteet ovat ristiriidassa tai turvallinen toimitus ei onnistu, tuottaja pysähtyy ja ilmoittaa täsmällisen esteen.
