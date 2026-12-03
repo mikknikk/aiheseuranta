@@ -7,7 +7,7 @@
   "instance_revision": "9cb6438dc2254a482899931f9998467ff7a64e3b",
   "producer": {
     "id": "aiheseurain-general-producer",
-    "version": "2.0.4",
+    "version": "2.0.2",
     "model": "GPT-6",
     "provider": "OpenAI"
   },
