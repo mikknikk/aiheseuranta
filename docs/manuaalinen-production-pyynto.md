@@ -7,7 +7,7 @@ Tämä ohje koskee ihmiskäyttäjää, joka haluaa pyytää yhden käytössä ol
 - Production-tehtävän määritys löytyy hakemistosta `config/production-tasks/`, sen `enabled` on `true` ja `execution.mode` on `manual`.
 - Tehtävätyyppi ja mahdolliset profiilit ovat olemassa ja yhteensopivia.
 - Jos tehtävä laajentaa aiempaa aihekohtaista tutkimusta, production-määrityksessä on oltava oikea `topic_id`, ja vastaavan aiheen on oltava määriteltynä samalla tehtävätyypillä. Otsikon samankaltaisuudesta ei päätellä tutkimuksen identiteettiä.
-- Käyttäjällä on oikeus tehdä commit instanssirepositorion `main)-haaraan.
+- Käyttäjällä on oikeus tehdä commit instanssirepositorion `main`-haaraan.
 
 ## Pyynnön luominen
 
@@ -27,9 +27,9 @@ Tarkista luotu JSON-tiedosto ja commitoi se instanssirepositorion `main)-haaraan
 
 ## Mitä sen jälkeen tapahtuu
 
-- Jos jono on vapaa ja pyyntö on kelvollinen, cron voi muodostaa V2-production-tehtäväpyynnön ja kanonisen run-/event-historian `raportit-arkisto)-haaraan.
+- Jos jono on vapaa ja pyyntö on kelvollinen, cron voi muodostaa V2-production-tehtäväpyynnön ja kanonisen run-/event-historian `raportit-arkisto`-haaraan.
 - Jos jokin muu tehtävä on aktiivinen, pyyntö jää odottamaan myöhempää jonotarkistusta.
-- Pyyntö säilytetään muuttumattomana myös kulutuksen jälkeen. Samaa `request_id)-tunnistetta ei voi käyttää kahden ajon luomiseen.
+- Pyyntö säilytetään muuttumattomana myös kulutuksen jälkeen. Samaa `request_id`-tunnistetta ei voi käyttää kahden ajon luomiseen.
 - Tehtäväpyynnön muodostuminen ei vielä käynnistä raportintuottajaa. Tuottajan käynnistys on erillinen, toistaiseksi aktivoimaton vaihe.
 
 `requester_id) on auditointiin tarkoitettu tunniste, ei käyttöoikeustarkistus. Varsinainen kirjoitusoikeus määräytyy GitHubin käyttöoikeuksista ja commitin tekijätiedoista. Älä tallenna pyyntöön salaisuuksia tai tarpeettomia henkilötietoja.
