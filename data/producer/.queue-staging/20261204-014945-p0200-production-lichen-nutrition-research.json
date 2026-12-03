@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "run": {
+    "schema_version": "2.0.0",
+    "task_class": "production",
+    "run_id": "20261204-014945-p0200-production-lichen-nutrition-research",
+    "task_request": {
+      "schema_version": "2.0.0",
+      "repository": "instance",
+      "path": "data/producer/tasks/20261204-014945-p0200-production-lichen-nutrition-research/task.json",
+      "revision": "0000000000000000000000000000000000000000"
+    },
+    "software_revision": "6875e9255e341629b281f85d74784262a103a6f2",
+    "instance_revision": "78fb99ef2e0570294ba53b4f10c70863e74acd2c",
+    "issued_at": "2026-12-04T01:49:45+02:00",
+    "deadline_at": "2026-12-05T01:49:45+02:00",
+    "trigger": {
+      "mode": "manual",
+      "request_id": "0fd83a14-6c2b-4d91-9b2f-5e7a1c3d8f40",
+      "requester_id": "user-request",
+      "request_reason": "Uusi puhdas testiajo yleispromptilla 2.1.1. Tavoitteena tehdä varsinainen jäkälätutkimus ja varmentaa atominen toimitus inbox-haaraan.",
+      "observed_at": "2026-12-04T01:49:45+02:00"
+    },
+    "task_lifecycle": "pending",
+    "receiver_status": "pending",
+    "deliveries": [],
+    "validation": {
+      "status": "not_run",
+      "checks": [],
+      "errors": []
+    },
+    "artifacts": [],
+    "approval": [],
+    "changes": [],
+    "publications": [],
+    "task_ref": {
+      "production_task_id": "lichen-nutrition-research",
+      "task_type": "research",
+      "topic_id": "jakalat"
+    },
+    "producer_status": "not_started",
+    "last_event_sequence": 2,
+    "created_at": "2026-12-04T01:49:45+02:00",
+    "updated_at": "2026-12-04T01:49:45+02:00"
+  },
+  "events": [
+    {
+      "event_id": "e8d342eb-5d63-4c08-836e-a6108c4d5fd9",
+      "run_id": "20261204-014945-p0200-production-lichen-nutrition-research",
+      "sequence": 1,
+      "event_type": "task_created",
+      "occurred_at": "2026-12-04T01:49:45+02:00",
+      "actor": {
+        "type": "system"
+      },
+      "references": {},
+      "details": {
+        "summary": "Tehtäväpyyntö muodostettiin yhteisestä jonosta."
+      }
+    },
+    {
+      "event_id": "6796ecd8-2df3-43b3-bbd2-470a4bc93e06",
+      "run_id": "20261204-014945-p0200-production-lichen-nutrition-research",
+      "sequence": 2,
+      "event_type": "task_issued",
+      "occurred_at": "2026-12-04T01:49:45+02:00",
+      "actor": {
+        "type": "system"
+      },
+      "references": {},
+      "details": {
+        "summary": "Tehtäväpyyntö asetettiin raportintuottajan noudettavaksi."
+      }
+    }
+  ],
+  "task_sha256": "5727163282b7d1f8e5281c361b05327d29173054732e15b5284b79cd46fefba8"
+}
