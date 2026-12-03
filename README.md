@@ -58,3 +58,4 @@ Tämä repositorio on julkinen. Älä koskaan tallenna tänne salasanoja, API-av
 - site/: myöhemmin erikseen muodostettavat Pages-sivuston julkaistavat tiedostot.
 
 Tyhjät hakemistot luodaan vasta, kun niihin lisätään ensimmäiset varsinaiset tiedostot. Rakenteen tarkempi kuvaus on dokumentissa [docs/rakenne.md](docs/rakenne.md).
+
