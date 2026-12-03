@@ -1,4 +1,4 @@
-> **Yhden tuottajan toimintamalli (4.12.2026):** Raportintuottaja lukee aktiivisen tehtävän suoraan main-haaran manifestista. Se ei varaa tehtävää eikä käytä claim-, lease- tai heartbeat-mekanismeja. Ennen työtä se tarkistaa, ettei samaa run_id:tä ole jo toimitettu raportit-inbox-haaraan. Tuottaja päättää työn heti varmennetun inbox-commitin jälkeen; inbox-haaran push käynnistää vastaanoton itsenäisesti. Alla olevat mahdolliset varaus- ja odotuskuvaukset ovat vanhentuneita.
+> **Yhden tuottajan toimintamalli (4.12.2026):** Raportintuottaja lukee aktiivisen tehtävän suoraan main-haaran manifestista. Se ei varaa tehtävää eikä käytä claim-, lease- tai heartbeat-mekanismeja. Ennen työtä se tarkistaa, ettei samaa run_id:tä ole jo toimitettu inbox-haaraan. Tuottaja päättää työn heti varmennetun inbox-commitin jälkeen; inbox-haaran push käynnistää vastaanoton itsenäisesti. Alla olevat mahdolliset varaus- ja odotuskuvaukset ovat vanhentuneita.
 
 # Instanssirepositorion rakenne
 
@@ -33,8 +33,8 @@ V2-määritysskeemat ja tehtäväpyynnön v2-skeema sekä niiden rakenteellinen 
 
 Instanssirepoon on luotu kaksi erillistä, aluksi tyhjää v2-haaraa:
 
-- `raportit-inbox`: vain käsittelemättömät toimituspaketit polussa `deliveries/{delivery_id}/`.
-- `raportit-arkisto`: v2:n kanoninen operatiivisen tilan haara. Ennen tuottajan käynnistymistä sinne tallennetaan `tasks/{run_id}/task.json`, `runs/{run_id}/run.json` ja `runs/{run_id}/events.jsonl`. Käsitellyt toimitukset ja niiden artefaktit arkistoidaan samaan haaraan.
+- `inbox`: vain käsittelemättömät toimituspaketit polussa `deliveries/{delivery_id}/`.
+- `arkisto`: v2:n kanoninen operatiivisen tilan haara. Ennen tuottajan käynnistymistä sinne tallennetaan `tasks/{run_id}/task.json`, `runs/{run_id}/run.json` ja `runs/{run_id}/events.jsonl`. Käsitellyt toimitukset ja niiden artefaktit arkistoidaan samaan haaraan.
 
 `main` säilyttää nykyisen instanssisisällön ja v1-jonotuksen. V2:n toimituksia, run-tietueita tai tapahtumahistoriaa ei kirjoiteta `main`-haaraan. V2:n tuottajaa tai automaattista vastaanottoa ei ole aktivoitu; operatiiviset haarat ovat tässä vaiheessa tyhjiä lukuun ottamatta Gitin vaatimaa `.gitkeep`-paikkamerkkiä.
 

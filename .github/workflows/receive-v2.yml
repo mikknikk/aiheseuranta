@@ -3,7 +3,7 @@ name: Process Aiheseurain v2 inbox
 on:
   push:
     branches:
-      - raportit-inbox
+      - inbox
     paths:
       - "deliveries/**"
   workflow_dispatch:

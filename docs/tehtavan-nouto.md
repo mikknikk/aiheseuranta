@@ -1,4 +1,4 @@
-> **Yhden tuottajan toimintamalli (4.12.2026):** Raportintuottaja lukee aktiivisen tehtävän suoraan main-haaran manifestista. Se ei varaa tehtävää eikä käytä claim-, lease- tai heartbeat-mekanismeja. Ennen työtä se tarkistaa, ettei samaa run_id:tä ole jo toimitettu raportit-inbox-haaraan. Tuottaja päättää työn heti varmennetun inbox-commitin jälkeen; inbox-haaran push käynnistää vastaanoton itsenäisesti. Alla olevat mahdolliset varaus- ja odotuskuvaukset ovat vanhentuneita.
+> **Yhden tuottajan toimintamalli (4.12.2026):** Raportintuottaja lukee aktiivisen tehtävän suoraan main-haaran manifestista. Se ei varaa tehtävää eikä käytä claim-, lease- tai heartbeat-mekanismeja. Ennen työtä se tarkistaa, ettei samaa run_id:tä ole jo toimitettu inbox-haaraan. Tuottaja päättää työn heti varmennetun inbox-commitin jälkeen; inbox-haaran push käynnistää vastaanoton itsenäisesti. Alla olevat mahdolliset varaus- ja odotuskuvaukset ovat vanhentuneita.
 
 # Tehtävän nouto-ohje
 

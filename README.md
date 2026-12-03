@@ -1,8 +1,8 @@
-> **Raportintuottajan toimintamalli:** instanssi käyttää yhtä raportintuottajaa. Tuottaja lukee aktiivisen tehtävän `main`-haaran manifestista, tarkistaa inboxista saman `run_id`:n duplikaatin, tekee varsinaisen työn ja toimittaa tuloksen atomisesti `raportit-inbox`-haaraan. Se ei varaa tehtävää, käytä claim/lease/heartbeat-mekanismeja eikä odota Actions-vastaanottoa, arkistointia tai julkaisua. Inbox-push käynnistää vastaanoton itsenäisesti.
+> **Raportintuottajan toimintamalli:** instanssi käyttää yhtä raportintuottajaa. Tuottaja lukee aktiivisen tehtävän `main`-haaran manifestista, tarkistaa inboxista saman `run_id`:n duplikaatin, tekee varsinaisen työn ja toimittaa tuloksen atomisesti `inbox`-haaraan. Se ei varaa tehtävää, käytä claim/lease/heartbeat-mekanismeja eikä odota Actions-vastaanottoa, arkistointia tai julkaisua. Inbox-push käynnistää vastaanoton itsenäisesti.
 
 # Aiheseuranta
 
-Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. Ohjelmistokiinnitys käyttää yksinkertaistettua yhden raportintuottajan mallia. Se sisältää tämän instanssin aiheet, profiilit, tehtävätyypit, lähderekisterin, seurannan tilan, ajotiedot, toimitukset ja julkaisut. Yleiskäyttöisen tiedonkeruun tavoite ei rajoita instanssia uutisiin, tapahtumiin tai RSS:ään. Tavoitemalliin kuuluu myös erillinen `production`-tehtäväluokka. Cron-käynnisteinen yhteinen jono muodostaa nyt production-tehtäväpyyntöjä manuaalisten, ajastettujen ja tapahtumaperusteisten triggerien perusteella. Tehtäväpyynnöt ja kanoninen run-/event-historia tallennetaan V2:n `raportit-arkisto`-haaraan. Raportintuottajaa ei ole aktivoitu, joten tehtäväpyynnön muodostuminen ei vielä tuota raporttia.
+Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. Ohjelmistokiinnitys käyttää yksinkertaistettua yhden raportintuottajan mallia. Se sisältää tämän instanssin aiheet, profiilit, tehtävätyypit, lähderekisterin, seurannan tilan, ajotiedot, toimitukset ja julkaisut. Yleiskäyttöisen tiedonkeruun tavoite ei rajoita instanssia uutisiin, tapahtumiin tai RSS:ään. Tavoitemalliin kuuluu myös erillinen `production`-tehtäväluokka. Cron-käynnisteinen yhteinen jono muodostaa nyt production-tehtäväpyyntöjä manuaalisten, ajastettujen ja tapahtumaperusteisten triggerien perusteella. Tehtäväpyynnöt ja kanoninen run-/event-historia tallennetaan V2:n `arkisto`-haaraan. Raportintuottajaa ei ole aktivoitu, joten tehtäväpyynnön muodostuminen ei vielä tuota raporttia.
 
 ## Yleiskäyttöisyyden tavoite
 
@@ -20,10 +20,10 @@ Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokume
 
 Instanssirepoon on luotu kaksi erillistä, aluksi tyhjää v2-haaraa:
 
-- `raportit-inbox`: vain käsittelemättömät toimituspaketit polussa `deliveries/{delivery_id}/`.
-- `raportit-arkisto`: v2:n kanoninen operatiivisen tilan haara. Sinne tallennetaan tehtäväpyynnöt `tasks/{run_id}/task.json`, kanoniset ajot `runs/{run_id}/run.json` ja tapahtumat `runs/{run_id}/events.jsonl`. Käsitellyt toimitukset ja niiden artefaktit arkistoidaan samaan haaraan; julkaisut siirtyvät hyväksytyn julkaisuketjun kautta `main`-haaraan.
+- `inbox`: vain käsittelemättömät toimituspaketit polussa `deliveries/{delivery_id}/`.
+- `arkisto`: v2:n kanoninen operatiivisen tilan haara. Sinne tallennetaan tehtäväpyynnöt `tasks/{run_id}/task.json`, kanoniset ajot `runs/{run_id}/run.json` ja tapahtumat `runs/{run_id}/events.jsonl`. Käsitellyt toimitukset ja niiden artefaktit arkistoidaan samaan haaraan; julkaisut siirtyvät hyväksytyn julkaisuketjun kautta `main`-haaraan.
 
-`main` säilyttää nykyisen instanssisisällön ja v1-jonotuksen. V2:n toimituksia, run-tietueita tai tapahtumahistoriaa ei kirjoiteta `main`-haaraan. V2-tuottajaa ei ole aktivoitu. Vastaanotto ja julkaisu suoritetaan cronin käynnistämän V2-orkestroinnin osana. `raportit-inbox` sisältää vain käsittelemättömät toimitukset; hyväksytyt ja hylätyt toimitukset säilyvät arkistossa.
+`main` säilyttää nykyisen instanssisisällön ja v1-jonotuksen. V2:n toimituksia, run-tietueita tai tapahtumahistoriaa ei kirjoiteta `main`-haaraan. V2-tuottajaa ei ole aktivoitu. Vastaanotto ja julkaisu suoritetaan cronin käynnistämän V2-orkestroinnin osana. `inbox` sisältää vain käsittelemättömät toimitukset; hyväksytyt ja hylätyt toimitukset säilyvät arkistossa.
 
 ## Käyttöönoton tila
 
