@@ -23,7 +23,7 @@ Instanssirepon operatiiviset haarat ovat:
 - `inbox`: vain käsittelemättömät toimituspaketit polussa `deliveries/{delivery_id}/`.
 - `arkisto`: terminaalitilaan päätyneiden tehtävien, ajojen, tapahtumien ja käsiteltyjen toimitusten säilytyspaikka.
 
-`main` sisältää määritykset, aktiivisen tehtävän manifestin sekä jonossa ja käsittelyssä olevat tehtävät, run-tietueet ja tapahtumat. `arkisto` sisältää vain terminaalitilaan siirretyt tiedot. `inbox` sisältää vain käsittelemättömät toimitukset. Kaikki vanhat tehtäväpyynnöt, ajot, toimitukset ja julkaisut on poistettu nykyisestä haarasisällöstä; aktiivista tehtävää ei ole.
+`main` sisältää määritykset, aktiivisen tehtävän manifestin sekä jonossa ja käsittelyssä olevat tehtävät, run-tietueet ja tapahtumat. `arkisto` sisältää vain terminaalitilaan siirretyt tiedot. `inbox` sisältää vain käsittelemättömät toimitukset. Kaikki vanhat tehtäväpyynnöt, ajot, toimitukset ja julkaisut on poistettu nykyisestä haarasisällöstä; aktiivista tehtävää ei ole. Vanhojen suojattujen haarojen nykyinen sisältö on tyhjennetty, mutta niiden Git-historia on edelleen saavutettavissa.
 
 ## Käyttöönoton tila
 
