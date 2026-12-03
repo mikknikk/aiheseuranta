@@ -4,9 +4,10 @@
   "readiness": "blocked",
   "blockers": [
     "producer_prompt_reference_missing",
-    "task_snapshot_sha256_not_yet_verified"
+    "task_snapshot_sha256_not_yet_verified",
+    "task_storage_model_migration_pending"
   ],
-  "updated_at": "2026-12-03T17:39:00+02:00",
+  "updated_at": "2026-12-03T18:49:00+02:00",
   "instance_repository": "mikknikk/aiheseuranta",
   "task_class": "production",
   "run_id": "20261203-151554-p0200-production-3b1a2c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
