@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "maintenance_task_id": "debd8b95-6f9c-4c39-8f20-8c4f4e3e3a9d",
+  "maintenance_task_id": "integrity-review",
   "maintenance_type_id": "integrity-review",
   "description": "ESIMERKKI: instanssin rakenteen ja määritysviittausten tarkistus.",
   "enabled": false,
@@ -37,5 +37,8 @@
         "jitter_percent": 10
       }
     }
-  }
+  },
+  "legacy_ids": [
+    "debd8b95-6f9c-4c39-8f20-8c4f4e3e3a9d"
+  ]
 }
