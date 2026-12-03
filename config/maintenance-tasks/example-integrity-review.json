@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "maintenance_task_id": "integrity-review",
+  "maintenance_task_id": "example-integrity-review",
   "maintenance_type_id": "integrity-review",
   "description": "ESIMERKKI: instanssin rakenteen ja määritysviittausten tarkistus.",
   "enabled": false,
