@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "production_task_id": "3b1a2c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+  "production_task_id": "lichen-nutrition-research",
   "description": "Kertaluonteinen, ajallisesti rajaamaton tutkimus jäkälien käytöstä ihmisravintona ja ravintoaineiden lähteenä.",
   "enabled": true,
   "task_type": "research",
@@ -24,15 +24,32 @@
     }
   ],
   "instruction": "docs/production-tasks/lichen-nutrition-research.md",
-  "execution": {"mode": "manual"},
+  "execution": {
+    "mode": "manual"
+  },
   "execution_policy": {
     "task": {
       "deadline_seconds": 86400,
-      "retry": {"max_attempts": 1, "initial_delay_seconds": 60, "multiplier": 2, "max_delay_seconds": 3600, "jitter_percent": 10}
+      "retry": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 60,
+        "multiplier": 2,
+        "max_delay_seconds": 3600,
+        "jitter_percent": 10
+      }
     },
     "receiver": {
       "deadline_seconds": 3600,
-      "retry": {"max_attempts": 1, "initial_delay_seconds": 30, "multiplier": 2, "max_delay_seconds": 1800, "jitter_percent": 10}
+      "retry": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 30,
+        "multiplier": 2,
+        "max_delay_seconds": 1800,
+        "jitter_percent": 10
+      }
     }
-  }
+  },
+  "legacy_ids": [
+    "3b1a2c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d"
+  ]
 }
