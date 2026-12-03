@@ -4,6 +4,7 @@
   "description": "Kertaluonteinen, ajallisesti rajaamaton tutkimus jäkälien käytöstä ihmisravintona ja ravintoaineiden lähteenä.",
   "enabled": true,
   "task_type": "research",
+  "topic_id": "jakalat",
   "profiles": [],
   "settings": {
     "question": "Millaisia mahdollisuuksia, rajoitteita ja riskejä jäkälien käyttämiseen ihmisravintona liittyy?",
@@ -23,29 +24,15 @@
     }
   ],
   "instruction": "docs/production-tasks/lichen-nutrition-research.md",
-  "execution": {
-    "mode": "manual"
-  },
+  "execution": {"mode": "manual"},
   "execution_policy": {
     "task": {
       "deadline_seconds": 86400,
-      "retry": {
-        "max_attempts": 1,
-        "initial_delay_seconds": 60,
-        "multiplier": 2,
-        "max_delay_seconds": 3600,
-        "jitter_percent": 10
-      }
+      "retry": {"max_attempts": 1, "initial_delay_seconds": 60, "multiplier": 2, "max_delay_seconds": 3600, "jitter_percent": 10}
     },
     "receiver": {
       "deadline_seconds": 3600,
-      "retry": {
-        "max_attempts": 1,
-        "initial_delay_seconds": 30,
-        "multiplier": 2,
-        "max_delay_seconds": 1800,
-        "jitter_percent": 10
-      }
+      "retry": {"max_attempts": 1, "initial_delay_seconds": 30, "multiplier": 2, "max_delay_seconds": 1800, "jitter_percent": 10}
     }
   }
 }
