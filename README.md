@@ -2,7 +2,7 @@
 
 # Aiheseuranta
 
-Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. Se sisältää tämän instanssin aiheet, profiilit, tehtävätyypit, lähderekisterin, seurannan tilan, ajotiedot, toimitukset ja julkaisut. Yleiskäyttöisen tiedonkeruun tavoite ei rajoita instanssia uutisiin, tapahtumiin tai RSS:ään. Tavoitemalliin kuuluu myös erillinen `production`-tehtäväluokka. Cron-käynnisteinen yhteinen jono muodostaa nyt production-tehtäväpyyntöjä manuaalisten, ajastettujen ja tapahtumaperusteisten triggerien perusteella. Tehtäväpyynnöt ja kanoninen run-/event-historia tallennetaan V2:n `raportit-arkisto`-haaraan. Raportintuottajaa ei ole aktivoitu, joten tehtäväpyynnön muodostuminen ei vielä tuota raporttia.
+Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. Ohjelmistokiinnitys käyttää yksinkertaistettua yhden raportintuottajan mallia. Se sisältää tämän instanssin aiheet, profiilit, tehtävätyypit, lähderekisterin, seurannan tilan, ajotiedot, toimitukset ja julkaisut. Yleiskäyttöisen tiedonkeruun tavoite ei rajoita instanssia uutisiin, tapahtumiin tai RSS:ään. Tavoitemalliin kuuluu myös erillinen `production`-tehtäväluokka. Cron-käynnisteinen yhteinen jono muodostaa nyt production-tehtäväpyyntöjä manuaalisten, ajastettujen ja tapahtumaperusteisten triggerien perusteella. Tehtäväpyynnöt ja kanoninen run-/event-historia tallennetaan V2:n `raportit-arkisto`-haaraan. Raportintuottajaa ei ole aktivoitu, joten tehtäväpyynnön muodostuminen ei vielä tuota raporttia.
 
 ## Yleiskäyttöisyyden tavoite
 
