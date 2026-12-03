@@ -18,9 +18,9 @@ jobs:
   publish:
     if: inputs.confirm_publication == true
     name: Publish approved V2 content
-    uses: mikknikk/aiheseurain/.github/workflows/publish-pages-instance.yml@c8050e11cbc1c9ab885af865378a89e13eec56f8
+    uses: mikknikk/aiheseurain/.github/workflows/publish-pages-instance.yml@37d771ec2db3276e8695a548204c9062744786cc
     with:
-      software_revision: c8050e11cbc1c9ab885af865378a89e13eec56f8
+      software_revision: 37d771ec2db3276e8695a548204c9062744786cc
     permissions:
       contents: write
       pages: write
