@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "production_task_id": "6a4e7e7c-6e25-4b2d-8a2c-2a7d6a5e9f31",
+  "production_task_id": "example-research",
   "description": "Esimerkki kertaluonteisesta tutkimustehtävästä.",
   "enabled": false,
   "task_type": "research",
@@ -11,11 +11,23 @@
   },
   "inputs": [],
   "publication_targets": [
-    {"id": "research-html", "format": "html", "enabled": false, "settings": {}},
-    {"id": "research-rss", "format": "rss", "enabled": false, "settings": {}}
+    {
+      "id": "research-html",
+      "format": "html",
+      "enabled": false,
+      "settings": {}
+    },
+    {
+      "id": "research-rss",
+      "format": "rss",
+      "enabled": false,
+      "settings": {}
+    }
   ],
   "instruction": "docs/production-tasks/example-research.md",
-  "execution": {"mode": "manual"},
+  "execution": {
+    "mode": "manual"
+  },
   "execution_policy": {
     "task": {
       "deadline_seconds": 86400,
