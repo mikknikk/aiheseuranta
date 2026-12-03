@@ -60,3 +60,6 @@ Tyhjät hakemistot luodaan vasta, kun niihin lisätään ensimmäiset varsinaise
 
 
 **Nollaus 4.12.2026:** vanhat raportit, tehtäväpyynnöt, ajot ja toimitukset poistettiin aktiivisista haarasisällöistä. `data/producer/active-task.json` on tilassa `none`. Uudet operatiiviset haarat ovat `inbox` ja `arkisto`. Aiemmat suojatut haaranimet `raportit-inbox` ja `raportit-arkisto` ovat toistaiseksi jäädytettyjä; niitä ei käytetä uudessa toimintamallissa.
+
+
+Aiemmat suojatut haaranimet `raportit-inbox` ja `raportit-arkisto` ovat poistuneet käytöstä ja niiden nykyinen sisältö on tyhjennetty. Niiden Git-historia on edelleen julkisesti saavutettavissa, ja haarat säilytetään väliaikaisesti tietoturvaskannauksen piirissä, kunnes niiden suojaus voidaan poistaa ja haarat poistaa GitHubista.
