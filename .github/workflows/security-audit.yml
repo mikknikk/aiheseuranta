@@ -14,10 +14,10 @@ concurrency:
 jobs:
   audit:
     name: Audit all public instance branches and dependencies
-    uses: mikknikk/aiheseurain/.github/workflows/security-audit-instance.yml@7de06a773fcf526b8a811d2fe213ae0b29c447a5
+    uses: mikknikk/aiheseurain/.github/workflows/security-audit-instance.yml@eaa8003f02c58f2028a09de70f4618785f58bffb
     with:
       instance_repository: ${{ github.repository }}
       instance_revision: ${{ github.sha }}
-      software_revision: 7de06a773fcf526b8a811d2fe213ae0b29c447a5
+      software_revision: eaa8003f02c58f2028a09de70f4618785f58bffb
     permissions:
       contents: read

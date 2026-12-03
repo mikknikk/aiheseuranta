@@ -14,8 +14,8 @@ permissions:
 jobs:
   receive:
     name: Run pinned v2 receiver
-    uses: mikknikk/aiheseurain/.github/workflows/receive-v2-instance.yml@7de06a773fcf526b8a811d2fe213ae0b29c447a5
+    uses: mikknikk/aiheseurain/.github/workflows/receive-v2-instance.yml@eaa8003f02c58f2028a09de70f4618785f58bffb
     with:
-      software_revision: 7de06a773fcf526b8a811d2fe213ae0b29c447a5
+      software_revision: eaa8003f02c58f2028a09de70f4618785f58bffb
     permissions:
       contents: write
