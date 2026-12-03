@@ -23,15 +23,15 @@ python scripts/create_production_request.py \
 
 Työkalu tarkistaa tehtävän määrityksen, tehtävätyypin, profiilit, mahdollisen aiheen ja aikavälivaatimuksen. Se luo UUIDv4-tunnisteisen, instanssin aikavyöhykkeen mukaisen pyynnön hakemistoon `data/production-requests/`. Työkalu ei tee Git-committia.
 
-Tarkista luotu JSON-tiedosto ja commitoi se instanssirepositorion `main)-haaraan. Commit on varsinainen jonoon lisääminen: ulkoinen cron havaitsee pyynnön seuraavassa jonotarkistuksessa.
+Tarkista luotu JSON-tiedosto ja commitoi se instanssirepositorion ``main`-haaraan. Commit on varsinainen jonoon lisääminen. `data/production-requests/`-polkuun tehty push käynnistää jonotarkistuksen automaattisesti `main`-haarassa. Sama työnkulku voidaan käynnistää myös manuaalisesti.
 
 ## Mitä sen jälkeen tapahtuu
 
-- Jos jono on vapaa ja pyyntö on kelvollinen, cron voi muodostaa V2-production-tehtäväpyynnön ja kanonisen run-/event-historian `raportit-arkisto`-haaraan.
-- Jos jokin muu tehtävä on aktiivinen, pyyntö jää odottamaan myöhempää jonotarkistusta.
+- Jos jono on vapaa ja pyyntö on kelvollinen, jonotarkistus muodostaa V2-production-tehtäväpyynnön ja run-/event-historian `main`-haaraan. Tehtävä ja sen ajohistoria siirretään `arkisto`-haaraan vasta terminaalitilassa.
+- Jos jokin muu tehtävä on aktiivinen, pyyntö jää odottamaan seuraavaa jonotarkistusta.
 - Pyyntö säilytetään muuttumattomana myös kulutuksen jälkeen. Samaa `request_id`-tunnistetta ei voi käyttää kahden ajon luomiseen.
-- Tehtäväpyynnön muodostuminen ei vielä käynnistä raportintuottajaa. Tuottajan käynnistys on erillinen, toistaiseksi aktivoimaton vaihe.
+- Tehtäväpyynnön muodostuminen ei vielä käynnistä raportintuottajaa. Tuottajan käynnistys on erillinen vaihe. Aktiivinen tehtävä näkyy manifestissa, josta tuottaja lukee sen.
 
-`requester_id) on auditointiin tarkoitettu tunniste, ei käyttöoikeustarkistus. Varsinainen kirjoitusoikeus määräytyy GitHubin käyttöoikeuksista ja commitin tekijätiedoista. Älä tallenna pyyntöön salaisuuksia tai tarpeettomia henkilötietoja.
+``requester_id` on auditointiin tarkoitettu tunniste, ei käyttöoikeustarkistus. Varsinainen kirjoitusoikeus määräytyy GitHubin käyttöoikeuksista ja commitin tekijätiedoista. Älä tallenna pyyntöön salaisuuksia tai tarpeettomia henkilötietoja.
 
 Yhteinen tekninen sopimus ja CLI:n tarkempi kuvaus: [Aiheseurain / docs/task-queue.md](https://github.com/mikknikk/aiheseurain/blob/main/docs/task-queue.md#production-triggerit-333).
