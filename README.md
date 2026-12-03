@@ -1,10 +1,10 @@
 # Aiheseuranta
 
-Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. Se sisältää tämän instanssin aiheet, profiilit, tehtävätyypit, lähderekisterin, seurannan tilan, ajotiedot, toimitukset ja julkaisut. Yleiskäyttöisen tiedonkeruun tavoite ei rajoita instanssia uutisiin, tapahtumiin tai RSS:ään. Tavoitemalliin kuuluu myös erillinen `production`-tehtäväluokka kertaluonteiselle ja tarvittaessa toistuvalle sisällöntuotannolle; instanssiin on nyt lisätty myös passiivinen, pois käytöstä oleva production-tehtävän esimerkki ja rinnakkainen v2-määritysmalli. Tehtäväpyynnön v2-skeema ja instanssin v2-validointi tukevat kolmea tehtäväluokkaa, mutta nykyinen jono muodostaa edelleen v1-tehtäväpyyntöjä. Production-tehtävien jonotus, suoritus, vastaanotto ja julkaisu eivät ole käytössä.
+Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. Se sisältää tämän instanssin aiheet, profiilit, tehtävätyypit, lähderekisterin, seurannan tilan, ajotiedot, toimitukset ja julkaisut. Yleiskäyttöisen tiedonkeruun tavoite ei rajoita instanssia uutisiin, tapahtumiin tai RSS:ään. Tavoitemalliin kuuluu myös erillinen `production`-tehtäväluokka. Cron-käynnisteinen yhteinen jono muodostaa nyt production-tehtäväpyyntöjä manuaalisten, ajastettujen ja tapahtumaperusteisten triggerien perusteella. Tehtäväpyynnöt ja kanoninen run-/event-historia tallennetaan V2:n `raportit-arkisto`-haaraan. Raportintuottajaa ei ole aktivoitu, joten tehtäväpyynnön muodostuminen ei vielä tuota raporttia.
 
 ## Yleiskäyttöisyyden tavoite
 
-Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokumentti](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md) määrittelee tavoitteen. Aihe, tehtävätyyppi, suoritustapa, tulosaineisto ja julkaisu erotetaan toisistaan. Määritysten v2-skeemat ja passiivinen production-esimerkki on lisätty. Nykyinen aktiivisen tehtäväpyynnön muodostus ja toimituksen sopimus ovat silti v1; v2:n skeema- ja instanssivalidointi eivät vielä tarkoita production-tehtävien suoritus-, vastaanotto- tai julkaisuketjua.
+Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokumentti](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md) määrittelee tavoitteen. Aihe, tehtävätyyppi, suoritustapa, tulosaineisto ja julkaisu erotetaan toisistaan. Määritysten v2-skeemat ja passiivinen production-esimerkki on lisätty. V1:n aktiivisen tehtävän sopimus säilyy erillisenä. V2:n production-tehtävien jonotus ja toimitusten vastaanotto-/julkaisuketju ovat toteutettuja; raportintuottajan aktivointi on erillinen myöhempi vaihe.
 
 ## Repositorion vastuuraja
 
@@ -19,17 +19,17 @@ Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokume
 Instanssirepoon on luotu kaksi erillistä, aluksi tyhjää v2-haaraa:
 
 - `raportit-inbox`: vain käsittelemättömät toimituspaketit polussa `deliveries/{delivery_id}/`.
-- `raportit-arkisto`: v2:n kanoninen operatiivisen tilan haara. Ennen tuottajan käynnistymistä sinne tallennetaan `tasks/{run_id}/task.json`, `runs/{run_id}/run.json` ja `runs/{run_id}/events.jsonl`. Käsitellyt toimitukset ja niiden artefaktit arkistoidaan samaan haaraan.
+- `raportit-arkisto`: v2:n kanoninen operatiivisen tilan haara. Sinne tallennetaan tehtäväpyynnöt `tasks/{run_id}/task.json`, kanoniset ajot `runs/{run_id}/run.json` ja tapahtumat `runs/{run_id}/events.jsonl`. Käsitellyt toimitukset ja niiden artefaktit arkistoidaan samaan haaraan; julkaisut siirtyvät hyväksytyn julkaisuketjun kautta `main`-haaraan.
 
-`main` säilyttää nykyisen instanssisisällön ja v1-jonotuksen. V2:n toimituksia, run-tietueita tai tapahtumahistoriaa ei kirjoiteta `main`-haaraan. V2-tuottajaa tai automaattista vastaanoton käynnistystä ei ole aktivoitu. Instanssirepossa on manuaalisesti käynnistettävä vastaanottotyönkulku (`.github/workflows/receive-v2.yml`), mutta sitä ei ole vielä ajettu. Operatiiviset haarat ovat tässä vaiheessa tyhjiä lukuun ottamatta Gitin vaatimaa `.gitkeep`-paikkamerkkiä.
+`main` säilyttää nykyisen instanssisisällön ja v1-jonotuksen. V2:n toimituksia, run-tietueita tai tapahtumahistoriaa ei kirjoiteta `main`-haaraan. V2-tuottajaa ei ole aktivoitu. Vastaanotto ja julkaisu suoritetaan cronin käynnistämän V2-orkestroinnin osana. `raportit-inbox` sisältää vain käsittelemättömät toimitukset; hyväksytyt ja hylätyt toimitukset säilyvät arkistossa.
 
 ## Käyttöönoton tila
 
 Instanssin perustietojen ja ohjelmistorevision kiinnityksen validointi on toteutettu. Vaiheen 3 määritysmalli sisältää v1-esimerkkien lisäksi uuden v2-tutkimustehtävätyypin, v2-aihemäärityksen sekä yhden käytöstä poistetun production-tehtävän. Uudet esimerkit on lisätty vain sopimusten ja validoinnin testaamiseksi.
 
-**Yhtään varsinaista seurantaa, production-tehtävää tai ylläpitotehtävää ei ole aktivoitu.** Esimerkkiaiheen ja ylläpitotehtävän enabled-arvo on false. Lähderekisteri on tarkoituksella tyhjä, koska käyttäjän hyväksymiä lähdejoukkoja ei ole vielä määritelty. Esimerkkien suoritusvälejä tai paikkamerkkitietoja ei tule tulkita käyttöön hyväksytyiksi asetuksiksi.
+Jäkälien ravintokäyttöä koskeva production-tehtävä on määritelty käyttöön otetuksi ja manuaalisesti käynnistettäväksi (`execution.mode=manual`). Sen voi lisätä jonoon erillisellä ihmiskäyttäjän pyynnöllä. Tämä ei tarkoita, että raportintuottaja olisi aktiivinen tai että tehtävä olisi jo jonossa. Lähderekisterin ja aihekohtaisten määritysten käyttöönotto edellyttää niiden omaa hyväksyntää.
 
-Varsinaista v2-tehtäväpyyntöjen muodostusta, ajastusta tai raportintuotantoa ei ole otettu käyttöön. Manuaalinen v2-vastaanottotyönkulku on lisätty mutta sitä ei ole ajettu. RSS-julkaisua, Valvomoa tai RSS-lukijaa ei ole otettu käyttöön. Niitä ei saa pitää toimivina ennen vastaavien työnkulkujen ja tarkistusten toteutusta ja testausta.
+V2-tehtäväpyyntöjen muodostus on toteutettu cron-käynnisteisessä jonotarkistuksessa. Production-tehtävien manuaalinen, ajastettu ja tapahtumaperusteinen jonotus on tuettu. Raportintuottajan automaattinen käynnistys on edelleen toteuttamatta/aktivoimatta. RSS-julkaisun ja käyttöliittymäkomponenttien tila on arvioitava niiden omien toteutus- ja hyväksymiskriteerien perusteella.
 
 Instanssirepon Pages-julkaisu on pois käytöstä (has_pages: false, homepage: null, tarkistettu 30.11.2026). Uutta Pages-julkaisua ei oteta käyttöön ennen kuin erikseen muodostetun ja validoidun julkisen aineiston julkaisuketju on toteutettu.
 
@@ -48,7 +48,7 @@ Tämä repositorio on julkinen. Älä koskaan tallenna tänne salasanoja, API-av
 - config/maintenance-tasks/: käytöstä poistettu ylläpitotehtävän esimerkki.
 - data/sources/registry.json: yhteinen lähderekisteri; tällä hetkellä tyhjä.
 - data/tehtava.json: v1-jonon ainoa aktiivisen tehtäväpyynnön tiedosto `main`-haarassa; sitä ei ole luotu, koska aktiivista v1-tehtävää ei ole.
-- docs/: instanssin toimintaa, tehtävätyyppejä, profiileja, aiheita, ylläpitotehtäviä, tehtävän noutoa ja lähderekisteriä kuvaava dokumentaatio.
+- docs/: instanssin toimintaa, tehtävätyyppejä, profiileja, aiheita, ylläpitotehtäviä, tehtävän noutoa ja lähderekisteriä kuvaava dokumentaatio; manuaalisen production-pyynnön ohje on tiedostossa `docs/manuaalinen-production-pyynto.md`.
 - feeds/: nykyisen toteutusmallin RSS-syötteet aihe- ja tehtävätyyppikohtaisesti; RSS ei ole yleiskäyttöisen tavoitemallin ainoa julkaisumuoto.
 - Muiden tulosaineistojen ja julkaisujen hakemisto- ja tiedostorakenne määritellään vasta yleisen toimitus- ja julkaisusopimuksen toteutuksen yhteydessä.
 - site/: myöhemmin erikseen muodostettavat Pages-sivuston julkaistavat tiedostot.
