@@ -1,7 +1,7 @@
 # Instanssirepositorion rakenne
 
 **Päivitetty:** 4.12.2026  
-**Tila:** V2-only-migraatio toteutettu 4.12.2026; Muumi-seurannan ensimmäinen V2-pilotti käynnissä.
+**Tila:** V2-only-migraatio valmis; Muumi-seuranta aktivoitu 4.12.2026 ja ensimmäinen V2-tehtävä odottaa ulkoisen cronin normaalia käsittelyä.
 
 ## Tarkoitus
 
@@ -66,12 +66,12 @@ Yhteinen käynnistin ja tuottajaprompti ylläpidetään ohjelmistorepossa. Käyn
 
 ## Ensimmäinen V2-pilotti: Muumit
 
-Muumit-aiheen V2-määritys on valmis, mutta aihe on toistaiseksi pois käytöstä, kunnes vanhan RSS-syötteen julkisen osoitteen siirto on sovittu. Aiheen määritys on `config/topics/muumit.json`, profiili `config/profiles/muumit-global-news.json` ja tehtävätyyppi `news-report`. Seuranta kattaa maailmanlaajuisen uutisoinnin kaikilla kielillä, raportoi suomeksi ja julkaisee RSS-kohteeseen.
+Muumit-seuranta on aktivoitu V2-mallissa. Aiheen määritys on `config/topics/muumit.json`, profiili `config/profiles/muumit-global-news.json` ja tehtävätyyppi `news-report`. Seuranta kattaa maailmanlaajuisen uutisoinnin kaikilla kielillä, raportoi suomeksi ja julkaisee uuden RSS-syötteen osoitteeseen `https://mikknikk.github.io/aiheseuranta/feeds/muumit-news-report.xml`. Vanhaa RSS-syötettä tai vanhoja ajo- ja arkistotietoja ei siirretä.
 
-Ensimmäinen raportointijakso alkaa 1.12.2026 ilman ennalta määrättyä päättymispäivää. Raportointiväli on yksi päivä. Seuraavan raportin alku johdetaan edellisen hyväksytyn toimituksen toteutuneesta päättymishetkestä.
+Ensimmäinen raportointijakso alkaa 1.12.2026 ilman ennalta määrättyä päättymispäivää. Raportointiväli on yksi päivä. Ensimmäisen raportin jakso alkaa 1.12.2026 ja on avoin päättymishetkeen asti. Seuraavan raportin alku johdetaan edellisen hyväksytyn toimituksen toteutuneesta päättymishetkestä.
 
 Lähdehaku voi käyttää rekisterin ulkopuolisia lähteitä kyseisessä ajossa. Pysyvät lähderekisterimuutokset ovat pois käytöstä, kunnes ihmisen hyväksyntään perustuva ylläpitoketju (#334) on toteutettu.
 
 ## V1:n poistaminen
 
-V1:n aktiiviset tehtävä-, ajo-, toimitus-, skeema-, validointi- ja workflow-polut on poistettu. Git-historiaa tai aiemmin julkaistuja RSS-itemeitä ei kirjoiteta uudelleen. Mahdollinen vanha aineisto säilytetään muuttumattomana historiatietona, mutta sitä ei lueta aktiivisen tehtäväjonon tai käyttöliittymien lähteenä.
+V1:n aktiiviset tehtävä-, ajo-, toimitus-, skeema-, validointi- ja workflow-polut on poistettu. Git-historiaa ei kirjoiteta uudelleen. Vanhat RSS-syötteet, arkistoidut ajot, toimitustiedot ja jonotarkistusten historia voidaan poistaa; 4.12.2026 vanhat instanssin ajo- ja arkistotiedot tyhjennettiin ennen Muumi-pilottia. Uudet V2-ajot alkavat puhtaalta pöydältä.
