@@ -19,9 +19,9 @@ concurrency:
 jobs:
   update:
     name: Update pinned software revision
-    uses: mikknikk/aiheseurain/.github/workflows/update-instance-software-pin.yml@6875e9255e341629b281f85d74784262a103a6f2
+    uses: mikknikk/aiheseurain/.github/workflows/update-instance-software-pin.yml@c37e08a2600889a8838d77501e8c0676b280ba4c
     with:
       software_revision: ${{ inputs.software_revision }}
-      updater_revision: 6875e9255e341629b281f85d74784262a103a6f2
+      updater_revision: c37e08a2600889a8838d77501e8c0676b280ba4c
     permissions:
       contents: write
