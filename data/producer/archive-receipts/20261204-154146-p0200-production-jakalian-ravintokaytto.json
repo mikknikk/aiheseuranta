@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "20261204-154146-p0200-production-jakalian-ravintokaytto",
+  "archive_revision": "dca900284d51ce654321843dc0442b814495b1b4",
+  "archive_record_path": "run-archives/20261204-154146-p0200-production-jakalian-ravintokaytto/archive.json",
+  "archive_record_sha256": "1e5f20d0f0199afd2cc579d0617270bbcb712231498debbee237a7ef4378a0a6",
+  "source": {
+    "task_snapshot": "981aec4f133ee5e29488b091c0ee22fee25f4195b37d69ae2d96755f04921480",
+    "run": "5df7825ae64e21faa50542efb8d47af399f98d2c95c0603e399078b9f8197615",
+    "events": "425bd11dfb4727e0340131a035335500d326748f317fba617d9ea56e7bf7d6f8"
+  },
+  "archive": {
+    "task_snapshot": {
+      "path": "tasks/20261204-154146-p0200-production-jakalian-ravintokaytto/task.json",
+      "sha256": "981aec4f133ee5e29488b091c0ee22fee25f4195b37d69ae2d96755f04921480"
+    },
+    "run": {
+      "path": "runs/20261204-154146-p0200-production-jakalian-ravintokaytto/run.json",
+      "sha256": "90c2061c404f0e5dee1e0771cfecd7d7d929910643ecd2ebe227551ede914159"
+    },
+    "events": {
+      "path": "runs/20261204-154146-p0200-production-jakalian-ravintokaytto/events.jsonl",
+      "sha256": "be7b628be71e727693e02f1d57aa08cbf057ead1d45926cc9d0861f2388f16a1"
+    }
+  },
+  "archived_at": "2026-12-04T14:47:44+00:00"
+}
