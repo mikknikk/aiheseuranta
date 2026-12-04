@@ -1,11 +1,6 @@
 name: Process Aiheseurain v2 inbox
 
 on:
-  push:
-    branches:
-      - inbox
-    paths:
-      - "deliveries/**"
   workflow_dispatch:
 
 permissions:
