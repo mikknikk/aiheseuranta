@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "muumit-global-news",
+  "task_type": "news-report",
+  "description": "Muumi-aiheen maailmanlaajuinen uutisseuranta kaikilla kielillä.",
+  "settings": {
+    "content_scope": "Kaikki merkittävät Muumeihin liittyvät uutiset maailmanlaajuisesti ja kaikilla kielillä. Käsittele löydetyt lähteet ja raportoi olennaiset havainnot suomeksi."
+  },
+  "instruction": "docs/profiles/muumit-global-news.md"
+}
