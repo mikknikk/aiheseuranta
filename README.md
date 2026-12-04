@@ -1,6 +1,6 @@
 # Aiheseuranta
 
-Tämä repositorio on Aiheseurainin käyttäjäkohtainen instanssi. Yhteinen ohjelmisto, skeemat, uudelleenkäytettävät työnkulut ja promptit ylläpidetään repositoriossa [mikknikk/aiheseurain](https://github.com/mikknikk/aiheseurain).
+Tämä repositorio on Aiheseuraimen käyttäjäkohtainen instanssi. Yhteinen ohjelmisto, skeemat, uudelleenkäytettävät työnkulut ja promptit ylläpidetään repositoriossa [mikknikk/aiheseurain](https://github.com/mikknikk/aiheseurain).
 
 ## Toimintamalli
 
