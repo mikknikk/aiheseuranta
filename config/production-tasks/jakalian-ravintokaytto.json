@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "production_task_id": "jakalian-ravintokaytto",
+  "description": "Kertaluonteinen tutkimus jäkälien käytöstä ravintona ja ravintoaineiden lähteenä.",
+  "enabled": true,
+  "task_type": "research",
+  "topic_id": "jakalian-ravintokaytto",
+  "profiles": [],
+  "settings": {
+    "question": "Millaisia mahdollisuuksia, rajoitteita ja riskejä jäkälien käyttöön ravintona ja ravintoaineiden lähteenä liittyy?",
+    "scope": "Ajaton kokonaiskuva. Selvitä ravintosisältö ja ravitsemuksellinen merkitys; historiallinen ja kulttuurinen käyttö; ravinnoksi soveltuvat jäkälälajit ja lajintunnistuksen vaikeudet; haitalliset yhdisteet, myrkyllisyys ja elintarviketurvallisuus; käsittely- ja valmistusmenetelmät; nykyinen tutkimus, teknologiset ja kaupalliset sovellukset sekä tulevaisuuden mahdollisuudet; ekologinen kestävyys ja keruun vaikutukset. Erota toisistaan ihmisravinto, eläinten rehu ja muut ravintoainekäytöt. Älä anna yleisluontoista keruu- tai syömisohjetta, joka voisi johtaa väärin tunnistetun tai käsittelemättömän jäkälän nauttimiseen."
+  },
+  "inputs": [],
+  "publication_targets": [
+    {
+      "id": "lichen-research-html",
+      "format": "html",
+      "enabled": true,
+      "settings": {}
+    }
+  ],
+  "instruction": "docs/production-tasks/jakalian-ravintokaytto.md",
+  "execution": {
+    "mode": "manual"
+  },
+  "execution_policy": {
+    "task": {
+      "deadline_seconds": 86400,
+      "retry": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 60,
+        "multiplier": 2,
+        "max_delay_seconds": 3600,
+        "jitter_percent": 10
+      }
+    },
+    "receiver": {
+      "deadline_seconds": 3600,
+      "retry": {
+        "max_attempts": 1,
+        "initial_delay_seconds": 30,
+        "multiplier": 2,
+        "max_delay_seconds": 1800,
+        "jitter_percent": 10
+      }
+    }
+  }
+}
