@@ -20,7 +20,7 @@ Muumi-seuranta on aktivoitu V2-mallissa. Ensimmäisen tehtävän muodostaa ulkoi
 - raportit suomeksi;
 - RSS-julkaisukohde on määritetty.
 
-Aihekohtainen määritys on `config/topics/muumit.json`, profiili `config/profiles/muumit-global-news.json` ja tehtävätyyppi `news-report`. Uusi RSS-syöte julkaistaan automaattisesti osoitteeseen `https://mikknikk.github.io/aiheseuranta/feeds/muumit-news-report.xml`. Vanhaa RSS-syötettä tai aiempia ajo- ja arkistotietoja ei siirretä uuteen syötteeseen. Seuraava raportointijakso alkaa aina edellisen hyväksytyn toimituksen toteutuneesta päättymishetkestä.
+Aihekohtainen määritys on `config/topics/muumit.json`, profiili `config/profiles/muumit-global-news.json` ja tehtävätyyppi `news-report`. Uusi RSS-syöte julkaistaan automaattisesti osoitteeseen `https://mikknikk.github.io/aiheseuranta/feeds/muumit/news-report.xml`. Vanhaa RSS-syötettä tai aiempia ajo- ja arkistotietoja ei siirretä uuteen syötteeseen. Seuraava raportointijakso alkaa aina edellisen hyväksytyn toimituksen toteutuneesta päättymishetkestä.
 
 Lähdehaku saa käyttää myös lähderekisterin ulkopuolisia lähteitä kyseisessä ajossa. Pysyvät lähderekisterimuutokset eivät ole käytössä ennen erillisen hyväksyntäketjun valmistumista (#334).
 
