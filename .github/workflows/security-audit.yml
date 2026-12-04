@@ -1,7 +1,6 @@
 name: A16 security audit
 
 on:
-  push:
   workflow_dispatch:
 
 permissions:
