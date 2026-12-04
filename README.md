@@ -12,7 +12,7 @@ V2-only-toteutus ja nykyisen instanssin määritykset validoitiin onnistuneesti 
 
 ## Muumi-seuranta
 
-Muumi-aihe on käytössä V2-seurantana:
+Muumi-aiheen V2-määritys on valmis, mutta aihe on toistaiseksi pois käytöstä, kunnes vanhan RSS-syötteen julkisen osoitteen siirto on sovittu:
 
 - maailmanlaajuinen seuranta, kaikki kielet ja alueet;
 - raportointijakson ensimmäinen alku 1.12.2026, ei ennalta määrättyä päättymispäivää;
@@ -20,7 +20,7 @@ Muumi-aihe on käytössä V2-seurantana:
 - raportit suomeksi;
 - RSS-julkaisukohde on määritetty.
 
-Aihekohtainen määritys on `config/topics/muumit.json`, profiili `config/profiles/muumit-global-news.json` ja tehtävätyyppi `news-report`. Ensimmäisen tehtävän muodostaa ulkoinen V2-orkestrointi. Seuraava raportointijakso alkaa aina edellisen hyväksytyn toimituksen toteutuneesta päättymishetkestä.
+Aihekohtainen määritys on `config/topics/muumit.json`, profiili `config/profiles/muumit-global-news.json` ja tehtävätyyppi `news-report`. Aihe aktivoidaan, kun julkisen syöteosoitteen siirtotapa on vahvistettu; sen jälkeen ensimmäisen tehtävän muodostaa ulkoinen V2-orkestrointi. Seuraava raportointijakso alkaa aina edellisen hyväksytyn toimituksen toteutuneesta päättymishetkestä.
 
 Lähdehaku saa käyttää myös lähderekisterin ulkopuolisia lähteitä kyseisessä ajossa. Pysyvät lähderekisterimuutokset eivät ole käytössä ennen erillisen hyväksyntäketjun valmistumista (#334).
 
