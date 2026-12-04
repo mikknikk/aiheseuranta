@@ -18,7 +18,7 @@ V2-määritysskeemat, tehtäväpyynnön v2-skeema ja production-tehtävien manua
 
 - .github/workflows/start-instance.yml: instanssin käynnistys- ja validointityönkulku.
 - .github/workflows/receive-v2.yml: `inbox`-haaran toimituspushista käynnistyvä vastaanottotyönkulku.
-- config/instance.json ja config/software.json: instanssin perustiedot ja ohjelmistokiinnitys.
+- config/instance.json: instanssin perustiedot.
 - config/task-types/: tehtävätyyppien esimerkkimääritykset.
 - config/profiles/: uudelleenkäytettävät profiilit.
 - config/topics/: käytöstä poistettu esimerkkiaihe.
@@ -97,7 +97,7 @@ Tehtävän nouto-ohje on erillinen Markdown-tiedosto [tehtävän nouto-ohje](teh
 
 .github/workflows/start-instance.yml käynnistyy määritysten ja niiden ohjeiden muutoksista sekä manuaalisesti. Se kutsuu ohjelmistorepon täsmälliseen commit-SHA:han kiinnitettyä uudelleenkäytettävää työnkulkua.
 
-Ohjelmistorepon yhteinen työnkulku tarkistaa ohjelmistokiinnityksen ja instanssin perustiedot, määritysten eheyden sekä mahdollisen kanonisen tehtäväpyynnön. Jos `data/tehtava.json` on olemassa, se validoidaan ensin tehtäväpyynnön JSON Schemaa ja sen jälkeen toiminnallisia viittaus-, revisio-, aikavyöhyke- ja snapshot-sääntöjä vasten. Tehtäväpyyntöä ei tarjota raportintuottajalle, jos jokin tarkistus epäonnistuu.
+Ohjelmistorepon yhteinen työnkulku hakee ohjelmiston `main`-haarasta ja tarkistaa instanssin perustiedot, määritysten eheyden sekä mahdollisen kanonisen tehtäväpyynnön. Jos `data/tehtava.json` on olemassa, se validoidaan ensin tehtäväpyynnön JSON Schemaa ja sen jälkeen toiminnallisia viittaus-, revisio-, aikavyöhyke- ja snapshot-sääntöjä vasten. Tehtäväpyyntöä ei tarjota raportintuottajalle, jos jokin tarkistus epäonnistuu.
 
 ## Pages-julkaisun tila
 

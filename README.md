@@ -12,8 +12,8 @@ Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokume
 
 - **Tämä repositorio** sisältää instanssikohtaiset määritykset ja tiedot.
 - **[Aiheseurain-ohjelmisto](https://github.com/mikknikk/aiheseurain)** sisältää yhteisen ohjelmistokoodin, skeemat, uudelleenkäytettävät työnkulut, yhteiset promptit ja käyttöliittymät.
-- Instanssi käyttää ohjelmistorepositoriossa määriteltyä täsmällistä commit-revisiota. Käytettävä revisio määritellään tiedostossa config/software.json.
-- Instanssin käynnistystyönkulku kutsuu ohjelmistorepon täsmälliseen commit-SHA:han kiinnitettyä uudelleenkäytettävää validointityönkulkua. Yhteinen tarkistuslogiikka ja sen testit ylläpidetään vain ohjelmistorepossa; tarkistus lukee instanssirepon omat määritystiedostot.
+- Instanssin työnkulut käyttävät yhteisen ohjelmistorepositorion `main`-haaraa. Jokainen ajo kirjaa käyttämänsä todellisen ohjelmistorevision SHA:n tehtävä- ja ajotietoihin.
+- Instanssin käynnistystyönkulku kutsuu ohjelmistorepon `main`-haaraan sidottua uudelleenkäytettävää validointityönkulkua. Yhteinen tarkistuslogiikka ja sen testit ylläpidetään vain ohjelmistorepossa; tarkistus lukee instanssirepon omat määritystiedostot.
 
 
 ### Raportintuottajan instanssiasetus
@@ -50,7 +50,7 @@ Tämä repositorio on julkinen. Älä koskaan tallenna tänne salasanoja, API-av
 ## Hakemistorakenne
 
 - .github/workflows/: instanssin käynnistys- ja validointityönkulku sekä manuaalinen v2-vastaanoton käynnistys.
-- config/instance.json ja config/software.json: instanssin perustiedot ja ohjelmistokiinnitys.
+- config/instance.json: instanssin perustiedot.
 - config/task-types/: esimerkinomaiset tehtävätyyppimääritykset.
 - config/profiles/: uudelleenkäytettävät esimerkkiprofiilit.
 - config/topics/: aihekohtaiset määritykset.
