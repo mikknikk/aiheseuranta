@@ -95,9 +95,9 @@ Tehtävän nouto-ohje on erillinen Markdown-tiedosto [tehtävän nouto-ohje](teh
 
 ## Käynnistys ja validointi
 
-.github/workflows/start-instance.yml on vain manuaalisesti käynnistettävä tarkistus; tiedosto- tai hakemistomuutokset eivät käynnistä sitä. Se kutsuu ohjelmistorepon uudelleenkäytettävää työnkulkua `@main`-viittauksella. Jonotustyönkulku lukee ohjelmistocheckoutin todellisen commit-SHA:n ja kirjaa sen tehtävän ja ajon `software_revision`-arvoksi; Pages-julkaisun varmennus kirjaa oman ohjelmistorevisionsa turvallisuusportin tietoihin. A16-tarkistus sallii `@main`-viittauksen vain Aiheseuraimen omille reusable-workflow-kutsuille; kolmannen osapuolen Actions- ja reusable workflow -viittaukset pysyvät SHA-kiinnitettyinä.
+.github/workflows/start-instance.yml on vain manuaalisesti käynnistettävä tarkistus; tiedosto- tai hakemistomuutokset eivät käynnistä sitä. Se kutsuu ohjelmistorepon uudelleenkäytettävää työnkulkua `@main`-viittauksella. Tehtävän `software_revision` voi säilyä informatiivisena luontitietona; sitä ei verrata nykyiseen ohjelmistorevisioon eikä sillä estetä tehtävän käsittelyä. Ohjelmistokoodi ja skeemat luetaan aina ohjelmistorepon `main`-haarasta. A16-tarkistus sallii `@main`-viittauksen vain Aiheseuraimen omille reusable-workflow-kutsuille; kolmannen osapuolen Actions- ja reusable workflow -viittaukset pysyvät SHA-kiinnitettyinä.
 
-Ohjelmistorepon yhteinen työnkulku hakee ohjelmiston `main`-haarasta ja tarkistaa instanssin perustiedot, määritysten eheyden sekä mahdollisen kanonisen tehtäväpyynnön. Jos `data/tehtava.json` on olemassa, se validoidaan ensin tehtäväpyynnön JSON Schemaa ja sen jälkeen toiminnallisia viittaus-, revisio-, aikavyöhyke- ja snapshot-sääntöjä vasten. Tehtäväpyyntöä ei tarjota raportintuottajalle, jos jokin tarkistus epäonnistuu.
+Ohjelmistorepon yhteinen työnkulku hakee ohjelmiston `main`-haarasta ja tarkistaa instanssin perustiedot, määritysten eheyden sekä mahdollisen kanonisen tehtäväpyynnön. Jos `data/tehtava.json` on olemassa, se validoidaan ensin tehtäväpyynnön JSON Schemaa ja sen jälkeen toiminnallisia viittaus-, revisio-, aikavyöhyke- ja snapshot-sääntöjä vasten. Tehtäväpyyntöä ei tarjota raportintuottajalle, jos instanssimääritysten, instanssirevision tai muun tehtäväsopimuksen tarkistus epäonnistuu. Ohjelmistorevision yhteensopivuutta ei tarkisteta.
 
 ## Pages-julkaisun tila
 
@@ -129,7 +129,7 @@ Näitä tunnisteita ei saa käyttää toistensa sijasta. Ajokohtaiset revisiot t
 
 ## Ulkoinen cron -ajastus
 
-Ulkoinen Linux-palvelimen cron on Aiheseuraimen ainoa automaattinen käsittelykierroksen käynnistäjä. Palvelin lähettää GitHub API:n `workflow_dispatch`-pyynnön instanssin `queue-check.yml`-työnkululle; varsinainen jonotarkistus ja Aiheseuraimen käsittely pysyvät GitHub Actionsissa.
+Ulkoinen Linux-palvelimen cron on Aiheseuraimen ainoa automaattinen käsittelykierroksen käynnistäjä. Palvelin lähettää GitHub API:n `workflow_dispatch`-pyynnön instanssin `orchestrate-v2.yml`-työnkululle. Se kutsuu yhtä orkestrointia, joka hoitaa jonotuksen, vastaanoton, julkaisun ja arkistoinnin.
 
 Cron lähettää yhden `workflow_dispatch`-pyynnön orkestrointityönkululle. Jonotus, vastaanotto, julkaisu ja arkistointi tapahtuvat saman orkestroinnin sisällä. Hakemistomuutokset eivät käynnistä käsittelyä erikseen. Ohjelmistorepon [ulkoisen cron-ajastuksen ohje](https://github.com/mikknikk/aiheseurain/blob/main/docs/external-cron-trigger.md) sisältää asennettavan skriptin, ympäristötiedoston mallin, käyttöoikeudet ja crontab-esimerkin.
 
