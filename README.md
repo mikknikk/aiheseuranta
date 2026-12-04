@@ -2,7 +2,7 @@
 
 # Aiheseuranta
 
-Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. V2:n aktiivinen tehtävä on suoraan `data/producer/tehtava.json`-tiedostossa, odottavat ehdokkaat `data/producer/tehtavajono/`-hakemistossa ja run-/event-historia `data/producer/runs/`-hakemistossa. Tehtävä ja sen ajohistoria siirretään `arkisto`-haaraan vasta terminaalitilassa. Yksi manuaalinen jäkälätutkimuksen tehtävä on tällä hetkellä aktiivinen; sen toimitus on `inbox`-haarassa ja odottaa vastaanottoa. Raportintuottajaa tai ChatGPT:n ajoitettua tehtävää ei ole aktivoitu.
+Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. V2:n aktiivinen tehtävä on suoraan `data/producer/tehtava.json`-tiedostossa, odottavat ehdokkaat `data/producer/tehtavajono/`-hakemistossa ja run-/event-historia `data/producer/runs/`-hakemistossa. Tehtävä ja sen ajohistoria siirretään `arkisto`-haaraan vasta terminaalitilassa. Raportintuottajaa tai ChatGPT:n ajoitettua tehtävää ei ole aktivoitu. Aktiivista V2-tehtävää ei tällä hetkellä ole.
 
 ## Yleiskäyttöisyyden tavoite
 
@@ -29,7 +29,7 @@ Instanssirepon operatiiviset haarat ovat:
 
 Instanssin perustietojen ja ohjelmistorevision kiinnityksen validointi on toteutettu. Vaiheen 3 määritysmalli sisältää v1-esimerkkien lisäksi uuden v2-tutkimustehtävätyypin, v2-aihemäärityksen sekä yhden käytöstä poistetun production-tehtävän. Uudet esimerkit on lisätty vain sopimusten ja validoinnin testaamiseksi.
 
-Jäkälien ravintokäyttöä koskeva tehtävämääritys säilyy uudelleenkäytettävänä konfiguraationa. Sen pohjalta muodostettu V2-production-tehtävä on aktiivinen tiedostossa `data/producer/tehtava.json`; sen run-tietue on `data/producer/runs/20261204-014945-p0200-production-lichen-nutrition-research/`-hakemistossa. Tehtävän toimitus on inboxissa, mutta vastaanottoa ja arkistointia ei ole vielä vahvistettu. Lähderekisterin ja aihekohtaisten määritysten laajempi käyttöönotto edellyttää niiden omaa hyväksyntää.
+Jäkälien ravintokäyttöä koskeva kokeellinen tehtävä, sen aktiivinen tehtäväpyyntö, run-tietue, pyyntö, aihe- ja tehtävämääritykset sekä inbox-toimitus on poistettu. Aiempi tutkimus ei kuulu enää aktiiviseen tai odottavaan tehtäväkantaan.
 
 V2-tehtäväpyyntöjen muodostus on toteutettu cron-käynnisteisessä jonotarkistuksessa. Production-tehtävien manuaalinen, ajastettu ja tapahtumaperusteinen jonotus on tuettu. Raportintuottajan automaattinen käynnistys on edelleen toteuttamatta/aktivoimatta. RSS-julkaisun ja käyttöliittymäkomponenttien tila on arvioitava niiden omien toteutus- ja hyväksymiskriteerien perusteella.
 
@@ -45,8 +45,8 @@ Tämä repositorio on julkinen. Älä koskaan tallenna tänne salasanoja, API-av
 - config/instance.json ja config/software.json: instanssin perustiedot ja ohjelmistokiinnitys.
 - config/task-types/: esimerkinomaiset tehtävätyyppimääritykset.
 - config/profiles/: uudelleenkäytettävät esimerkkiprofiilit.
-- config/topics/: käytöstä poistettu esimerkkiaihe ja seurattavan yhdistelmän pysyvä tracking_id.
-- config/production-tasks/: käytöstä poistettu production-tehtävän esimerkki.
+- config/topics/: aihekohtaiset määritykset.
+- config/production-tasks/: kertaluonteiset tuotantotehtävien määritykset.
 - config/maintenance-tasks/: käytöstä poistettu ylläpitotehtävän esimerkki.
 - data/sources/registry.json: yhteinen lähderekisteri; tällä hetkellä tyhjä.
 - data/tehtava.json: v1-jonon ainoa aktiivisen tehtäväpyynnön tiedosto `main`-haarassa; sitä ei ole luotu, koska aktiivista v1-tehtävää ei ole.
@@ -62,7 +62,7 @@ Tyhjät hakemistot luodaan vasta, kun niihin lisätään ensimmäiset varsinaise
 
 
 
-**Nollaus ja ensimmäinen V2-production-tehtävä 4.12.2026:** vanhat raportit, tehtäväpyynnöt, ajot ja toimitukset poistettiin aktiivisista haarasisällöistä. Uudessa mallissa V2:n aktiivinen tehtävä on `data/producer/tehtava.json`, ei erillinen manifesti. Ensimmäinen manuaalinen jäkälätutkimuksen tehtävä on aktiivinen, ja sen toimitus odottaa vastaanottoa `inbox`-haarassa.
+**Nollaus 4.12.2026:** vanhat raportit, tehtäväpyynnöt, ajot ja toimitukset poistettiin aktiivisista haarasisällöistä. Kokeellinen jäkälätutkimuksen tehtävä ja siihen liittyvä inbox-toimitus poistettiin myöhemmin kokonaan.
 
 
 Aiemmat suojatut haaranimet `raportit-inbox` ja `raportit-arkisto` on poistettu GitHubista. Niitä ei käytetä uudessa toimintamallissa; aiempi Git-historia voi edelleen olla saavutettavissa muiden commitien kautta.
