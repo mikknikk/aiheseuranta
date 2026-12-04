@@ -66,7 +66,7 @@ Yhteinen käynnistin ja tuottajaprompti ylläpidetään ohjelmistorepossa. Käyn
 
 ## Ensimmäinen V2-pilotti: Muumit
 
-Muumit-seuranta on käytössä. Aiheen määritys on `config/topics/muumit.json), profiili `config/profiles/muumit-global-news.json) ja tehtävätyyppi `news-report). Seuranta kattaa maailmanlaajuisen uutisoinnin kaikilla kielillä, raportoi suomeksi ja julkaisee RSS-kohteeseen.
+Muumit-seuranta on käytössä. Aiheen määritys on `config/topics/muumit.json`, profiili `config/profiles/muumit-global-news.json` ja tehtävätyyppi `news-report`. Seuranta kattaa maailmanlaajuisen uutisoinnin kaikilla kielillä, raportoi suomeksi ja julkaisee RSS-kohteeseen.
 
 Ensimmäinen raportointijakso alkaa 1.12.2026 ilman ennalta määrättyä päättymispäivää. Raportointiväli on yksi päivä. Seuraavan raportin alku johdetaan edellisen hyväksytyn toimituksen toteutuneesta päättymishetkestä.
 
