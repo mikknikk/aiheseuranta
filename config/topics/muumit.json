@@ -3,7 +3,7 @@
   "topic_id": "muumit",
   "tracking_id": "651a2371-13db-4e4b-a27f-5ad5224c0920",
   "task_type": "news-report",
-  "enabled": false,
+  "enabled": true,
   "profiles": [
     "muumit-global-news"
   ],
