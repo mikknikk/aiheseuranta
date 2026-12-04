@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Jäkälien käyttö ravintona ja ravintoaineiden lähteenä – lähde- ja väiteaineisto",
+  "language": "fi",
+  "method": "Kohdennettu haku viranomais-, tutkimus- ja asiantuntijalähteistä; väitteet on sidottu lähteisiin ja rajoituksiin.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Frequently asked questions regarding novel foods",
+      "author": "Finnish Food Authority",
+      "year": 2019,
+      "type": "regulatory_guidance",
+      "url": "https://www.ruokavirasto.fi/en/foodstuffs/food-sector/ainesosat-ja-sisalto/novel-foods/frequently-asked-questions-regarding-novel-foods/",
+      "limitation": "Page last updated 21.11.2019; check current product-specific status."
+    },
+    {
+      "id": "S2",
+      "title": "Evolutionary biology of lichen symbioses",
+      "author": "Honegger et al.",
+      "year": 2022,
+      "type": "scientific_review",
+      "url": "https://doi.org/10.1111/nph.18048",
+      "limitation": "Biological review, not a food safety assessment."
+    },
+    {
+      "id": "S3",
+      "title": "Lichen Biology",
+      "author": "British Lichen Society",
+      "year": null,
+      "type": "expert_reference",
+      "url": "https://britishlichensociety.org.uk/learning/lichen-biology",
+      "limitation": "Educational reference."
+    },
+    {
+      "id": "S4",
+      "title": "Assessment report on Cetraria islandica thallus",
+      "author": "European Medicines Agency, HMPC",
+      "year": 2014,
+      "type": "regulatory_scientific_assessment",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-cetraria-islandica-l-acharius-sl-thallus-first-version_en.pdf",
+      "limitation": "Concerns herbal medicinal use, not general food approval."
+    },
+    {
+      "id": "S5",
+      "title": "The Study of the Carbohydrate Composition of Cetraria islandica Thalli Harvested in Ukraine",
+      "author": "Shpychak & Khvorost",
+      "year": 2022,
+      "type": "primary_analytical_study",
+      "url": "https://doi.org/10.24959/ophcj.22.267653",
+      "limitation": "Specific sample and source region."
+    },
+    {
+      "id": "S6",
+      "title": "Nutritional and Health-Promoting Effects of Lichens Used in Food Applications",
+      "author": "Thakur et al.",
+      "year": 2023,
+      "type": "scientific_review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37581862/",
+      "limitation": "Heterogeneous species and studies; does not establish human clinical benefit."
+    },
+    {
+      "id": "S7",
+      "title": "Edible lichens and its unique bioactives: A review of its pharmacological and food applications",
+      "author": "Review article",
+      "year": 2023,
+      "type": "scientific_review",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2949824423001799",
+      "limitation": "Narrative review; primary studies should be consulted for individual claims."
+    },
+    {
+      "id": "S8",
+      "title": "The Effort to Promote Lichens for Human Consumption in Nineteenth-Century Europe",
+      "author": "Michael E. Mitchell",
+      "year": 2024,
+      "type": "historical_analysis",
+      "url": "https://doi.org/10.21427/hhqq-rn87",
+      "limitation": "Historical analysis, not a nutritional assessment."
+    },
+    {
+      "id": "S9",
+      "title": "Indigenous knowledge and use of lichens by the lichenophilic communities of the Nepal Himalaya",
+      "author": "Devkota et al.",
+      "year": 2017,
+      "type": "ethnobiological_field_study",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5320728/",
+      "limitation": "Specific communities and region; not transferable safety evidence."
+    },
+    {
+      "id": "S10",
+      "title": "Ethnolichenology—The Use of Lichens in the Himalayas and Southwestern Parts of China",
+      "author": "Review article",
+      "year": 2021,
+      "type": "ethnobotanical_review",
+      "url": "https://www.mdpi.com/1424-2818/13/7/330",
+      "limitation": "Synthesis of geographically varied reports."
+    },
+    {
+      "id": "S11",
+      "title": "Lichens and people",
+      "author": "Australian National Botanic Gardens",
+      "year": 2010,
+      "type": "expert_reference",
+      "url": "https://cpbr.gov.au/lichen/lichens-people.html",
+      "limitation": "Educational synthesis."
+    },
+    {
+      "id": "S12",
+      "title": "Review of the biological properties and toxicity of usnic acid",
+      "author": "Araújo et al.",
+      "year": 2015,
+      "type": "toxicology_review",
+      "url": "https://doi.org/10.1080/14786419.2015.1007455",
+      "limitation": "Concerns usnic acid, not all whole-lichen foods."
+    },
+    {
+      "id": "S13",
+      "title": "Toxicity of Iceland lichen and reindeer lichen",
+      "author": "Airaksinen, Peura & Antere",
+      "year": 1986,
+      "type": "animal_toxicology_study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3468923/",
+      "limitation": "Old animal study; does not establish human safe doses."
+    },
+    {
+      "id": "S14",
+      "title": "Elemental and radiological characterization of commercial Cetraria islandica products",
+      "author": "Science of the Total Environment research article",
+      "year": 2018,
+      "type": "analytical_study",
+      "url": "https://doi.org/10.1016/j.scitotenv.2017.08.320",
+      "limitation": "Specific product sample set, not universal."
+    },
+    {
+      "id": "S15",
+      "title": "Lichen islandicus – herbal medicinal product",
+      "author": "European Medicines Agency",
+      "year": 2017,
+      "type": "regulatory_medicinal_summary",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/lichen-islandicus",
+      "limitation": "Medicinal use, not general food approval."
+    },
+    {
+      "id": "S16",
+      "title": "Effects of reindeer grazing and forestry on ground lichens in Finnish Lapland",
+      "author": "Akujärvi et al.",
+      "year": 2014,
+      "type": "ecological_field_study",
+      "url": "https://silvafennica.fi/pdf/1153",
+      "limitation": "Examines grazing and forestry, not human food harvesting."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "Lichens are symbiotic systems involving a fungus and a photosynthetic partner; many species grow slowly.",
+      "strength": "strong",
+      "type": "scientific_review",
+      "sources": [
+        "S2",
+        "S3"
+      ],
+      "limitation": "Growth rate varies by species and conditions."
+    },
+    {
+      "id": "C2",
+      "statement": "Cetraria islandica contains substantial polysaccharides including lichenan and isolichenan; measured composition varies.",
+      "strength": "strong",
+      "type": "regulatory_scientific_assessment",
+      "sources": [
+        "S4",
+        "S5"
+      ],
+      "limitation": "Composition does not establish bioavailability."
+    },
+    {
+      "id": "C3",
+      "statement": "Nutritional composition differs widely among lichen species; carbohydrate content is often prominent, while protein and digestibility vary.",
+      "strength": "moderate",
+      "type": "scientific_review",
+      "sources": [
+        "S4",
+        "S6",
+        "S7"
+      ],
+      "limitation": "Studies use different taxa, samples and methods."
+    },
+    {
+      "id": "C4",
+      "statement": "Historical food use is documented in northern Europe, the Himalayas, North America and East Asia, often as famine food or regional food ingredient.",
+      "strength": "strong",
+      "type": "historical_and_ethnographic",
+      "sources": [
+        "S8",
+        "S9",
+        "S10",
+        "S11"
+      ],
+      "limitation": "Historical use does not prove modern safety or general dietary importance."
+    },
+    {
+      "id": "C5",
+      "statement": "Specific Everniastrum and Parmotrema species are documented as foods among communities in Nepal.",
+      "strength": "strong",
+      "type": "ethnobiological_field_study",
+      "sources": [
+        "S9"
+      ],
+      "limitation": "Geographically and culturally specific evidence."
+    },
+    {
+      "id": "C6",
+      "statement": "Species-level identification can require morphology, anatomy and chemical analysis.",
+      "strength": "strong",
+      "type": "ethnobiological_methods",
+      "sources": [
+        "S9"
+      ],
+      "limitation": "Identification methods depend on taxa and expertise."
+    },
+    {
+      "id": "C7",
+      "statement": "Some lichens contain potentially harmful secondary compounds; usnic acid has documented toxicological concerns.",
+      "strength": "moderate",
+      "type": "toxicology_review",
+      "sources": [
+        "S4",
+        "S9",
+        "S12"
+      ],
+      "limitation": "Compound-specific findings cannot be generalized to all lichens."
+    },
+    {
+      "id": "C8",
+      "statement": "An older animal study found serious toxicity with untreated or briefly boiled lichen at high dietary proportions; pretreatment effects differed by species.",
+      "strength": "limited_to_animal_model",
+      "type": "animal_toxicology",
+      "sources": [
+        "S13"
+      ],
+      "limitation": "Cannot define human safe doses or universal detoxification."
+    },
+    {
+      "id": "C9",
+      "statement": "Lichens can accumulate environmental contaminants; commercial Cetraria samples have shown measurable toxic elements and polonium-210.",
+      "strength": "moderate",
+      "type": "analytical_study",
+      "sources": [
+        "S3",
+        "S13",
+        "S14"
+      ],
+      "limitation": "Concentrations depend on location and product."
+    },
+    {
+      "id": "C10",
+      "statement": "Finnish Food Authority guidance describes restricted uses for certain lichens and indicates broader use may require novel food authorization.",
+      "strength": "strong_but_date_limited",
+      "type": "regulatory_guidance",
+      "sources": [
+        "S1"
+      ],
+      "limitation": "Guidance page last updated 21.11.2019."
+    },
+    {
+      "id": "C11",
+      "statement": "Traditional processing records include boiling, ash treatment, rinsing, drying and mixing with grain, but these are not universal validated safety protocols.",
+      "strength": "moderate",
+      "type": "ethnographic_processing_record",
+      "sources": [
+        "S9",
+        "S10",
+        "S13"
+      ],
+      "limitation": "Methods and species differ."
+    },
+    {
+      "id": "C12",
+      "statement": "Lichen applications are promising research areas, but laboratory activity and medicinal traditions do not establish clinical nutritional benefit.",
+      "strength": "moderate",
+      "type": "scientific_and_regulatory_review",
+      "sources": [
+        "S6",
+        "S7",
+        "S15"
+      ],
+      "limitation": "Human clinical evidence is limited and application-specific."
+    },
+    {
+      "id": "C13",
+      "statement": "Slow growth and ecological roles constrain harvest; Finnish Lapland field data show substantial differences in ground-lichen biomass between grazed and ungrazed sites.",
+      "strength": "strong_for_studied_context",
+      "type": "ecological_field_study",
+      "sources": [
+        "S2",
+        "S9",
+        "S16"
+      ],
+      "limitation": "Grazing data are not direct sustainable harvest quotas."
+    }
+  ],
+  "overall_assessment": {
+    "confidence": "moderate",
+    "summary": "Jäkälillä on dokumentoitua mutta lajikohtaista ja usein rajattua ravintokäyttöä. Mahdollisuudet liittyvät polysakkarideihin ja erikoisainesosiin; esteitä ovat lajintunnistus, sekundaariset yhdisteet, saasteet, käsittelyn validointi, sääntely ja hidas uusiutuminen.",
+    "uncertainties": [
+      "Ihmisravitsemuksen sulavuus ja pitkäaikaisen altistuksen turvallisuus ovat puutteellisesti tunnettuja.",
+      "Kemiallinen koostumus vaihtelee lajien, kasvupaikkojen ja käsittelyjen mukaan.",
+      "Suomen viranomaisohjeen päivitys on vuodelta 2019; nykyinen tuotekohtainen asema on tarkistettava."
+    ]
+  }
+}
