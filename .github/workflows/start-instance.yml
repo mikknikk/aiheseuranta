@@ -1,24 +1,6 @@
 name: Start Aiheseurain instance
 
 on:
-  pull_request:
-    paths:
-      - "config/**"
-      - "data/**"
-      - "docs/**"
-      - "README.md"
-      - ".github/workflows/start-instance.yml"
-      - ".github/workflows/queue-check.yml"
-  push:
-    branches:
-      - main
-    paths:
-      - "config/**"
-      - "data/**"
-      - "docs/**"
-      - "README.md"
-      - ".github/workflows/start-instance.yml"
-      - ".github/workflows/queue-check.yml"
   workflow_dispatch:
 
 permissions:

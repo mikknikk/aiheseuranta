@@ -95,7 +95,7 @@ Tehtävän nouto-ohje on erillinen Markdown-tiedosto [tehtävän nouto-ohje](teh
 
 ## Käynnistys ja validointi
 
-.github/workflows/start-instance.yml käynnistyy määritysten ja niiden ohjeiden muutoksista sekä manuaalisesti. Se kutsuu ohjelmistorepon uudelleenkäytettävää työnkulkua `@main`-viittauksella. Jonotustyönkulku lukee ohjelmistocheckoutin todellisen commit-SHA:n ja kirjaa sen tehtävän ja ajon `software_revision`-arvoksi; Pages-julkaisun varmennus kirjaa oman ohjelmistorevisionsa turvallisuusportin tietoihin. A16-tarkistus sallii `@main`-viittauksen vain Aiheseuraimen omille reusable-workflow-kutsuille; kolmannen osapuolen Actions- ja reusable workflow -viittaukset pysyvät SHA-kiinnitettyinä.
+.github/workflows/start-instance.yml on vain manuaalisesti käynnistettävä tarkistus; tiedosto- tai hakemistomuutokset eivät käynnistä sitä. Se kutsuu ohjelmistorepon uudelleenkäytettävää työnkulkua `@main`-viittauksella. Jonotustyönkulku lukee ohjelmistocheckoutin todellisen commit-SHA:n ja kirjaa sen tehtävän ja ajon `software_revision`-arvoksi; Pages-julkaisun varmennus kirjaa oman ohjelmistorevisionsa turvallisuusportin tietoihin. A16-tarkistus sallii `@main`-viittauksen vain Aiheseuraimen omille reusable-workflow-kutsuille; kolmannen osapuolen Actions- ja reusable workflow -viittaukset pysyvät SHA-kiinnitettyinä.
 
 Ohjelmistorepon yhteinen työnkulku hakee ohjelmiston `main`-haarasta ja tarkistaa instanssin perustiedot, määritysten eheyden sekä mahdollisen kanonisen tehtäväpyynnön. Jos `data/tehtava.json` on olemassa, se validoidaan ensin tehtäväpyynnön JSON Schemaa ja sen jälkeen toiminnallisia viittaus-, revisio-, aikavyöhyke- ja snapshot-sääntöjä vasten. Tehtäväpyyntöä ei tarjota raportintuottajalle, jos jokin tarkistus epäonnistuu.
 
@@ -127,11 +127,11 @@ Vaiheiden 4–5 JSON Schema -skeemat, yleinen rakenteellinen validointi ja teht�
 
 Näitä tunnisteita ei saa käyttää toistensa sijasta. Ajokohtaiset revisiot tallennetaan myöhemmin tehtäväpyyntöön ja ajohistoriaan.
 
-## Vaihtoehtoinen ulkoinen ajastus
+## Ulkoinen cron -ajastus
 
-GitHub Actionsin omaa `schedule`-tapahtumaa voidaan tarvittaessa korvata ulkoisen Linux-palvelimen cron-ajastuksella. Palvelin lähettää GitHub API:n `workflow_dispatch`-pyynnön instanssin `queue-check.yml`-työnkululle; varsinainen jonotarkistus ja Aiheseuraimen käsittely pysyvät GitHub Actionsissa.
+Ulkoinen Linux-palvelimen cron on Aiheseuraimen ainoa automaattinen käsittelykierroksen käynnistäjä. Palvelin lähettää GitHub API:n `workflow_dispatch`-pyynnön instanssin `queue-check.yml`-työnkululle; varsinainen jonotarkistus ja Aiheseuraimen käsittely pysyvät GitHub Actionsissa.
 
-Tämä on vaihtoehto, ei nykyinen käyttöönotettu toimintamalli. Siirtyminen edellyttää erillistä päätöstä, ulkoisen palvelimen ja rajatun GitHub-tokenin käyttöönottoa sekä GitHubin `schedule`-käynnistyksen poistamista käytöstä, jotta ajastuslähteet eivät käynnistä samaa työtä rinnakkain. Ohjelmistorepon [ulkoisen cron-ajastuksen ohje](https://github.com/mikknikk/aiheseurain/blob/main/docs/external-cron-trigger.md) sisältää asennettavan skriptin, ympäristötiedoston mallin, käyttöoikeudet ja crontab-esimerkin.
+Cron lähettää yhden `workflow_dispatch`-pyynnön orkestrointityönkululle. Jonotus, vastaanotto, julkaisu ja arkistointi tapahtuvat saman orkestroinnin sisällä. Hakemistomuutokset eivät käynnistä käsittelyä erikseen. Ohjelmistorepon [ulkoisen cron-ajastuksen ohje](https://github.com/mikknikk/aiheseurain/blob/main/docs/external-cron-trigger.md) sisältää asennettavan skriptin, ympäristötiedoston mallin, käyttöoikeudet ja crontab-esimerkin.
 
 
 Aiemmat suojatut haaranimet `raportit-inbox` ja `raportit-arkisto` on poistettu GitHubista. Niitä ei käytetä uudessa toimintamallissa; vanha Git-historia voi silti olla saavutettavissa.

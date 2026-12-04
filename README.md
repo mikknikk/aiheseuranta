@@ -12,7 +12,7 @@ Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokume
 
 - **Tämä repositorio** sisältää instanssikohtaiset määritykset ja tiedot.
 - **[Aiheseurain-ohjelmisto](https://github.com/mikknikk/aiheseurain)** sisältää yhteisen ohjelmistokoodin, skeemat, uudelleenkäytettävät työnkulut, yhteiset promptit ja käyttöliittymät.
-- Instanssin työnkulut käyttävät yhteisen ohjelmistorepositorion `main`-haaraa. Jonotustyönkulku kirjaa tehtävän muodostamisessa käyttämänsä ohjelmistorevision SHA:n tehtävän ja ajon `software_revision`-arvoksi. Erillistä `config/software.json`-tiedostoa tai ohjelmistokiinnityksen päivitystyönkulkua ei ole. Tehtävän ja ajon `software_revision` on silti säilytetty alkuperäisen käytetyn ohjelmistorevision jäljitettävyystietona, ei päivitettävänä asetuksena.
+- Instanssin työnkulut käyttävät yhteisen ohjelmistorepositorion `main`-haaraa. Tehtävän ja ajon `software_revision` voi säilyttää informatiivisena luontirevisiona. Sitä ei verrata nykyiseen ohjelmistorevisioon eikä se estä tehtävän käsittelyä, kun ohjelmistorepon `main` päivittyy.
 - Instanssin käynnistystyönkulku kutsuu ohjelmistorepon `main`-haaraan sidottua uudelleenkäytettävää validointityönkulkua. Yhteinen tarkistuslogiikka ja sen testit ylläpidetään vain ohjelmistorepossa; tarkistus lukee instanssirepon omat määritystiedostot.
 
 
@@ -35,7 +35,7 @@ Instanssirepon operatiiviset haarat ovat:
 
 ## Käyttöönoton tila
 
-Instanssin perustietojen ja ohjelmistorevision kiinnityksen validointi on toteutettu. Vaiheen 3 määritysmalli sisältää v1-esimerkkien lisäksi uuden v2-tutkimustehtävätyypin, v2-aihemäärityksen sekä yhden käytöstä poistetun production-tehtävän. Uudet esimerkit on lisätty vain sopimusten ja validoinnin testaamiseksi.
+Instanssin perustietojen ja määritysten validointi on toteutettu. Ohjelmistorevisiota ei kiinnitetä eikä sen yhteensopivuutta seurata. Vaiheen 3 määritysmalli sisältää v1-esimerkkien lisäksi uuden v2-tutkimustehtävätyypin, v2-aihemäärityksen sekä yhden käytöstä poistetun production-tehtävän. Uudet esimerkit on lisätty vain sopimusten ja validoinnin testaamiseksi.
 
 Jäkälien ravintokäyttöä koskeva kokeellinen tehtävä, sen aktiivinen tehtäväpyyntö, run-tietue, pyyntö, aihe- ja tehtävämääritykset sekä inbox-toimitus on poistettu. Aiempi tutkimus ei kuulu enää aktiiviseen tai odottavaan tehtäväkantaan.
 
