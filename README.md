@@ -20,7 +20,7 @@ Muumi-aihe on käytössä V2-seurantana:
 - raportit suomeksi;
 - RSS-julkaisukohde on määritetty.
 
-Aihekohtainen määritys on `config/topics/muumit.json`, profiili `config/profiles/muumit-global-news.json` ja tehtävätyyppi `news-report). Ensimmäisen tehtävän muodostaa ulkoinen V2-orkestrointi. Seuraava raportointijakso alkaa aina edellisen hyväksytyn toimituksen toteutuneesta päättymishetkestä.
+Aihekohtainen määritys on `config/topics/muumit.json`, profiili `config/profiles/muumit-global-news.json` ja tehtävätyyppi `news-report`. Ensimmäisen tehtävän muodostaa ulkoinen V2-orkestrointi. Seuraava raportointijakso alkaa aina edellisen hyväksytyn toimituksen toteutuneesta päättymishetkestä.
 
 Lähdehaku saa käyttää myös lähderekisterin ulkopuolisia lähteitä kyseisessä ajossa. Pysyvät lähderekisterimuutokset eivät ole käytössä ennen erillisen hyväksyntäketjun valmistumista (#334).
 
@@ -28,8 +28,8 @@ Lähdehaku saa käyttää myös lähderekisterin ulkopuolisia lähteitä kyseise
 
 - **Tämä repositorio** sisältää vain instanssikohtaiset määritykset ja tiedot.
 - **[Aiheseurain-ohjelmisto](https://github.com/mikknikk/aiheseurain)** sisältää yhteisen ohjelmistokoodin, skeemat, uudelleenkäytettävät työnkulut, yhteiset promptit ja käyttöliittymät.
-- Instanssin työnkulut käyttävät ohjelmistorepon `main)-haaraa. Erillistä ohjelmistokiinnitystä ei ylläpidetä.
-- Yhteinen käynnistin ja yleinen tuottajaprompti luetaan ohjelmistorepon `main)-haarasta.
+- Instanssin työnkulut käyttävät ohjelmistorepon `main`-haaraa. Erillistä ohjelmistokiinnitystä ei ylläpidetä.
+- Yhteinen käynnistin ja yleinen tuottajaprompti luetaan ohjelmistorepon `main`-haarasta.
 
 ## Raportintuottajan instanssiasetus
 
@@ -41,7 +41,7 @@ Ajoitettu ChatGPT-raportintuottaja on jo käytössä päivittäin noin klo 18 Su
 
 ## Ulkoinen cron
 
-Ulkoinen Linux-cron käynnistää yhden `workflow_dispatch)-pyynnön instanssin `orchestrate-v2.yml)-työnkululle 15 minuutin välein. Cronin rytmiä tai palvelimen aikavyöhykettä ei muutettu V2-migraation yhteydessä. Orkestrointi hoitaa jonotuksen, vastaanoton, julkaisun ja terminaaliarkistoinnin järjestyksessä.
+Ulkoinen Linux-cron käynnistää yhden `workflow_dispatch`-pyynnön instanssin `orchestrate-v2.yml`-työnkululle 15 minuutin välein. Cronin rytmiä tai palvelimen aikavyöhykettä ei muutettu V2-migraation yhteydessä. Orkestrointi hoitaa jonotuksen, vastaanoton, julkaisun ja terminaaliarkistoinnin järjestyksessä.
 
 ## Hakemistorakenne
 
