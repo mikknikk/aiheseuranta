@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "id": "news-report",
   "description": "ESIMERKKI: yleinen uutisraportin tehtävätyyppi. Määritys ei aktivoi seurantaa.",
   "config_schema": {
@@ -23,13 +23,7 @@
   ],
   "processing": {
     "purpose": "example-only",
-    "period_required": true
-  },
-  "reporting": {
-    "language": "fi",
-    "delivery_format": "rss_item",
-    "include_full_report": true,
-    "rss_link_element": false
+    "period_requirement": "required"
   },
   "default_sources": [],
   "required_sources": [],
