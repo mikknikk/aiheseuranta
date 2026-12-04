@@ -1,8 +1,0 @@
-{
-  "schema_version": "1.0.0",
-  "request_id": "0fd83a14-6c2b-4d91-9b2f-5e7a1c3d8f40",
-  "production_task_id": "lichen-nutrition-research",
-  "requester_id": "user-request",
-  "requested_at": "2026-12-04T01:00:00+02:00",
-  "reason": "Uusi puhdas testiajo yleispromptilla 2.1.1. Tavoitteena tehdä varsinainen jäkälätutkimus ja varmentaa atominen toimitus inbox-haaraan."
-}
