@@ -9,8 +9,8 @@ Koneelliset asetukset ovat tiedostossa `config/task-types/news-report.json`. Ase
 - `search_terms`: aihekohtaiset hakutermit.
 - `content_scope`: profiilin tai aiheen toimituksellinen rajaus.
 - `date_scope`: raportointijakson ja vanhempien, aiemmin raportoimattomien tapahtumien käsittely.
-- `source_discovery.mode`: `disabled) käyttää vain rekisterin lähteitä; `use_unregistered) sallii lähteiden etsimisen ja käytön myös rekisterin ulkopuolelta kyseisessä ajossa.
-- `source_registry_addition.mode`: `disabled) ei ehdota pysyviä rekisterimuutoksia; `propose) muodostaa ylläpitäjän tarkistettavan ehdotuksen; `automatic) sallii validoinnin jälkeen automaattisen lisäyksen. Oletus on disabled.
+- `source_discovery.mode`: `disabled`) käyttää vain rekisterin lähteitä; `use_unregistered`) sallii lähteiden etsimisen ja käytön myös rekisterin ulkopuolelta kyseisessä ajossa.
+- `source_registry_addition.mode`: `disabled`) ei ehdota pysyviä rekisterimuutoksia; `propose`) muodostaa ylläpitäjän tarkistettavan ehdotuksen; `automatic`) sallii validoinnin jälkeen automaattisen lisäyksen. Oletus on disabled.
 
 Lähdehaku ja rekisteriin lisääminen ovat erillisiä asetuksia. Rekisterin ulkopuolista lähdettä voi käyttää yksittäisessä ajossa ilman pysyvää rekisterimuutosta.
 
