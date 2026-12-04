@@ -16,6 +16,6 @@ Lähdehaku ja rekisteriin lisääminen ovat erillisiä asetuksia. Rekisterin ulk
 
 ## Raportointi
 
-Tehtävätyypin periodivaatimus on `required). Tuottaja lukee raportointijakson tehtäväpyynnöstä ja kirjaa toteutuneen päättymishetken toimituksen periodiin. Aihekohtainen määritys ratkaisee, julkaistaanko tulos esimerkiksi RSS- tai HTML-kohteeseen.
+Tehtävätyypin periodivaatimus on `required`. Tuottaja lukee raportointijakson tehtäväpyynnöstä ja kirjaa toteutuneen päättymishetken toimituksen periodiin. Aihekohtainen määritys ratkaisee, julkaistaanko tulos esimerkiksi RSS- tai HTML-kohteeseen.
 
-Jos raportoitavaa sisältöä ei löydy, käytetään tulostilaa `no_report); tyhjää julkaisua ei muodosteta.
+Jos raportoitavaa sisältöä ei löydy, käytetään tulostilaa `no_report`; tyhjää julkaisua ei muodosteta.
