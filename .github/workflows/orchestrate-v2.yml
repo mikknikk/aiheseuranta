@@ -12,7 +12,6 @@ jobs:
   cycle:
     name: Run the complete V2 cycle
     uses: mikknikk/aiheseurain/.github/workflows/orchestrate-v2-instance.yml@main
-    with:
     permissions:
       contents: write
       pages: write
