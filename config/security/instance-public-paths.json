@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "branches": {
+    "main": [
+      ".gitkeep",
+      ".github/**",
+      "README.md",
+      "SECURITY.md",
+      "config/**",
+      "data/**",
+      "docs/**",
+      "feeds/**",
+      "publications/**",
+      "topics/**",
+      "index.html"
+    ],
+    "inbox": [
+      ".gitkeep",
+      "deliveries/**"
+    ],
+    "arkisto": [
+      ".gitkeep",
+      "runs/**",
+      "deliveries/**",
+      "delivery-conflicts/**",
+      "quarantine/**",
+      "tasks/**",
+      "feeds/**",
+      "publications/**",
+      "publication-intents/**",
+      "run-archives/**"
+    ]
+  }
+}
