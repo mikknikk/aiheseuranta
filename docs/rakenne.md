@@ -39,6 +39,7 @@ Tehtäväluokka määrittää tehtävän sisällön, ei erillistä jonoa tai tal
 - `inbox`-haara: vain käsittelemättömät toimituspaketit polussa `deliveries/{delivery_id}/`.
 - `arkisto`-haara: terminaalitilaan päätyneet tehtävät, ajot, tapahtumat ja käsitellyt toimitukset.
 - `publications/{topic}/{task_type}/{publication-id}/`: julkaistut sisällöt.
+- `feeds/{topic_id}/{task_type_id}.xml`: pysyvä RSS-syöte aihe–tehtävätyyppi-yhdistelmälle.
 - `docs/`: määrityksiä ja toimintaa kuvaavat Markdown-ohjeet.
 
 ## Määritysten periaatteet
@@ -66,7 +67,7 @@ Yhteinen käynnistin ja tuottajaprompti ylläpidetään ohjelmistorepossa. Käyn
 
 ## Ensimmäinen V2-pilotti: Muumit
 
-Muumit-seuranta on aktivoitu V2-mallissa. Aiheen määritys on `config/topics/muumit.json`, profiili `config/profiles/muumit-global-news.json` ja tehtävätyyppi `news-report`. Seuranta kattaa maailmanlaajuisen uutisoinnin kaikilla kielillä, raportoi suomeksi ja julkaisee uuden RSS-syötteen osoitteeseen `https://mikknikk.github.io/aiheseuranta/feeds/muumit-news-report.xml`. Vanhaa RSS-syötettä tai vanhoja ajo- ja arkistotietoja ei siirretä.
+Muumit-seuranta on aktivoitu V2-mallissa. Aiheen määritys on `config/topics/muumit.json`, profiili `config/profiles/muumit-global-news.json` ja tehtävätyyppi `news-report`. Seuranta kattaa maailmanlaajuisen uutisoinnin kaikilla kielillä, raportoi suomeksi ja julkaisee uuden RSS-syötteen osoitteeseen `https://mikknikk.github.io/aiheseuranta/feeds/muumit/news-report.xml`. Vanhaa RSS-syötettä tai vanhoja ajo- ja arkistotietoja ei siirretä.
 
 Ensimmäinen raportointijakso alkaa 1.12.2026 ilman ennalta määrättyä päättymispäivää. Raportointiväli on yksi päivä. Ensimmäisen raportin jakso alkaa 1.12.2026 ja on avoin päättymishetkeen asti. Seuraavan raportin alku johdetaan edellisen hyväksytyn toimituksen toteutuneesta päättymishetkestä.
 
