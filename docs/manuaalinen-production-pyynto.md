@@ -16,7 +16,7 @@ Suorita komento Aiheseurain-ohjelmistorepositorion juuressa. Vaihda pyytäjän t
 ```bash
 python scripts/create_production_request.py \
   --instance-root /polku/aiheseuranta \
-  --production-task-id lichen-nutrition-research \
+  --production-task-id example-research \
   --requester-id oma-tunniste \
   --reason "Tutkimuksen uusi laajennus"
 ```
