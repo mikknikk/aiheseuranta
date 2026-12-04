@@ -19,15 +19,44 @@
     "request_reason": "Kertaluonteinen testiajo raportintuottajan V2-ketjun kokeilemiseksi aiheesta jäkälien käyttö ravintona ja ravintoaineiden lähteenä.",
     "observed_at": "2026-12-04T15:41:46+02:00"
   },
-  "task_lifecycle": "pending",
-  "receiver_status": "pending",
-  "deliveries": [],
+  "task_lifecycle": "completed",
+  "receiver_status": "accepted",
+  "deliveries": [
+    {
+      "delivery_id": "7f2a6e31-4c72-4f91-a83a-2d2b7c9e6f10",
+      "path": "deliveries/20261204-154146-p0200-production-jakalian-ravintokaytto/7f2a6e31-4c72-4f91-a83a-2d2b7c9e6f10/delivery.json",
+      "revision": "6d9d6497b56752c168e35f79b33f1eb48ae5c720",
+      "received_at": "2026-12-04T14:00:52+00:00",
+      "status": "accepted",
+      "validation_status": "passed"
+    }
+  ],
   "validation": {
-    "status": "not_run",
-    "checks": [],
-    "errors": []
+    "status": "passed",
+    "checks": [
+      {
+        "check_id": "delivery-schema-and-task",
+        "status": "passed"
+      },
+      {
+        "check_id": "artifact-integrity-and-security",
+        "status": "passed"
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "notes": []
   },
-  "artifacts": [],
+  "artifacts": [
+    {
+      "delivery_id": "7f2a6e31-4c72-4f91-a83a-2d2b7c9e6f10",
+      "artifact_id": "lichen-research-report"
+    },
+    {
+      "delivery_id": "7f2a6e31-4c72-4f91-a83a-2d2b7c9e6f10",
+      "artifact_id": "lichen-evidence-dataset"
+    }
+  ],
   "approval": [],
   "changes": [],
   "publications": [],
@@ -36,8 +65,11 @@
     "task_type": "research",
     "topic_id": "jakalian-ravintokaytto"
   },
-  "producer_status": "not_started",
-  "last_event_sequence": 2,
+  "producer_status": "success",
+  "last_event_sequence": 6,
   "created_at": "2026-12-04T15:41:46+02:00",
-  "updated_at": "2026-12-04T15:41:46+02:00"
+  "updated_at": "2026-12-04T14:00:52+00:00",
+  "accepted_delivery_id": "7f2a6e31-4c72-4f91-a83a-2d2b7c9e6f10",
+  "outcome": "success",
+  "completed_at": "2026-12-04T15:44:48+02:00"
 }
