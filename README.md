@@ -6,13 +6,13 @@ Tämä repositorio on Aiheseurainin käyttäjäkohtainen instanssi. Yhteinen ohj
 
 Aiheseurain käyttää nyt yksinomaan V2-toimintamallia. Kaikki tehtäväluokat — tracking, production ja maintenance — käyttävät samaa tehtäväpyyntöä, jonoa, run-tietuetta, tapahtumahistoriaa, vastaanottoa, arkistointia ja julkaisuketjua.
 
-V1:n aktiiviset tehtävä-, ajo-, toimitus-, skeema-, validointi- ja workflow-polut on poistettu. Git-historia, arkistoidut ajot ja aiemmin julkaistu aineisto säilyvät muuttumattomina; niitä ei käytetä aktiivisen jonon lähteinä eikä V1-yhteensopivuuskerrosta ylläpidetä.
+V1:n aktiiviset tehtävä-, ajo-, toimitus-, skeema-, validointi- ja workflow-polut on poistettu. Git-historia säilyy, mutta vanhoja RSS-syötteitä ja vanhentuneita ajo- ja arkistotietoja ei siirretä V2:n aktiiviseen käyttöön.
 
 V2-only-toteutus ja nykyisen instanssin määritykset validoitiin onnistuneesti CI-ajossa [47383941279](https://github.com/mikknikk/aiheseurain/actions/runs/47383941279). V2-only-migraation työpaketit #346–#348 on suljettu. Ensimmäinen todellinen käyttöönotto- ja pilottiajo on issueessa [#342](https://github.com/mikknikk/aiheseurain/issues/342).
 
 ## Muumi-seuranta
 
-Muumi-aiheen V2-määritys on valmis, mutta aihe on toistaiseksi pois käytöstä, kunnes vanhan RSS-syötteen julkisen osoitteen siirto on sovittu:
+Muumi-seuranta on aktivoitu V2-mallissa. Ensimmäisen tehtävän muodostaa ulkoinen V2-orkestrointi seuraavassa normaalissa cron-käsittelyssä:
 
 - maailmanlaajuinen seuranta, kaikki kielet ja alueet;
 - raportointijakson ensimmäinen alku 1.12.2026, ei ennalta määrättyä päättymispäivää;
@@ -20,7 +20,7 @@ Muumi-aiheen V2-määritys on valmis, mutta aihe on toistaiseksi pois käytöst�
 - raportit suomeksi;
 - RSS-julkaisukohde on määritetty.
 
-Aihekohtainen määritys on `config/topics/muumit.json`, profiili `config/profiles/muumit-global-news.json` ja tehtävätyyppi `news-report`. Aihe aktivoidaan, kun julkisen syöteosoitteen siirtotapa on vahvistettu; sen jälkeen ensimmäisen tehtävän muodostaa ulkoinen V2-orkestrointi. Seuraava raportointijakso alkaa aina edellisen hyväksytyn toimituksen toteutuneesta päättymishetkestä.
+Aihekohtainen määritys on `config/topics/muumit.json`, profiili `config/profiles/muumit-global-news.json` ja tehtävätyyppi `news-report`. Uusi RSS-syöte julkaistaan automaattisesti osoitteeseen `https://mikknikk.github.io/aiheseuranta/feeds/muumit-news-report.xml`. Vanhaa RSS-syötettä tai aiempia ajo- ja arkistotietoja ei siirretä uuteen syötteeseen. Seuraava raportointijakso alkaa aina edellisen hyväksytyn toimituksen toteutuneesta päättymishetkestä.
 
 Lähdehaku saa käyttää myös lähderekisterin ulkopuolisia lähteitä kyseisessä ajossa. Pysyvät lähderekisterimuutokset eivät ole käytössä ennen erillisen hyväksyntäketjun valmistumista (#334).
 
