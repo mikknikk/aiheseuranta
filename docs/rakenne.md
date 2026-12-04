@@ -95,7 +95,7 @@ Tehtävän nouto-ohje on erillinen Markdown-tiedosto [tehtävän nouto-ohje](teh
 
 ## Käynnistys ja validointi
 
-.github/workflows/start-instance.yml käynnistyy määritysten ja niiden ohjeiden muutoksista sekä manuaalisesti. Se kutsuu ohjelmistorepon uudelleenkäytettävää työnkulkua `@main`-viittauksella. Ohjelmiston checkoutin todellinen commit-SHA luetaan ajon aikana ja kirjataan ajotietoihin. A16-tarkistus sallii `@main`-viittauksen vain Aiheseuraimen omille reusable-workflow-kutsuille; kolmannen osapuolen Actions- ja reusable workflow -viittaukset pysyvät SHA-kiinnitettyinä.
+.github/workflows/start-instance.yml käynnistyy määritysten ja niiden ohjeiden muutoksista sekä manuaalisesti. Se kutsuu ohjelmistorepon uudelleenkäytettävää työnkulkua `@main`-viittauksella. Jonotustyönkulku lukee ohjelmistocheckoutin todellisen commit-SHA:n ja kirjaa sen tehtävän ja ajon `software_revision`-arvoksi; Pages-julkaisun varmennus kirjaa oman ohjelmistorevisionsa turvallisuusportin tietoihin. A16-tarkistus sallii `@main`-viittauksen vain Aiheseuraimen omille reusable-workflow-kutsuille; kolmannen osapuolen Actions- ja reusable workflow -viittaukset pysyvät SHA-kiinnitettyinä.
 
 Ohjelmistorepon yhteinen työnkulku hakee ohjelmiston `main`-haarasta ja tarkistaa instanssin perustiedot, määritysten eheyden sekä mahdollisen kanonisen tehtäväpyynnön. Jos `data/tehtava.json` on olemassa, se validoidaan ensin tehtäväpyynnön JSON Schemaa ja sen jälkeen toiminnallisia viittaus-, revisio-, aikavyöhyke- ja snapshot-sääntöjä vasten. Tehtäväpyyntöä ei tarjota raportintuottajalle, jos jokin tarkistus epäonnistuu.
 
