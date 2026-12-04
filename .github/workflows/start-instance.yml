@@ -28,7 +28,6 @@ jobs:
   start:
     name: Validate instance with software
     uses: mikknikk/aiheseurain/.github/workflows/instance-start.yml@main
-    with:
     permissions:
       contents: read
 
