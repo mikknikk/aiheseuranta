@@ -1,7 +1,7 @@
 # Instanssirepositorion rakenne
 
 **Päivitetty:** 4.12.2026  
-**Tila:** V2-only-migraatio käynnissä; vanhat tracking- ja maintenance-tehtävänmuodostuksen polut poistetaan issueiden #345–#348 mukaisesti.
+**Tila:** V2-only-migraatio toteutettu 4.12.2026; Muumi-seurannan ensimmäinen V2-pilotti käynnissä.
 
 ## Tarkoitus
 
@@ -17,7 +17,7 @@ Aiheseurain käyttää yhtä V2-tehtäväelinkaarta kaikille tehtäväluokille:
 
 Tehtäväluokka määrittää tehtävän sisällön, ei erillistä jonoa tai tallennusversiota. Kaikki tehtävät käyttävät samaa V2-tehtäväpyyntöä, run-tietuetta, tapahtumahistoriaa, toimituskuorta, vastaanottoa ja terminaaliarkistointia.
 
-**Migraation nykytila:** instanssin ulkoinen cron käynnistää jo V2-orkestrointia. V2:n production-tehtävien jonotus ja vastaanotto-/julkaisuketju on toteutettu. Tracking- ja maintenance-tehtävien tehtävänmuodostus ja run-tietueiden muodostus ovat vielä osin vanhassa sopimusmallissa; tämä korjataan ennen vanhojen polkujen poistamista.
+**Nykytila:** kaikki kolme tehtäväluokkaa muodostetaan V2-tehtäväpyynnöiksi ja V2-run-tietueiksi. V1:n runtime-skeemat, aktiiviset koodipolut ja rinnakkaiset workflow-polut on poistettu. Ohjelmiston testit, päästä päähän -testi sekä nykyisen instanssin määritysten ja V2-viittausten validointi läpäisivät CI-ajon [47383941279](https://github.com/mikknikk/aiheseurain/actions/runs/47383941279).
 
 ## Hakemistorakenne
 
@@ -45,7 +45,7 @@ Tehtäväluokka määrittää tehtävän sisällön, ei erillistä jonoa tai tal
 
 Aihe, tehtävätyyppi, profiili, suoritustapa, lähdevalinta ja julkaisukohde ovat erillisiä käsitteitä. Aihe ei sisällä tehtävätyypin toteutuslogiikkaa. Profiili kuuluu täsmälleen yhdelle tehtävätyypille. Lähderekisteri on yhteinen, ja aihekohtainen lähdevalinta voi periä, täydentää tai korvata tehtävätyypin oletuslähteitä.
 
-Aktiiviset määritykset validoidaan ohjelmistorepon yhteisillä V2-skeemoilla ja toiminnallisilla tarkistuksilla. V1:n rinnakkaisia määritysskeemoja tai tehtäväpolkuja ei ylläpidetä lopullisessa tilassa.
+Aktiiviset aiheet ja tehtävätyypit validoidaan ohjelmistorepon V2-skeemoilla. Profiilit, maintenance-tehtävät ja production-tehtävät käyttävät omia ajantasaisia määritysskeemojaan. V1:n rinnakkaisia runtime-skeemoja tai tehtäväpolkuja ei ylläpidetä.
 
 ## Operatiiviset haarat ja käsittely
 
@@ -62,8 +62,8 @@ Aktiivinen tehtävä vapautetaan vasta, kun terminaaliarkistointi on varmennettu
 
 ## Tuottajan käynnistys
 
-Yhteinen käynnistin ja tuottajaprompti ylläpidetään ohjelmistorepossa. Käynnistimen instanssiasetus on `INSTANCE_REPOSITORY=mikknikk/aiheseuranta`. Tuottajan ajoitettu ChatGPT-tehtävä otetaan käyttöön V2-only-migraation ja E2E-varmennuksen jälkeen.
+Yhteinen käynnistin ja tuottajaprompti ylläpidetään ohjelmistorepossa. Käynnistimen instanssiasetus on `INSTANCE_REPOSITORY=mikknikk/aiheseuranta`. Ajoitettu ChatGPT-raportintuottaja on jo käytössä päivittäin noin klo 18 Suomen aikaa; sen ajastusta tai kohdekeskustelua ei muutettu eikä rinnakkaista tehtävää luotu.
 
 ## V1:n poistaminen
 
-V1:n aktiiviset tehtävä-, ajo-, toimitus-, skeema-, validointi- ja workflow-polut poistetaan migraation yhteydessä. Git-historiaa tai aiemmin julkaistuja RSS-itemeitä ei kirjoiteta uudelleen. Mahdollinen vanha aineisto säilytetään muuttumattomana historiatietona, mutta sitä ei lueta aktiivisen tehtäväjonon tai käyttöliittymien lähteenä.
+V1:n aktiiviset tehtävä-, ajo-, toimitus-, skeema-, validointi- ja workflow-polut on poistettu. Git-historiaa tai aiemmin julkaistuja RSS-itemeitä ei kirjoiteta uudelleen. Mahdollinen vanha aineisto säilytetään muuttumattomana historiatietona, mutta sitä ei lueta aktiivisen tehtäväjonon tai käyttöliittymien lähteenä.
