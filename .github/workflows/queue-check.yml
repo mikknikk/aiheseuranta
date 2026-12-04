@@ -1,12 +1,6 @@
 name: Check Aiheseurain task queue
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - data/production-requests/**
-      - .github/workflows/queue-check.yml
   workflow_dispatch:
     inputs:
       trigger_type:
