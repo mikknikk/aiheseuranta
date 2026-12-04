@@ -23,7 +23,7 @@ Instanssirepon operatiiviset haarat ovat:
 - `inbox`: vain käsittelemättömät toimituspaketit polussa `deliveries/{delivery_id}/`.
 - `arkisto`: terminaalitilaan päätyneiden tehtävien, ajojen, tapahtumien ja käsiteltyjen toimitusten säilytyspaikka.
 
-`main` sisältää määritykset, V2:n aktiivisen tehtävän vakionimisessä tiedostossa `data/producer/tehtava.json`, odottavat ehdokkaat `data/producer/tehtavajono/`-hakemistossa sekä V2:n run-tietueet ja tapahtumat. `arkisto` sisältää terminaalitilaan siirretyt tiedot. `inbox` sisältää vain käsittelemättömät toimitukset; tällä hetkellä siellä on yksi jäkälätutkimuksen toimitus. Vanha aktiivisen tehtävän manifesti ja run-kohtainen main-snapshot on poistettu. Aiemmat suojatut legacy-haarat on poistettu GitHubista; niiden historia voi edelleen näkyä main-haaran aiemmissa commit-objekteissa.
+`main` sisältää määritykset, V2:n aktiivisen tehtävän vakionimisessä tiedostossa `data/producer/tehtava.json`, odottavat ehdokkaat `data/producer/tehtavajono/`-hakemistossa sekä V2:n run-tietueet ja tapahtumat. `arkisto` sisältää terminaalitilaan siirretyt tiedot. `inbox` sisältää vain käsittelemättömät toimitukset; tällä hetkellä haara on tyhjä. Vanha aktiivisen tehtävän manifesti ja run-kohtainen main-snapshot on poistettu. Aiemmat suojatut legacy-haarat on poistettu GitHubista; niiden historia voi edelleen näkyä main-haaran aiemmissa commit-objekteissa.
 
 ## Käyttöönoton tila
 
