@@ -1,4 +1,4 @@
-> **Yhden tuottajan toimintamalli (4.12.2026):** Raportintuottaja lukee aktiivisen tehtävän suoraan main-haaran manifestista. Se ei varaa tehtävää eikä käytä claim-, lease- tai heartbeat-mekanismeja. Ennen työtä se tarkistaa, ettei samaa run_id:tä ole jo toimitettu inbox-haaraan. Tuottaja päättää työn heti varmennetun inbox-commitin jälkeen; inbox-haaran push käynnistää vastaanoton itsenäisesti. Alla olevat mahdolliset varaus- ja odotuskuvaukset ovat vanhentuneita.
+> **Yhden tuottajan toimintamalli (4.12.2026):** Raportintuottaja lukee aktiivisen V2-tehtävän suoraan main-haaran `data/producer/tehtava.json`-tiedostosta ja run-tietueen sen `run_id`:n perusteella. `task_request.revision` yksilöi tehtävän muuttumattoman version. Tuottaja tarkistaa inbox-duplikaatin ja toimittaa paketin atomisesti inbox-haaraan. Se ei käytä claim-, lease-, heartbeat- tai handoff-mekanismeja eikä kirjoita run-tilaa. Inbox-haara pysyy data-only-haarana; vastaanotto käynnistetään erillisessä orkestroinnissa.
 
 # Instanssirepositorion rakenne
 
@@ -12,7 +12,7 @@ Vaiheiden 3–5 nykyinen v1-määritysmalli on säilytetty. Sen rinnalle on lis�
 
 Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokumentti](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md) määrittelee tavoitteen: aihe, tehtävätyyppi, suoritustapa, tulosaineisto ja julkaisu ovat toisistaan riippumattomia käsitteitä. Instanssi voi myöhemmin sisältää myös erillisen `production`-tehtäväluokan kertaluonteisille tai toistuville tutkimus- ja sisällöntuotantotehtäville sekä muita julkaisuformaatteja kuin RSS.
 
-V2-määritysskeemat ja tehtäväpyynnön v2-skeema sekä niiden rakenteellinen ja toiminnallinen validointi on nyt toteutettu. `data/production-requests/`-polun manuaalinen pyyntö käynnistää jonotarkistuksen push-tapahtumalla; erillistä cron-ajastusta ei tarvita kertaluonteisen manuaalisen pyynnön käsittelyyn. Instanssin käynnistystyönkulku valitsee tehtäväpyynnön skeeman `schema_version`-arvon perusteella. Nykyinen jono muodostaa silti edelleen v1-pyyntöjä ja hylkää v2-pyynnön ennen v2-jonotustuen toteutusta. V2-tuottajan käynnistysprompti on määritelty, mutta ajastettua tehtävää ei ole vielä luotu. `inbox`-haaran push käynnistää vastaanottotyönkulun. Kertaluonteista sisällöntuotantoa ei mallinneta ylläpitotehtävänä.
+V2-määritysskeemat, tehtäväpyynnön v2-skeema ja production-tehtävien manuaalinen, ajastettu sekä tapahtumaperusteinen jonotus on toteutettu. Aktiivinen V2-tehtävä on suoraan `data/producer/tehtava.json`-tiedostossa ja odottavat ehdokkaat `data/producer/tehtavajono/`-hakemistossa. Run-/event-tila säilyy `data/producer/runs/`-hakemistossa. `data/production-requests/`-polun manuaalinen pyyntö käynnistää jonotarkistuksen push-tapahtumalla. Inbox-pushin ei oleteta käynnistävän vastaanottoa: vastaanotto käynnistyy erillisessä orkestroinnissa tai manuaalisella dispatchilla. ChatGPT:n ajoitettua tehtävää ei ole vielä luotu.
 
 ## Nykyinen rakenne
 
@@ -36,7 +36,7 @@ Instanssin operatiiviset haarat ovat:
 - `inbox`: vain käsittelemättömät toimituspaketit polussa `deliveries/{delivery_id}/`.
 - `arkisto`: vain terminaalitilaan päätyneiden tehtävien, ajojen, tapahtumien ja käsiteltyjen toimitusten säilytyspaikka.
 
-`main` sisältää määritykset, aktiivisen tehtävän manifestin sekä jonossa ja käsittelyssä olevat tehtävät, run-tietueet ja tapahtumat. `arkisto` saa tietueet vasta tehtävän päätyttyä. `inbox` sisältää vain käsittelemättömät toimitukset. Nollauksen jälkeen kaikki kolme haaraa ovat puhtaita: manifestissa ei ole aktiivista tehtävää eikä arkistossa tai inboxissa ole vanhoja aineistoja.
+`main` sisältää määritykset, V2:n aktiivisen tehtävän vakionimisessä `data/producer/tehtava.json`-tiedostossa, jonottavat ehdokkaat `data/producer/tehtavajono/`-hakemistossa ja V2:n run-/event-tietueet `data/producer/runs/`-hakemistossa. `arkisto` sisältää vain terminaalitilaan siirretyt tiedot. `inbox` sisältää käsittelemättömät toimitukset; tällä hetkellä yksi jäkälätutkimuksen toimitus odottaa vastaanottoa. Erillistä aktiivisen tehtävän manifestia ei ole.
 
 ## Tehtävätyypit
 
@@ -89,7 +89,7 @@ Rekisteri on tällä hetkellä tyhjä. Lähteitä ei lisätä ennen kuin niiden 
 
 ## Aktiivinen tehtäväpyyntö
 
-`data/tehtava.json` on ainoa aktiivisen tehtäväpyynnön lähde. Tiedostoa ei luoda tyhjänä eikä esimerkkitehtävää kopioida siihen: jos tiedostoa ei ole, aktiivista tehtävää ei ole. Rinnakkaisia tehtäväpyyntötiedostoja tai vaihtoehtoisia aktiivisia tehtävälähteitä ei sallita.
+`data/tehtava.json` on V1-jonon ainoa aktiivisen tehtäväpyynnön lähde. V2 käyttää erillistä tiedostoa `data/producer/tehtava.json`; sen jonottavat ehdokkaat ovat `data/producer/tehtavajono/`-hakemistossa ja run-/event-historia `data/producer/runs/`-hakemistossa.
 
 Tehtävän nouto-ohje on erillinen Markdown-tiedosto [tehtävän nouto-ohje](tehtavan-nouto.md); se ei sisällä yksittäisen tehtävän tietoja. V1- ja v2-tehtäväpyyntöjen esimerkit sijaitsevat ohjelmistorepon skeemaesimerkeissä, eivät instanssin aktiivisen tehtävän polussa. V2-pyynnön validointi ei vielä tarkoita, että nykyinen jono voisi muodostaa tai suorittaa sen; jonotustyönkulku pysäyttää v2-pyynnön ennen vanhaa v1-käsittelyä.
 
@@ -134,4 +134,4 @@ GitHub Actionsin omaa `schedule`-tapahtumaa voidaan tarvittaessa korvata ulkoise
 Tämä on vaihtoehto, ei nykyinen käyttöönotettu toimintamalli. Siirtyminen edellyttää erillistä päätöstä, ulkoisen palvelimen ja rajatun GitHub-tokenin käyttöönottoa sekä GitHubin `schedule`-käynnistyksen poistamista käytöstä, jotta ajastuslähteet eivät käynnistä samaa työtä rinnakkain. Ohjelmistorepon [ulkoisen cron-ajastuksen ohje](https://github.com/mikknikk/aiheseurain/blob/main/docs/external-cron-trigger.md) sisältää asennettavan skriptin, ympäristötiedoston mallin, käyttöoikeudet ja crontab-esimerkin.
 
 
-Aiemmat suojatut haaranimet `raportit-inbox` ja `raportit-arkisto` ovat jäädytettyjä legacy-haaroja, eivätkä uudet työnkulut tai promptit käytä niitä. Niiden poistaminen GitHubista edellyttää erillistä haarasuojauksen hallintaa.
+Aiemmat suojatut haaranimet `raportit-inbox` ja `raportit-arkisto` on poistettu GitHubista. Niitä ei käytetä uudessa toimintamallissa; vanha Git-historia voi silti olla saavutettavissa.

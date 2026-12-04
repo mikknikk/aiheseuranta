@@ -5,8 +5,8 @@
   "task_request": {
     "schema_version": "2.0.0",
     "repository": "instance",
-    "path": "data/producer/tasks/20261204-014945-p0200-production-lichen-nutrition-research/task.json",
-    "revision": "17cad15e00883491f14058d8b5fb6c3d5baa808c"
+    "path": "data/producer/tehtava.json",
+    "revision": "bf83d7f2e6c1a84a2fec75dd506622f1c3505601"
   },
   "software_revision": "6875e9255e341629b281f85d74784262a103a6f2",
   "instance_revision": "78fb99ef2e0570294ba53b4f10c70863e74acd2c",
