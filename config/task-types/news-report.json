@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "id": "news-report",
-  "description": "ESIMERKKI: yleinen uutisraportin tehtävätyyppi. Määritys ei aktivoi seurantaa.",
+  "description": "Yleinen uutisraportoinnin tehtävätyyppi. Aihekohtainen määritys rajaa seurannan ja julkaisukohteet.",
   "config_schema": {
     "repository": "software",
     "path": "schemas/configuration/task-type-config/news-report.schema.json"
@@ -22,7 +22,7 @@
     "/source_registry_addition/mode"
   ],
   "processing": {
-    "purpose": "example-only",
+    "purpose": "news_reporting",
     "period_requirement": "required"
   },
   "default_sources": [],
