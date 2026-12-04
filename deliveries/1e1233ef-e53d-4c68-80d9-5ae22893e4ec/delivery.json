@@ -1,0 +1,231 @@
+{
+  "schema_version": "2.3.0",
+  "task_class": "tracking",
+  "run_id": "20261204-221530-p0200-muumit-news-report",
+  "delivery_id": "1e1233ef-e53d-4c68-80d9-5ae22893e4ec",
+  "software_revision": "2328a3f16cc32b638188b46765629063c9c0fa4e",
+  "instance_revision": "ce6caec62300fca40a1c0cac58e3fc5322d6b35e",
+  "producer": {
+    "id": "aiheseurain-general-producer",
+    "version": "2.0.0",
+    "model": "GPT-6",
+    "provider": "OpenAI"
+  },
+  "result": {
+    "started_at": "2026-12-04T23:48:16+02:00",
+    "completed_at": "2026-12-04T23:54:00+02:00",
+    "summary": "Muumien maailmanlaajuisessa uutisseurannassa löytyi neljä raportoitavaa kokonaisuutta: Tampereen Keskustorin uusi Muumi-valotaide, Tampereen Muumimatkailun ja Muumimuseon pitkäjänteinen kehittäminen, Japanissa tammikuussa 2027 käynnistyvä Finn Family Moomintroll -teemasarja sekä Muumilaakson komeetta -kilpailun palkintotilaisuus. Havaintoja ei voitu verrata aiempiin hyväksyttyihin raportteihin, koska main-haarassa ei ollut julkaistuja raporttiartefakteja."
+  },
+  "artifacts": [
+    {
+      "artifact_id": "muumit-news-report",
+      "artifact_type": "report",
+      "media_type": "text/html",
+      "repository": "instance",
+      "path": "deliveries/1e1233ef-e53d-4c68-80d9-5ae22893e4ec/artifacts/report.html",
+      "sha256": "6c5fbb0bda916a130741fc142d9034a09b814ee45d2d8be01bfc809e617b47f9",
+      "size_bytes": 4760,
+      "title": "Muumit – uutisraportti 1.–4.12.2026",
+      "description": "Muumien maailmanlaajuisen uutisseurannan ensimmäinen raportti suomeksi.",
+      "created_at": "2026-12-04T23:54:00+02:00"
+    }
+  ],
+  "publication_requests": [
+    {
+      "publication_request_id": "publish-muumit-news",
+      "target_id": "muumit-rss",
+      "artifact_ids": [
+        "muumit-news-report"
+      ],
+      "publication_id": "b0990fca-8955-41b4-8279-823e996d7a6b"
+    }
+  ],
+  "quality_checks": [
+    {
+      "check_id": "task-request-consistency",
+      "status": "passed",
+      "details": "Aktiivisen tehtävän ja revision-pinned tehtäväversion run_id ja sisältö vastaavat toisiaan; run-tietueen viittaus on kelvollinen."
+    },
+    {
+      "check_id": "scope-and-language",
+      "status": "passed",
+      "details": "Aiheen maailmanlaajuinen rajaus huomioitiin; raportti on suomeksi ja säilyttää alkuperäiset nimet."
+    },
+    {
+      "check_id": "source-traceability",
+      "status": "passed",
+      "details": "Jokainen havainto sisältää avatut lähde-URL-osoitteet ja tiedon julkaisuajasta."
+    },
+    {
+      "check_id": "period-and-history",
+      "status": "passed",
+      "details": "Jakso alkaa tehtävän period.from-arvosta. Main-haarassa ei löytynyt aiempia toimituksia tai julkaistuja raportteja; jaksoa edeltävät tapahtumat eroteltiin ja perusteltiin."
+    },
+    {
+      "check_id": "artifact-integrity",
+      "status": "passed",
+      "details": "Artefaktin SHA-256 ja tavukoko laskettiin lopullisesta HTML-sisällöstä ja tarkistettiin."
+    },
+    {
+      "check_id": "publication-target",
+      "status": "passed",
+      "details": "Aktiivinen muumit-rss-kohde on käytössä ja raporttiartefakti viitataan julkaisupyynnössä."
+    }
+  ],
+  "task_ref": {
+    "tracking_id": "651a2371-13db-4e4b-a27f-5ad5224c0920",
+    "topic_id": "muumit",
+    "task_type": "news-report"
+  },
+  "class_result": {
+    "result_status": "success",
+    "period": {
+      "from": "2026-12-01T00:00:00+02:00",
+      "to": "2026-12-04T23:54:00+02:00"
+    },
+    "source_checks": [
+      {
+        "check_attempt_id": "muumit-source-01",
+        "source_id": "tampere-city",
+        "channel_id": "web",
+        "run_id": "20261204-221530-p0200-muumit-news-report",
+        "attempted_at": "2026-12-04T23:54:00+02:00",
+        "requested_url": "https://www.tampere.fi/en/current/2026/12/04/tove-janssons-moominland-midwinter-light-keskustori-central-square",
+        "open_result": "opened",
+        "readability": "readable"
+      },
+      {
+        "check_attempt_id": "muumit-source-02",
+        "source_id": "moomin-museum",
+        "channel_id": "web",
+        "run_id": "20261204-221530-p0200-muumit-news-report",
+        "attempted_at": "2026-12-04T23:54:00+02:00",
+        "requested_url": "https://www.muumimuseo.fi/en/news/tove-janssons-moominland-midwinter-to-light-up-keskustori-central-square-once-again/",
+        "open_result": "opened",
+        "readability": "readable"
+      },
+      {
+        "check_attempt_id": "muumit-source-03",
+        "source_id": "yle",
+        "channel_id": "web",
+        "run_id": "20261204-221530-p0200-muumit-news-report",
+        "attempted_at": "2026-12-04T23:54:00+02:00",
+        "requested_url": "https://yle.fi/a/74-20258477",
+        "open_result": "opened",
+        "readability": "readable"
+      },
+      {
+        "check_attempt_id": "muumit-source-04",
+        "source_id": "tampere-city",
+        "channel_id": "web",
+        "run_id": "20261204-221530-p0200-muumit-news-report",
+        "attempted_at": "2026-12-04T23:54:00+02:00",
+        "requested_url": "https://www.tampere.fi/ajankohtaista/2026/12/04/alueelliset-palvelut-ja-liikuntaolosuhteet-paranevat-kulttuuri-ja",
+        "open_result": "opened",
+        "readability": "readable"
+      },
+      {
+        "check_attempt_id": "muumit-source-05",
+        "source_id": "moomin-official",
+        "channel_id": "web",
+        "run_id": "20261204-221530-p0200-muumit-news-report",
+        "attempted_at": "2026-12-04T23:54:00+02:00",
+        "requested_url": "https://www.moomin.co.jp/news/events/6b093a1d57805",
+        "open_result": "opened",
+        "readability": "readable"
+      },
+      {
+        "check_attempt_id": "muumit-source-06",
+        "source_id": "moomin-official",
+        "channel_id": "web",
+        "run_id": "20261204-221530-p0200-muumit-news-report",
+        "attempted_at": "2026-12-04T23:54:00+02:00",
+        "requested_url": "https://www.moomin.co.jp/index.php/news/blogs/6b06afdd0abbe",
+        "open_result": "opened",
+        "readability": "readable"
+      }
+    ],
+    "observations": [
+      {
+        "observation_id": "tampere-moomin-midwinter-lights",
+        "title": "Muumien talven taikaa -valotaide palaa Tampereen Keskustorille",
+        "summary": "Tampereen kaupunki ilmoitti 4.12.2026, että Tove Janssonin alkuperäistaiteeseen ja Taikatalveen perustuva valotaidenäyttely avautuu 6.12. ja jatkuu 3.1.2027 asti päivittäin klo 16–22. Teoksia projisoidaan Sumeliuksen, Palanderin, Commercen ja Sandbergin rakennuksiin. Muumimuseon maksuttomat opastukset järjestetään 17., 22. ja 29.12. klo 18. Näyttelyn sisällön on tuottanut Muumimuseo sen kokoelman pohjalta.",
+        "observed_at": "2026-12-04T23:54:00+02:00",
+        "category": "event",
+        "importance": "high",
+        "language": "en",
+        "sources": [
+          {
+            "source_id": "tampere-city",
+            "channel_id": "web",
+            "url": "https://www.tampere.fi/en/current/2026/12/04/tove-janssons-moominland-midwinter-light-keskustori-central-square",
+            "accessed_at": "2026-12-04T23:54:00+02:00"
+          },
+          {
+            "source_id": "moomin-museum",
+            "channel_id": "web",
+            "url": "https://www.muumimuseo.fi/en/news/tove-janssons-moominland-midwinter-to-light-up-keskustori-central-square-once-again/",
+            "accessed_at": "2026-12-04T23:54:00+02:00"
+          }
+        ]
+      },
+      {
+        "observation_id": "tampere-moomin-tourism-and-museum-renewal",
+        "title": "Tampere vahvistaa Muumimatkailun kehittämistä ja valmistelee Muumimuseon uudistusta",
+        "summary": "Ylen joulukuun alun jutun mukaan Tampereen kaupunki on budjetoinut Muumi-teemaan 200 000 euroa vuodelle 2026 ja 100 000 euroa vuodelle 2027 kansainväliseen matkailuviestintään. Muumimuseossa vieraili edellisvuonna ennätykselliset 118 000 kävijää. Museo sulkeutuu noin kolmeksi kuukaudeksi alkuvuonna 2028 perusnäyttelyn kokonaisuudistuksen ajaksi; uudessa näyttelyssä luovutaan kirjojen kronologisesta rakenteesta ja tavoitteena on lisätä saavutettavuutta ja elämyksellisyyttä. Tampereen kaupungin 4.12. julkaisema vuoden 2027 kulttuuritoimen suunnitelma vahvistaa uudistetun perusnäyttelyn avautuvan vuonna 2028. Yle toteaa, että muumimatkailun suoraa taloudellista vaikutusta on vaikea erottaa kaupungin muusta matkailusta.",
+        "observed_at": "2026-12-04T23:54:00+02:00",
+        "category": "business",
+        "importance": "high",
+        "language": "fi",
+        "sources": [
+          {
+            "source_id": "yle",
+            "channel_id": "web",
+            "url": "https://yle.fi/a/74-20258477",
+            "accessed_at": "2026-12-04T23:54:00+02:00"
+          },
+          {
+            "source_id": "tampere-city",
+            "channel_id": "web",
+            "url": "https://www.tampere.fi/ajankohtaista/2026/12/04/alueelliset-palvelut-ja-liikuntaolosuhteet-paranevat-kulttuuri-ja",
+            "accessed_at": "2026-12-04T23:54:00+02:00"
+          }
+        ]
+      },
+      {
+        "observation_id": "finn-family-moomintroll-2027-series",
+        "title": "Finn Family Moomintroll -teemainen uutuussarja alkaa Japanissa tammikuussa 2027",
+        "summary": "Muumien virallinen japanilainen sivusto ilmoitti 28.11.2026 uudesta Finn Family Moomintroll -sarjasta, joka perustuu teokseen たのしいムーミン一家 ja jonka teemana on Magic. Sarjaan liittyviä tuotteita ja tapahtumia on suunnitteilla. Moomin Market 2027 järjestetään Matsuyan Ginzan tavaratalossa 11.–27.12.2026, ja Moominvalley Parkissa on suunnitteilla teokseen liittyvä tapahtuma keväälle 2027. Havainto koskee ennen raportointijaksoa julkaistua mutta tässä seurannassa aiemmin raportoimatonta tulevaa hanketta.",
+        "observed_at": "2026-12-04T23:54:00+02:00",
+        "category": "licensing",
+        "importance": "high",
+        "language": "ja",
+        "sources": [
+          {
+            "source_id": "moomin-official",
+            "channel_id": "web",
+            "url": "https://www.moomin.co.jp/news/events/6b093a1d57805",
+            "accessed_at": "2026-12-04T23:54:00+02:00"
+          }
+        ]
+      },
+      {
+        "observation_id": "comet-reading-contest-awards",
+        "title": "Muumilaakson komeetta -aiheisen lukukilpailun palkitut julkistettiin",
+        "summary": "Muumien virallinen sivusto julkaisi 4.12. raportin 19.11. järjestetystä lukukokemus- ja kuvituskilpailun palkintotilaisuudesta. Kilpailuun saapui 1 049 työtä, joista valittiin yksi pääpalkinto ja 30 muuta palkittua. Tilaisuuteen osallistui 17 palkittua. Pääpalkintona oli kahden hengen meno-paluumatka Suomen ja Japanin välillä Finnairilla. Tapahtuma järjestettiin ennen seurantajaksoa; raportoitava uusi tieto on 4.12. julkaistu tilaisuus- ja tuloskooste.",
+        "observed_at": "2026-12-04T23:54:00+02:00",
+        "category": "community",
+        "importance": "medium",
+        "language": "ja",
+        "sources": [
+          {
+            "source_id": "moomin-official",
+            "channel_id": "web",
+            "url": "https://www.moomin.co.jp/index.php/news/blogs/6b06afdd0abbe",
+            "accessed_at": "2026-12-04T23:54:00+02:00"
+          }
+        ]
+      }
+    ]
+  }
+}
