@@ -16,7 +16,15 @@ Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokume
 - Instanssin käynnistystyönkulku kutsuu ohjelmistorepon täsmälliseen commit-SHA:han kiinnitettyä uudelleenkäytettävää validointityönkulkua. Yhteinen tarkistuslogiikka ja sen testit ylläpidetään vain ohjelmistorepossa; tarkistus lukee instanssirepon omat määritystiedostot.
 
 
-### V2:n operatiiviset haarat
+### Raportintuottajan instanssiasetus
+
+Yhteinen raportintuottajan käynnistysprompti ylläpidetään ohjelmistorepositoriossa. Kun se otetaan myöhemmin käyttöön tämän instanssin ajoitetussa ChatGPT-tehtävässä, kopioitavaan käynnistyspromptiin asetetaan:
+
+`INSTANCE_REPOSITORY=mikknikk/aiheseuranta`
+
+Tämä on instanssikohtainen asetus; sitä ei tallenneta yhteiseen ohjelmistorepoon. Yhteinen käynnistinmalli ja ajantasaiset ohjeet löytyvät [ohjelmistorepon promptihakemistosta](https://github.com/mikknikk/aiheseurain/tree/main/prompts). Ajoitettua ChatGPT-tehtävää ei ole vielä luotu eikä sen asetuksia ole muutettu.
+
+## V2:n operatiiviset haarat
 
 Instanssirepon operatiiviset haarat ovat:
 
