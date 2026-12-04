@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "topic_id": "example-topic",
   "tracking_id": "9c9b8b2e-8a11-4e31-bbf5-9d8b43ed16b7",
   "task_type": "news-report",
@@ -25,5 +25,6 @@
     "entries": []
   },
   "instruction": "docs/topics/example-topic.md",
-  "initial_due_at": "2026-12-02T09:00:00+02:00"
+  "initial_due_at": "2026-12-02T09:00:00+02:00",
+  "publication_targets": []
 }
