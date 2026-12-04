@@ -1,76 +1,59 @@
-> **Raportintuottajan toimintamalli:** V2-tuottaja lukee aktiivisen tehtävän suoraan `main`-haaran `data/producer/tehtava.json`-tiedostosta ja sitä vastaavan run-tietueen `data/producer/runs/{run_id}/run.json`-polusta. Runin `task_request.revision` yksilöi tehtävän muuttumattoman version. Tuottaja tarkistaa inboxista saman `run_id`:n duplikaatin, tekee varsinaisen työn ja toimittaa tuloksen atomisesti `inbox`-haaraan. Se ei käytä claim-, lease-, heartbeat- tai handoff-mekanismeja eikä kirjoita run-tilaa. Inbox-haara pysyy data-only-haarana; vastaanotto käynnistetään erillisessä orkestroinnissa eikä inboxiin lisätä workflow-tiedostoja.
-
 # Aiheseuranta
 
-Tämä repositorio on Aiheseurain-ohjelmiston käyttäjäkohtainen instanssi. V2:n aktiivinen tehtävä on suoraan `data/producer/tehtava.json`-tiedostossa, odottavat ehdokkaat `data/producer/tehtavajono/`-hakemistossa ja run-/event-historia `data/producer/runs/`-hakemistossa. Tehtävä ja sen ajohistoria siirretään `arkisto`-haaraan vasta terminaalitilassa. Raportintuottajaa tai ChatGPT:n ajoitettua tehtävää ei ole aktivoitu. Aktiivista V2-tehtävää ei tällä hetkellä ole.
+Tämä repositorio on Aiheseurainin käyttäjäkohtainen instanssi. Yhteinen ohjelmisto, skeemat, uudelleenkäytettävät työnkulut ja promptit ylläpidetään repositoriossa [mikknikk/aiheseurain](https://github.com/mikknikk/aiheseurain).
 
-## Yleiskäyttöisyyden tavoite
+## Toimintamalli
 
-Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokumentti](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md) määrittelee tavoitteen. Aihe, tehtävätyyppi, suoritustapa, tulosaineisto ja julkaisu erotetaan toisistaan. Määritysten v2-skeemat ja passiivinen production-esimerkki on lisätty. V1:n aktiivisen tehtävän sopimus säilyy erillisenä. V2:n production-tehtävien jonotus ja toimitusten vastaanotto-/julkaisuketju ovat toteutettuja; raportintuottajan aktivointi on erillinen myöhempi vaihe.
+Aiheseurain siirtyy kokonaan V2-only-toimintamalliin. Instanssin ulkoinen cron käynnistää jo ainoastaan `.github/workflows/orchestrate-v2.yml`-työnkulkua. Ohjelmiston V2-vastaanotto-, arkistointi- ja julkaisuketju on toteutettu.
+
+Migraatio on vielä kesken: tracking- ja maintenance-tehtävien muodostus käyttää ohjelmistossa osin vanhaa sopimusmallia. Se siirretään V2-tehtäväpyyntöön ja V2-run-tietueeseen ennen vanhojen koodipolkujen poistamista. Seuraa [V2-only-migraation pääissuea](https://github.com/mikknikk/aiheseurain/issues/345) ja [tracking-/maintenance-siirron tikettiä](https://github.com/mikknikk/aiheseurain/issues/346).
+
+Tavoitemallissa kaikki tehtäväluokat käyttävät samaa tehtäväjonoa ja elinkaarta:
+- aktiivinen tehtävä: `data/producer/tehtava.json`;
+- jonottavat ehdokkaat: `data/producer/tehtavajono/`;
+- run- ja tapahtumatiedot: `data/producer/runs/{run_id}/`;
+- käsittelemättömät toimitukset: `inbox`-haara;
+- terminaalitilaan päätyneet ajot ja toimitukset: `arkisto`-haara;
+- julkaistut sisällöt: `publications/{topic}/{task_type}/{publication-id}/`.
+
+Aktiivista V2-tehtävää ei tällä hetkellä ole. ChatGPT-tuottajan käyttöönotto ja Muumi-seurannan ensimmäinen todellinen pilotti tehdään migraation valmistuttua issueessa [#342](https://github.com/mikknikk/aiheseurain/issues/342).
 
 ## Repositorion vastuuraja
 
-- **Tämä repositorio** sisältää instanssikohtaiset määritykset ja tiedot.
+- **Tämä repositorio** sisältää vain instanssikohtaiset määritykset ja tiedot.
 - **[Aiheseurain-ohjelmisto](https://github.com/mikknikk/aiheseurain)** sisältää yhteisen ohjelmistokoodin, skeemat, uudelleenkäytettävät työnkulut, yhteiset promptit ja käyttöliittymät.
-- Instanssin työnkulut käyttävät yhteisen ohjelmistorepositorion `main`-haaraa. Tehtävän ja ajon `software_revision` voi säilyttää informatiivisena luontirevisiona. Sitä ei verrata nykyiseen ohjelmistorevisioon eikä se estä tehtävän käsittelyä, kun ohjelmistorepon `main` päivittyy.
-- Instanssin manuaalinen käynnistysvalidointi kutsuu ohjelmistorepon `main`-haaraan sidottua uudelleenkäytettävää validointityönkulkua; automaattisen käsittelyn käynnistää vain ulkoinen cron orkestrointityönkulun kautta. Yhteinen tarkistuslogiikka ja sen testit ylläpidetään vain ohjelmistorepossa; tarkistus lukee instanssirepon omat määritystiedostot.
+- Instanssin työnkulut käyttävät ohjelmistorepon `main`-haaraa. Erillistä ohjelmistokiinnitystä ei ylläpidetä.
+- Yhteinen käynnistin ja yleinen tuottajaprompti luetaan ohjelmistorepon `main`-haarasta.
 
+## Raportintuottajan instanssiasetus
 
-### Raportintuottajan instanssiasetus
-
-Yhteinen raportintuottajan käynnistysprompti ylläpidetään ohjelmistorepositoriossa. Kun se otetaan myöhemmin käyttöön tämän instanssin ajoitetussa ChatGPT-tehtävässä, kopioitavaan käynnistyspromptiin asetetaan:
+Käynnistyspromptin instanssiasetus on:
 
 `INSTANCE_REPOSITORY=mikknikk/aiheseuranta`
 
-Tämä on instanssikohtainen asetus; sitä ei tallenneta yhteiseen ohjelmistorepoon. Yhteinen käynnistinmalli ja ajantasaiset ohjeet löytyvät [ohjelmistorepon promptihakemistosta](https://github.com/mikknikk/aiheseurain/tree/main/prompts). Ajoitettua ChatGPT-tehtävää ei ole vielä luotu eikä sen asetuksia ole muutettu.
+Käynnistin ja ajantasaiset ohjeet löytyvät [ohjelmistorepon promptihakemistosta](https://github.com/mikknikk/aiheseurain/tree/main/prompts). Tuottajan ajoitettu ChatGPT-tehtävä otetaan käyttöön migraation ja testauksen jälkeen.
 
-## V2:n operatiiviset haarat
+## Ulkoinen cron
 
-Instanssirepon operatiiviset haarat ovat:
+Ulkoinen Linux-cron käynnistää yhden `workflow_dispatch`-pyynnön instanssin `orchestrate-v2.yml`-työnkululle 15 minuutin välein. Cronin rytmiä tai palvelimen aikavyöhykettä ei muuteta V2-migraation yhteydessä. Orkestrointi hoitaa jonotuksen, vastaanoton, julkaisun ja terminaaliarkistoinnin järjestyksessä.
 
-- `inbox`: vain käsittelemättömät toimituspaketit polussa `deliveries/{delivery_id}/`.
-- `arkisto`: terminaalitilaan päätyneiden tehtävien, ajojen, tapahtumien ja käsiteltyjen toimitusten säilytyspaikka.
+## Hakemistorakenne
 
-`main` sisältää määritykset, V2:n aktiivisen tehtävän vakionimisessä tiedostossa `data/producer/tehtava.json`, odottavat ehdokkaat `data/producer/tehtavajono/`-hakemistossa sekä V2:n run-tietueet ja tapahtumat. `arkisto` sisältää terminaalitilaan siirretyt tiedot. `inbox` sisältää vain käsittelemättömät toimitukset; tällä hetkellä haara on tyhjä. Vanha aktiivisen tehtävän manifesti ja run-kohtainen main-snapshot on poistettu. Aiemmat suojatut legacy-haarat on poistettu GitHubista; niiden historia voi edelleen näkyä main-haaran aiemmissa commit-objekteissa.
+- `.github/workflows/`: instanssin ohuet käynnistys- ja validointityönkulut.
+- `config/instance.json`: instanssin perustiedot ja jonopolitiikka.
+- `config/task-types/`: tehtävätyyppimääritykset.
+- `config/profiles/`: uudelleenkäytettävät profiilit.
+- `config/topics/`: aihekohtaiset seurantamääritykset.
+- `config/maintenance-tasks/`: ylläpitotehtävien määritykset.
+- `config/production-tasks/`: erilliset sisällöntuotantotehtävät.
+- `data/sources/registry.json`: yhteinen lähderekisteri.
+- `data/producer/`: aktiivinen V2-tehtävä, jonoehdokkaat sekä run- ja tapahtumatiedot.
+- `data/production-requests/` ja `data/maintenance-requests/`: muuttumattomat manuaalipyynnöt.
+- `publications/`: julkaistut artefaktit niiden aihe- ja tehtävätyypin mukaisissa hakemistoissa.
+- `docs/`: instanssin määrityksiä, tehtäviä ja toimintaa kuvaavat ohjeet.
 
-## Käyttöönoton tila
-
-Instanssin perustietojen ja määritysten validointi on toteutettu. Ohjelmistorevisiota ei kiinnitetä eikä sen yhteensopivuutta seurata. Vaiheen 3 määritysmalli sisältää v1-esimerkkien lisäksi uuden v2-tutkimustehtävätyypin, v2-aihemäärityksen sekä yhden käytöstä poistetun production-tehtävän. Uudet esimerkit on lisätty vain sopimusten ja validoinnin testaamiseksi.
-
-Jäkälien ravintokäyttöä koskeva kokeellinen tehtävä, sen aktiivinen tehtäväpyyntö, run-tietue, pyyntö, aihe- ja tehtävämääritykset sekä inbox-toimitus on poistettu. Aiempi tutkimus ei kuulu enää aktiiviseen tai odottavaan tehtäväkantaan.
-
-V2-tehtäväpyyntöjen muodostus on toteutettu cron-käynnisteisessä jonotarkistuksessa. Production-tehtävien manuaalinen, ajastettu ja tapahtumaperusteinen jonotus on tuettu. Raportintuottajan automaattinen käynnistys on edelleen toteuttamatta/aktivoimatta. RSS-julkaisun ja käyttöliittymäkomponenttien tila on arvioitava niiden omien toteutus- ja hyväksymiskriteerien perusteella.
-
-Instanssirepon Pages-julkaisu on pois käytöstä (has_pages: false, homepage: null, tarkistettu 30.11.2026). Uutta Pages-julkaisua ei oteta käyttöön ennen kuin erikseen muodostetun ja validoidun julkisen aineiston julkaisuketju on toteutettu.
+Tarkempi kuvaus on dokumentissa [docs/rakenne.md](docs/rakenne.md).
 
 ## Tietoturva ja julkisuus
 
 Tämä repositorio on julkinen. Älä koskaan tallenna tänne salasanoja, API-avaimia, käyttöoikeustunnisteita, henkilötietoja tai muuta luottamuksellista aineistoa. Kaikki tänne commitoitu sisältö ja historia ovat julkisia. Katso [SECURITY.md](SECURITY.md).
-
-## Hakemistorakenne
-
-- .github/workflows/: instanssin käynnistys- ja validointityönkulku sekä manuaalinen v2-vastaanoton käynnistys.
-- config/instance.json: instanssin perustiedot.
-- config/task-types/: esimerkinomaiset tehtävätyyppimääritykset.
-- config/profiles/: uudelleenkäytettävät esimerkkiprofiilit.
-- config/topics/: aihekohtaiset määritykset.
-- config/production-tasks/: kertaluonteiset tuotantotehtävien määritykset.
-- config/maintenance-tasks/: käytöstä poistettu ylläpitotehtävän esimerkki.
-- data/sources/registry.json: yhteinen lähderekisteri; tällä hetkellä tyhjä.
-- data/tehtava.json: v1-jonon ainoa aktiivisen tehtäväpyynnön tiedosto `main`-haarassa; sitä ei ole luotu, koska aktiivista v1-tehtävää ei ole.
-- data/producer/tehtava.json: V2:n ainoa aktiivinen tehtäväpyyntö; sen muuttumaton versio yksilöidään runin task_request.revision-kentässä.
-- data/producer/tehtavajono/: odottavat ehdokkaat, yksi skeeman mukainen JSON-tiedosto kutakin ehdokasta kohti.
-- data/producer/runs/{run_id}/: V2-run-tietue ja append-only-tapahtumahistoria.
-- docs/: instanssin toimintaa, tehtävätyyppejä, profiileja, aiheita, ylläpitotehtäviä, tehtävän noutoa ja lähderekisteriä kuvaava dokumentaatio; manuaalisen production-pyynnön ohje on tiedostossa `docs/manuaalinen-production-pyynto.md`.
-- feeds/: nykyisen toteutusmallin RSS-syötteet aihe- ja tehtävätyyppikohtaisesti; RSS ei ole yleiskäyttöisen tavoitemallin ainoa julkaisumuoto.
-- Muiden tulosaineistojen ja julkaisujen hakemisto- ja tiedostorakenne määritellään vasta yleisen toimitus- ja julkaisusopimuksen toteutuksen yhteydessä.
-- site/: myöhemmin erikseen muodostettavat Pages-sivuston julkaistavat tiedostot.
-
-Tyhjät hakemistot luodaan vasta, kun niihin lisätään ensimmäiset varsinaiset tiedostot. Rakenteen tarkempi kuvaus on dokumentissa [docs/rakenne.md](docs/rakenne.md).
-
-
-
-**Nollaus 4.12.2026:** vanhat raportit, tehtäväpyynnöt, ajot ja toimitukset poistettiin aktiivisista haarasisällöistä. Kokeellinen jäkälätutkimuksen tehtävä ja siihen liittyvä inbox-toimitus poistettiin myöhemmin kokonaan.
-
-
-Aiemmat suojatut haaranimet `raportit-inbox` ja `raportit-arkisto` on poistettu GitHubista. Niitä ei käytetä uudessa toimintamallissa; aiempi Git-historia voi edelleen olla saavutettavissa muiden commitien kautta.
