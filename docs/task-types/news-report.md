@@ -1,26 +1,21 @@
-# Uutisraportin tehtävätyyppi
+# Uutisraportoinnin tehtävätyyppi
 
-**Tarkoitus:** esimerkki nykyisen sopimusversion RSS-muotoisesta uutisraportin tehtävätyypistä.
+Tehtävätyyppi määrittelee yleisen uutisraportoinnin käsittelyn. Se ei määritä seurattavaa aihetta, alueellista rajausta, hakusanoja, raportointiväliä eikä julkaisukanavaa; ne kuuluvat aihekohtaiseen määritykseen ja profiileihin.
 
-Tämä tiedosto kuvaa tehtävätyypin toimituksellista ja käsittelytarkoitusta. Koneelliset asetukset ovat tiedostossa `config/task-types/news-report.json`. Esimerkki ei ole aktiivinen tehtävä eikä määritä käyttäjän aiheita, hakusanoja, lähteitä tai suoritusvälejä.
+Koneelliset asetukset ovat tiedostossa `config/task-types/news-report.json`. Asetusskeema on ohjelmistorepossa `schemas/configuration/task-type-config/news-report.schema.json`.
 
-## Määrityksen rajat
+## Asetukset
 
-- Tehtävätyypin `id` on pysyvä `news-report`.
-- Oletuslähteet ja pakolliset lähde–kanava-parit ovat tyhjiä, kunnes lähdevalinta hyväksytään.
-- Lähdehaku ja rekisteriin lisääminen ovat oletuksena pois käytöstä.
-- Tehtävätyypin asetusskeeman viite osoittaa ohjelmistorepon tulevaan skeematiedostoon. Skeema toteutetaan vaiheessa 4.
-- Profiilit ja aihekohtaiset määritykset saavat muuttaa vain `overridable_paths`-luettelossa nimettyjä asetuksia.
-- Yleinen aikavyöhyke, tunnisteet, revisiot ja tehtäväpyynnön rakenteelliset kentät eivät ole ylikirjoitettavissa.
+- `search_terms`: aihekohtaiset hakutermit.
+- `content_scope`: profiilin tai aiheen toimituksellinen rajaus.
+- `date_scope`: raportointijakson ja vanhempien, aiemmin raportoimattomien tapahtumien käsittely.
+- `source_discovery.mode`: `disabled) käyttää vain rekisterin lähteitä; `use_unregistered) sallii lähteiden etsimisen ja käytön myös rekisterin ulkopuolelta kyseisessä ajossa.
+- `source_registry_addition.mode`: `disabled) ei ehdota pysyviä rekisterimuutoksia; `propose) muodostaa ylläpitäjän tarkistettavan ehdotuksen; `automatic) sallii validoinnin jälkeen automaattisen lisäyksen. Oletus on disabled.
+
+Lähdehaku ja rekisteriin lisääminen ovat erillisiä asetuksia. Rekisterin ulkopuolista lähdettä voi käyttää yksittäisessä ajossa ilman pysyvää rekisterimuutosta.
 
 ## Raportointi
 
-Raportti on suomenkielinen RSS-item, joka sisältää koko raportin. RSS-itemissä ei käytetä `link`-elementtiä. Varsinainen raportointijakso tulee seurattavan yhdistelmän tehtäväpyynnöstä; tämä tehtävätyyppiesimerkki ei aseta aktiivista aikataulua.
+Tehtävätyypin periodivaatimus on `required). Tuottaja lukee raportointijakson tehtäväpyynnöstä ja kirjaa toteutuneen päättymishetken toimituksen periodiin. Aihekohtainen määritys ratkaisee, julkaistaanko tulos esimerkiksi RSS- tai HTML-kohteeseen.
 
-## Rajaus yleiskäyttöiseen tavoitemalliin
-
-Tämä esimerkki kuvaa nykyistä RSS-painotteista tehtävätyyppisopimusta, ei Aiheseuraimen yleistä julkaisumallia. Yleiskäyttöisessä tavoitemallissa tehtävätyyppi määrittelee käsittelyn eikä lukitse julkaisumuotoa. Sama tehtävä voi tuottaa rakenteisen aineiston ja yhden tai useita julkaisuja, joista RSS on vain yksi mahdollisuus. Katso [yleiskäyttöisen tiedonkeruun ja julkaisemisen tavoite](https://github.com/mikknikk/aiheseurain/blob/main/docs/yleiskayttoinen-tiedonkeruu-ja-julkaiseminen.md).
-
-## Käyttöönotto
-
-Tehtävätyyppiä voi käyttää vasta, kun sen asetusskeema, profiilit, lähdevalinta ja käyttäjän hyväksymä aihekohtainen määritys on toteutettu ja validoitu.
+Jos raportoitavaa sisältöä ei löydy, käytetään tulostilaa `no_report); tyhjää julkaisua ei muodosteta.
