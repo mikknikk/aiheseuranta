@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.0.0",
+  "topic_id": "muumit",
+  "tracking_id": "651a2371-13db-4e4b-a27f-5ad5224c0920",
+  "task_type": "news-report",
+  "enabled": false,
+  "profiles": [
+    "muumit-global-news"
+  ],
+  "interval": {
+    "value": 1,
+    "unit": "day"
+  },
+  "settings": {
+    "search_terms": [
+      "Muumit",
+      "Moomin",
+      "Moomins",
+      "Mumin",
+      "Mumintroll",
+      "Moominvalley",
+      "Moominworld",
+      "Moomin Museum",
+      "Moomin Characters",
+      "Tove Jansson",
+      "Moominvalley Park",
+      "Moomin Arabia",
+      "ムーミン"
+    ],
+    "date_scope": "Tarkastele normaalisti edellisen hyväksytyn raportin päättymisen jälkeistä uutta uutisointia. Sisällytä myös vanhempi tapahtuma, jos sitä ei ole aiemmin raportoitu tai siihen liittyy olennainen uusi tieto tai korjaus. Erota tapahtuman ajankohta uuden tiedon julkaisu- tai havaintoajasta.",
+    "source_discovery": {
+      "mode": "use_unregistered"
+    },
+    "source_registry_addition": {
+      "mode": "disabled"
+    }
+  },
+  "source_registry": {
+    "repository": "instance",
+    "path": "data/sources/registry.json"
+  },
+  "source_selection": {
+    "mode": "inherit",
+    "entries": []
+  },
+  "instruction": "docs/topics/muumit.md",
+  "initial_due_at": "2026-12-01T00:00:00+02:00",
+  "publication_targets": [
+    {
+      "id": "muumit-rss",
+      "format": "rss",
+      "enabled": true,
+      "settings": {
+        "topic_id": "muumit",
+        "task_type_id": "news-report",
+        "title": "Muumit – uutiset",
+        "link": "https://www.moomin.com/",
+        "description": "Muumit-aiheeseen liittyvät uutiset maailmanlaajuisesti. Koosteet suomeksi.",
+        "language": "fi"
+      }
+    }
+  ]
+}
