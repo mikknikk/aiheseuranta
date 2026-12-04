@@ -64,6 +64,14 @@ Aktiivinen tehtävä vapautetaan vasta, kun terminaaliarkistointi on varmennettu
 
 Yhteinen käynnistin ja tuottajaprompti ylläpidetään ohjelmistorepossa. Käynnistimen instanssiasetus on `INSTANCE_REPOSITORY=mikknikk/aiheseuranta`. Ajoitettu ChatGPT-raportintuottaja on jo käytössä päivittäin noin klo 18 Suomen aikaa; sen ajastusta tai kohdekeskustelua ei muutettu eikä rinnakkaista tehtävää luotu.
 
+## Ensimmäinen V2-pilotti: Muumit
+
+Muumit-seuranta on käytössä. Aiheen määritys on `config/topics/muumit.json), profiili `config/profiles/muumit-global-news.json) ja tehtävätyyppi `news-report). Seuranta kattaa maailmanlaajuisen uutisoinnin kaikilla kielillä, raportoi suomeksi ja julkaisee RSS-kohteeseen.
+
+Ensimmäinen raportointijakso alkaa 1.12.2026 ilman ennalta määrättyä päättymispäivää. Raportointiväli on yksi päivä. Seuraavan raportin alku johdetaan edellisen hyväksytyn toimituksen toteutuneesta päättymishetkestä.
+
+Lähdehaku voi käyttää rekisterin ulkopuolisia lähteitä kyseisessä ajossa. Pysyvät lähderekisterimuutokset ovat pois käytöstä, kunnes ihmisen hyväksyntään perustuva ylläpitoketju (#334) on toteutettu.
+
 ## V1:n poistaminen
 
 V1:n aktiiviset tehtävä-, ajo-, toimitus-, skeema-, validointi- ja workflow-polut on poistettu. Git-historiaa tai aiemmin julkaistuja RSS-itemeitä ei kirjoiteta uudelleen. Mahdollinen vanha aineisto säilytetään muuttumattomana historiatietona, mutta sitä ei lueta aktiivisen tehtäväjonon tai käyttöliittymien lähteenä.
