@@ -13,7 +13,7 @@ Yhteisen ohjelmistorepon [yleiskäyttöisen tiedonkeruun ja julkaisemisen dokume
 - **Tämä repositorio** sisältää instanssikohtaiset määritykset ja tiedot.
 - **[Aiheseurain-ohjelmisto](https://github.com/mikknikk/aiheseurain)** sisältää yhteisen ohjelmistokoodin, skeemat, uudelleenkäytettävät työnkulut, yhteiset promptit ja käyttöliittymät.
 - Instanssin työnkulut käyttävät yhteisen ohjelmistorepositorion `main`-haaraa. Tehtävän ja ajon `software_revision` voi säilyttää informatiivisena luontirevisiona. Sitä ei verrata nykyiseen ohjelmistorevisioon eikä se estä tehtävän käsittelyä, kun ohjelmistorepon `main` päivittyy.
-- Instanssin käynnistystyönkulku kutsuu ohjelmistorepon `main`-haaraan sidottua uudelleenkäytettävää validointityönkulkua. Yhteinen tarkistuslogiikka ja sen testit ylläpidetään vain ohjelmistorepossa; tarkistus lukee instanssirepon omat määritystiedostot.
+- Instanssin manuaalinen käynnistysvalidointi kutsuu ohjelmistorepon `main`-haaraan sidottua uudelleenkäytettävää validointityönkulkua; automaattisen käsittelyn käynnistää vain ulkoinen cron orkestrointityönkulun kautta. Yhteinen tarkistuslogiikka ja sen testit ylläpidetään vain ohjelmistorepossa; tarkistus lukee instanssirepon omat määritystiedostot.
 
 
 ### Raportintuottajan instanssiasetus
