@@ -1,0 +1,26 @@
+{
+  "schema_version": "2.0.0",
+  "topic_id": "jakalian-ravintokaytto",
+  "tracking_id": "a37a2a19-2f4d-4c72-9c4a-0c8b7f2a6d31",
+  "task_type": "research",
+  "enabled": false,
+  "profiles": [],
+  "interval": {
+    "value": 1,
+    "unit": "day"
+  },
+  "settings": {
+    "question": "Jäkälien käyttö ravintona ja ravintoaineiden lähteenä"
+  },
+  "source_registry": {
+    "repository": "instance",
+    "path": "data/sources/registry.json"
+  },
+  "source_selection": {
+    "mode": "inherit",
+    "entries": []
+  },
+  "instruction": "docs/topics/jakalian-ravintokaytto.md",
+  "initial_due_at": "2026-12-04T15:00:00+02:00",
+  "publication_targets": []
+}
