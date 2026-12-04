@@ -4,26 +4,32 @@ Tämä repositorio on Aiheseurainin käyttäjäkohtainen instanssi. Yhteinen ohj
 
 ## Toimintamalli
 
-Aiheseurain siirtyy kokonaan V2-only-toimintamalliin. Instanssin ulkoinen cron käynnistää jo ainoastaan `.github/workflows/orchestrate-v2.yml`-työnkulkua. Ohjelmiston V2-vastaanotto-, arkistointi- ja julkaisuketju on toteutettu.
+Aiheseurain käyttää nyt yksinomaan V2-toimintamallia. Kaikki tehtäväluokat — tracking, production ja maintenance — käyttävät samaa tehtäväpyyntöä, jonoa, run-tietuetta, tapahtumahistoriaa, vastaanottoa, arkistointia ja julkaisuketjua.
 
-Migraatio on vielä kesken: tracking- ja maintenance-tehtävien muodostus käyttää ohjelmistossa osin vanhaa sopimusmallia. Se siirretään V2-tehtäväpyyntöön ja V2-run-tietueeseen ennen vanhojen koodipolkujen poistamista. Seuraa [V2-only-migraation pääissuea](https://github.com/mikknikk/aiheseurain/issues/345) ja [tracking-/maintenance-siirron tikettiä](https://github.com/mikknikk/aiheseurain/issues/346).
+V1:n aktiiviset tehtävä-, ajo-, toimitus-, skeema-, validointi- ja workflow-polut on poistettu. Git-historia, arkistoidut ajot ja aiemmin julkaistu aineisto säilyvät muuttumattomina; niitä ei käytetä aktiivisen jonon lähteinä eikä V1-yhteensopivuuskerrosta ylläpidetä.
 
-Tavoitemallissa kaikki tehtäväluokat käyttävät samaa tehtäväjonoa ja elinkaarta:
-- aktiivinen tehtävä: `data/producer/tehtava.json`;
-- jonottavat ehdokkaat: `data/producer/tehtavajono/`;
-- run- ja tapahtumatiedot: `data/producer/runs/{run_id}/`;
-- käsittelemättömät toimitukset: `inbox`-haara;
-- terminaalitilaan päätyneet ajot ja toimitukset: `arkisto`-haara;
-- julkaistut sisällöt: `publications/{topic}/{task_type}/{publication-id}/`.
+V2-only-toteutus ja nykyisen instanssin määritykset validoitiin onnistuneesti CI-ajossa [47383941279](https://github.com/mikknikk/aiheseurain/actions/runs/47383941279). V2-only-migraation työpaketit #346–#348 on suljettu. Ensimmäinen todellinen käyttöönotto- ja pilottiajo on issueessa [#342](https://github.com/mikknikk/aiheseurain/issues/342).
 
-Aktiivista V2-tehtävää ei tällä hetkellä ole. ChatGPT-tuottajan käyttöönotto ja Muumi-seurannan ensimmäinen todellinen pilotti tehdään migraation valmistuttua issueessa [#342](https://github.com/mikknikk/aiheseurain/issues/342).
+## Muumi-seuranta
+
+Muumi-aihe on käytössä V2-seurantana:
+
+- maailmanlaajuinen seuranta, kaikki kielet ja alueet;
+- raportointijakson ensimmäinen alku 1.12.2026, ei ennalta määrättyä päättymispäivää;
+- raportointiväli yksi päivä;
+- raportit suomeksi;
+- RSS-julkaisukohde on määritetty.
+
+Aihekohtainen määritys on `config/topics/muumit.json`, profiili `config/profiles/muumit-global-news.json` ja tehtävätyyppi `news-report). Ensimmäisen tehtävän muodostaa ulkoinen V2-orkestrointi. Seuraava raportointijakso alkaa aina edellisen hyväksytyn toimituksen toteutuneesta päättymishetkestä.
+
+Lähdehaku saa käyttää myös lähderekisterin ulkopuolisia lähteitä kyseisessä ajossa. Pysyvät lähderekisterimuutokset eivät ole käytössä ennen erillisen hyväksyntäketjun valmistumista (#334).
 
 ## Repositorion vastuuraja
 
 - **Tämä repositorio** sisältää vain instanssikohtaiset määritykset ja tiedot.
 - **[Aiheseurain-ohjelmisto](https://github.com/mikknikk/aiheseurain)** sisältää yhteisen ohjelmistokoodin, skeemat, uudelleenkäytettävät työnkulut, yhteiset promptit ja käyttöliittymät.
-- Instanssin työnkulut käyttävät ohjelmistorepon `main`-haaraa. Erillistä ohjelmistokiinnitystä ei ylläpidetä.
-- Yhteinen käynnistin ja yleinen tuottajaprompti luetaan ohjelmistorepon `main`-haarasta.
+- Instanssin työnkulut käyttävät ohjelmistorepon `main)-haaraa. Erillistä ohjelmistokiinnitystä ei ylläpidetä.
+- Yhteinen käynnistin ja yleinen tuottajaprompti luetaan ohjelmistorepon `main)-haarasta.
 
 ## Raportintuottajan instanssiasetus
 
@@ -31,11 +37,11 @@ Käynnistyspromptin instanssiasetus on:
 
 `INSTANCE_REPOSITORY=mikknikk/aiheseuranta`
 
-Käynnistin ja ajantasaiset ohjeet löytyvät [ohjelmistorepon promptihakemistosta](https://github.com/mikknikk/aiheseurain/tree/main/prompts). Tuottajan ajoitettu ChatGPT-tehtävä otetaan käyttöön migraation ja testauksen jälkeen.
+Ajoitettu ChatGPT-raportintuottaja on jo käytössä päivittäin noin klo 18 Suomen aikaa. Se käyttää ohjelmistorepon nykyistä V2-käynnistyspromptia ja yleistä tuottajapromptia. Ajastusta tai kohdekeskustelua ei muutettu eikä rinnakkaista ajastettua tehtävää luotu.
 
 ## Ulkoinen cron
 
-Ulkoinen Linux-cron käynnistää yhden `workflow_dispatch`-pyynnön instanssin `orchestrate-v2.yml`-työnkululle 15 minuutin välein. Cronin rytmiä tai palvelimen aikavyöhykettä ei muuteta V2-migraation yhteydessä. Orkestrointi hoitaa jonotuksen, vastaanoton, julkaisun ja terminaaliarkistoinnin järjestyksessä.
+Ulkoinen Linux-cron käynnistää yhden `workflow_dispatch)-pyynnön instanssin `orchestrate-v2.yml)-työnkululle 15 minuutin välein. Cronin rytmiä tai palvelimen aikavyöhykettä ei muutettu V2-migraation yhteydessä. Orkestrointi hoitaa jonotuksen, vastaanoton, julkaisun ja terminaaliarkistoinnin järjestyksessä.
 
 ## Hakemistorakenne
 
@@ -45,7 +51,7 @@ Ulkoinen Linux-cron käynnistää yhden `workflow_dispatch`-pyynnön instanssin 
 - `config/profiles/`: uudelleenkäytettävät profiilit.
 - `config/topics/`: aihekohtaiset seurantamääritykset.
 - `config/maintenance-tasks/`: ylläpitotehtävien määritykset.
-- `config/production-tasks/`: erilliset sisällöntuotantotehtävät.
+- `config/production-tasks/`: erilliset tuotantotehtävät.
 - `data/sources/registry.json`: yhteinen lähderekisteri.
 - `data/producer/`: aktiivinen V2-tehtävä, jonoehdokkaat sekä run- ja tapahtumatiedot.
 - `data/production-requests/` ja `data/maintenance-requests/`: muuttumattomat manuaalipyynnöt.
