@@ -12,6 +12,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The shared first-party workflow follows main; third-party actions remain SHA-pinned by the A16 scanner.
   audit:
     name: Audit all public instance branches and dependencies
     uses: mikknikk/aiheseurain/.github/workflows/security-audit-instance.yml@main
