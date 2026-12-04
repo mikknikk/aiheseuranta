@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "production_task_id": "jakalian-ravintokaytto",
   "description": "Kertaluonteinen tutkimus jäkälien käytöstä ravintona ja ravintoaineiden lähteenä.",
-  "enabled": true,
+  "enabled": false,
   "task_type": "research",
   "topic_id": "jakalian-ravintokaytto",
   "profiles": [],
