@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "a83d63aa-c5ed-42ac-9558-8765b892f35b",
+  "production_task_id": "jakalian-ravintokaytto",
+  "requester_id": "user-request",
+  "requested_at": "2026-12-04T15:00:00+02:00",
+  "reason": "Kertaluonteinen testiajo raportintuottajan V2-ketjun kokeilemiseksi aiheesta jäkälien käyttö ravintona ja ravintoaineiden lähteenä."
+}
