@@ -1,34 +1,16 @@
 <?xml version='1.0' encoding='utf-8'?>
 <rss xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
   <channel>
-    <title>
-      Muumit – uutiset
-    </title>
-    <description>
-      Muumit-aiheeseen liittyvät uutiset maailmanlaajuisesti. Koosteet suomeksi.
-    </description>
-    <language>
-      fi
-    </language>
-    <generator>
-      Aiheseurain
-    </generator>
-    <lastBuildDate>
-      Fri, 04 Dec 2026 23:54:00 +0200
-    </lastBuildDate>
+    <title>Muumit – uutiset</title>
+    <description>Muumit-aiheeseen liittyvät uutiset maailmanlaajuisesti. Koosteet suomeksi.</description>
+    <language>fi</language>
+    <generator>Aiheseurain</generator>
+    <lastBuildDate>Fri, 04 Dec 2026 23:54:00 +0200</lastBuildDate>
     <item>
-      <title>
-        Muumit – uutisraportti 1.–4.12.2026
-      </title>
-      <description>
-        Muumien maailmanlaajuisen uutisseurannan ensimmäinen raportti suomeksi.
-      </description>
-      <pubDate>
-        Fri, 04 Dec 2026 23:54:00 +0200
-      </pubDate>
-      <guid isPermaLink="false">
-        b0990fca-8955-41b4-8279-823e996d7a6b
-      </guid>
+      <title>Muumit – uutisraportti 1.–4.12.2026</title>
+      <description>Muumien maailmanlaajuisen uutisseurannan ensimmäinen raportti suomeksi.</description>
+      <pubDate>Fri, 04 Dec 2026 23:54:00 +0200</pubDate>
+      <guid isPermaLink="false">b0990fca-8955-41b4-8279-823e996d7a6b</guid>
       <content:encoded>&lt;h2&gt;Muumien uutisseuranta 1.–4.12.2026&lt;/h2&gt;
 &lt;p&gt;Ensimmäinen raportti kattaa avoimen seurantajakson 1.12.2026 alkaen tiedonkeruun päättymiseen 4.12.2026 klo 23.48 Suomen aikaa. Aiemmin hyväksyttyjä raportteja ei löytynyt instanssirepositorion main-haarasta, joten alla olevia havaintoja ei voitu verrata aiempaan raporttihistoriaan.&lt;/p&gt;
 &lt;h3&gt;Tampere tuo Taikatalven valotaiteen Keskustorille&lt;/h3&gt;
