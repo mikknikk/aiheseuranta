@@ -1,0 +1,9 @@
+{
+  "status": "quarantined",
+  "delivery_id": "b828c518-2ad9-4f4f-bc26-bd142df6aeb5",
+  "inbox_revision": "7a20c2c87b2f7159dbe6110ba35a167454cfef02",
+  "reason": "artifact_size_mismatch:wakaliwood-news-item",
+  "files": [
+    "delivery.json"
+  ]
+}
