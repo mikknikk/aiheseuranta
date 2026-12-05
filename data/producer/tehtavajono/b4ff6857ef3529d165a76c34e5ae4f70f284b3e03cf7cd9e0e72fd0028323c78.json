@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "candidate_id": "651a2371-13db-4e4b-a27f-5ad5224c0920",
+  "task_class": "tracking",
+  "due_at": "2026-12-05T00:00:00+02:00",
+  "eligible": true,
+  "payload": {
+    "topic_id": "muumit",
+    "task_type": "news-report",
+    "scheduled_due_at": "2026-12-05T00:00:00+02:00"
+  }
+}
