@@ -61,10 +61,8 @@
         "topic_id": "muumit",
         "task_type_id": "news-report",
         "title": "Muumit – uutiset",
-        "link": "https://www.moomin.com/",
         "description": "Muumit-aiheeseen liittyvät uutiset maailmanlaajuisesti. Koosteet suomeksi.",
-        "language": "fi",
-        "self_url": "https://mikknikk.github.io/aiheseuranta/feeds/muumit/news-report.xml"
+        "language": "fi"
       }
     }
   ]
