@@ -19,13 +19,42 @@
     "observed_at": "2026-12-05T16:30:33+02:00"
   },
   "task_lifecycle": "pending",
-  "receiver_status": "pending",
+  "receiver_status": "rejected",
   "producer_status": "not_started",
-  "deliveries": [],
+  "deliveries": [
+    {
+      "delivery_id": "e5771840-1d65-4a4f-8dcd-2bff0576bd5e",
+      "path": "deliveries/20261205-163033-p0200-wakaliwood-news-report/e5771840-1d65-4a4f-8dcd-2bff0576bd5e/delivery.json",
+      "revision": "d64fcb4b663c5b7aa563e46616b61f847459f8e8",
+      "received_at": "2026-12-05T18:16:04+00:00",
+      "status": "rejected",
+      "validation_status": "failed"
+    }
+  ],
   "validation": {
-    "status": "not_run",
-    "checks": [],
-    "errors": []
+    "status": "failed",
+    "checks": [
+      {
+        "check_id": "delivery-schema-and-task",
+        "status": "failed"
+      },
+      {
+        "check_id": "artifact-integrity-and-security",
+        "status": "passed"
+      }
+    ],
+    "errors": [
+      {
+        "type": "delivery_validation",
+        "message": "delivery | <juuri> | oneOf | aineisto ei vastaa täsmälleen yhtä sallittua vaihtoehtoa: {'schema_version': '2.3.0', 'task_class': 'tracking', 'run_id': '20261205-163033-p0200-wakaliwood-news-report', 'delivery_id': 'e5771840-1d65-4a4f-8dcd-2bff0576bd5e', 'software_revision': '5668e8c1dcaf87900f1fe9962da8a1c7e47dfdf9', 'instance_revision': '6f7faca8c171d4fe5836f231c9be19daafa95c2', 'producer': {'id': 'aiheseurain-general-producer', 'model': 'GPT-6', 'provider': 'OpenAI'}, 'result': {'started_at': '2026-12-05T19:30:00+02:00', 'completed_at': '2026-12-05T20:07:00+02:00', 'summary': 'Wakaliwood-seurannan ensimmäinen raportti kokoaa Nyege Nyege -festivaalilla toteutetun kuvauksen, Wakaliga Ugandan Lontoon näyttelyn sekä Eaten Alive in Ugandan kansainväliset festivaaliesitykset.', 'limitations': ['Kaikkien kielten ja alueiden kattavaa hakua ei voida taata.', 'Löydetyt lähteet eivät vahvista Eaten Alive in Ugandan laajaa kaupallista levitystä.']}, 'artifacts': [{'artifact_id': 'wakaliwood-news-item', 'artifact_type': 'rss-item', 'media_type': 'application/xml', 'repository': 'instance', 'path': 'deliveries/e5771840-1d65-4a4f-8dcd-2bff0576bd5e/artifacts/item.xml', 'sha256': '2c7c09806c078a195b762771095d2a9f91374b869e2b469eb3d9503c672a6def', 'size_bytes': 4624, 'title': 'Wakaliwood – uutiset 5.12.2026', 'description': 'Yksi RSS item-elementti Wakaliwoodin ensimmäiseen uutisraporttiin.', 'created_at': '2026-12-05T20:07:00+02:00'}], 'publication_requests': [{'publication_request_id': '6ff41c79-394c-44ee-a445-8a6acb290820', 'target_id': 'wakaliwood-rss', 'artifact_ids': ['wakaliwood-news-item'], 'publication_id': '493297a8-ca23-424a-b1b6-e741a7e672b0'}], 'quality_checks': [{'check_id': 'task-scope', 'status': 'passed'}, {'check_id': 'source-traceability', 'status': 'passed'}, {'check_id': 'source-coverage', 'status': 'not_applicable'}, {'check_id': 'rss-item-xml', 'status': 'passed'}, {'check_id': 'rss-no-link-elements', 'status': 'passed'}, {'check_id': 'artifact-integrity', 'status': 'passed'}, {'check_id': 'envelope-roundtrip', 'status': 'passed'}, {'check_id': 'publication-reference', 'status': 'passed'}, {'check_id': 'full-json-schema-validation', 'status': 'not_applicable'}], 'task_ref': {'tracking_id': '3c15cc61-7ba3-42f0-a332-1712f93aad8f', 'topic_id': 'wakaliwood', 'task_type': 'news-report'}, 'class_result': {'result_status': 'partial', 'period': {'from': '2026-12-01T00:00:00+02:00', 'to': '2026-12-05T20:07:00+02:00'}, 'source_checks': [{'check_attempt_id': '0582e542-eacf-4732-b286-0fbdfbc202b4', 'source_id': 'the-observer', 'channel_id': 'news', 'run_id': '20261205-163033-p0200-wakaliwood-news-report', 'attempted_at': '2026-12-05T19:50:00+02:00', 'requested_url': 'https://observer.ug/lifestyle-entertainment/wakaliwood-to-shoot-action-film-at-nyege-nyege-festival/', 'open_result': 'opened', 'readability': 'readable'}, {'check_attempt_id': '6b5e4d15-c311-4309-8d7d-72e316cf17ee', 'source_id': 'festival-tv', 'channel_id': 'news', 'run_id': '20261205-163033-p0200-wakaliwood-news-report', 'attempted_at': '2026-12-05T19:50:00+02:00', 'requested_url': 'https://www.festivaltv.tv/en/article/nyege-nyege-2026-a-festival-turned-film-set-the-wakaliwood-edition-closes-on-the-nile', 'open_result': 'opened', 'readability': 'readable'}, {'check_attempt_id': 'bdd21522-59aa-4799-b6a1-2d80e25f1921', 'source_id': 'nyege-nyege-festival', 'channel_id': 'announcements', 'run_id': '20261205-163033-p0200-wakaliwood-news-report', 'attempted_at': '2026-12-05T19:50:00+02:00', 'requested_url': 'https://festival.nyegenyege.com/news/were-back-nov-19-22', 'open_result': 'opened', 'readability': 'readable'}, {'check_attempt_id': '846d45a9-1238-4eb8-9caf-1b9df25bf60f', 'source_id': 'muse-art-chronicle', 'channel_id': 'arts', 'run_id': '20261205-163033-p0200-wakaliwood-news-report', 'attempted_at': '2026-12-05T19:50:00+02:00', 'requested_url': 'https://museartchronicle.com/en/wakaliga-uganda-kibuuka-omumbaale-2026', 'open_result': 'opened', 'readability': 'readable"
+      },
+      {
+        "type": "delivery_validation",
+        "message": "instance_revision_mismatch"
+      }
+    ],
+    "warnings": [],
+    "notes": []
   },
   "artifacts": [],
   "approval": [],
@@ -36,7 +65,7 @@
     "topic_id": "wakaliwood",
     "task_type": "news-report"
   },
-  "last_event_sequence": 2,
+  "last_event_sequence": 6,
   "created_at": "2026-12-05T16:30:33+02:00",
-  "updated_at": "2026-12-05T16:30:33+02:00"
+  "updated_at": "2026-12-05T18:16:04+00:00"
 }
