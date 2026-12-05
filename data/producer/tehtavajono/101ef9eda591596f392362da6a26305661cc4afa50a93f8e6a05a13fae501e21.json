@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "candidate_id": "3c15cc61-7ba3-42f0-a332-1712f93aad8f",
+  "task_class": "tracking",
+  "due_at": "2026-12-06T00:00:00+02:00",
+  "eligible": true,
+  "payload": {
+    "topic_id": "wakaliwood",
+    "task_type": "news-report",
+    "scheduled_due_at": "2026-12-06T00:00:00+02:00"
+  }
+}
