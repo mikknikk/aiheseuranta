@@ -18,17 +18,49 @@
     "scheduled_at": "2026-12-05T00:00:00+02:00",
     "observed_at": "2026-12-05T08:45:44+02:00"
   },
-  "task_lifecycle": "pending",
-  "receiver_status": "pending",
-  "producer_status": "not_started",
-  "deliveries": [],
+  "task_lifecycle": "waiting_approval",
+  "receiver_status": "received",
+  "producer_status": "partial",
+  "deliveries": [
+    {
+      "delivery_id": "df64c6b3-b474-4058-9684-1df79909ed5e",
+      "path": "deliveries/20261205-084544-p0200-muumit-news-report/df64c6b3-b474-4058-9684-1df79909ed5e/delivery.json",
+      "revision": "9bac034fc49c5a6bf7f89b5ee85414d1a38d579a",
+      "received_at": "2026-12-05T10:00:50+00:00",
+      "status": "received",
+      "validation_status": "passed"
+    }
+  ],
   "validation": {
-    "status": "not_run",
-    "checks": [],
-    "errors": []
+    "status": "passed",
+    "checks": [
+      {
+        "check_id": "delivery-schema-and-task",
+        "status": "passed"
+      },
+      {
+        "check_id": "artifact-integrity-and-security",
+        "status": "passed"
+      }
+    ],
+    "errors": [],
+    "warnings": [
+      {
+        "type": "security_warning",
+        "message": "deliveries/df64c6b3-b474-4058-9684-1df79909ed5e/artifacts/item.xml:warning:insecure_http_url"
+      }
+    ],
+    "notes": []
   },
   "artifacts": [],
-  "approval": [],
+  "approval": [
+    {
+      "proposal_id": "15937d67-2a49-4f81-8f0a-22bccc06bdde",
+      "status": "pending",
+      "content_sha256": "166303a7882a80e42221386cc41d25b537c54d1777932401482d9df36d2b4c18",
+      "revision": "9bac034fc49c5a6bf7f89b5ee85414d1a38d579a"
+    }
+  ],
   "changes": [],
   "publications": [],
   "task_ref": {
@@ -36,7 +68,7 @@
     "topic_id": "muumit",
     "task_type": "news-report"
   },
-  "last_event_sequence": 2,
+  "last_event_sequence": 6,
   "created_at": "2026-12-05T08:45:44+02:00",
-  "updated_at": "2026-12-05T08:45:44+02:00"
+  "updated_at": "2026-12-05T10:00:50+00:00"
 }
