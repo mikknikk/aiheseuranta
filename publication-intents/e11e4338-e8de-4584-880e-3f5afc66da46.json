@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "20261205-084544-p0200-muumit-news-report",
+  "publication_id": "e11e4338-e8de-4584-880e-3f5afc66da46",
+  "publication_request_id": "a1c10eb7-338e-4658-acb0-9c17d8b9488b",
+  "delivery_id": "df64c6b3-b474-4058-9684-1df79909ed5e",
+  "target_id": "muumit-rss",
+  "format": "rss",
+  "path": "feeds/muumit/news-report.xml",
+  "payload_sha256": "2db9f6be932aaa82e84c57fa11647a0b7c88c9ba9250acd381b66726248af481",
+  "payload_digest": "2db9f6be932aaa82e84c57fa11647a0b7c88c9ba9250acd381b66726248af481",
+  "content_digest": "5063cbf612a5dc71143152dca34f32d19c0fb1043982a25d28cb5cff559c993f"
+}
