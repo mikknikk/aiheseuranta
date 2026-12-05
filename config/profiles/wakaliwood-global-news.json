@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "wakaliwood-global-news",
+  "task_type": "news-report",
+  "description": "Wakaliwoodin ja ugandalaisen toimintaelokuvakulttuurin maailmanlaajuinen uutisseuranta.",
+  "settings": {
+    "content_scope": "Wakaliwoodiin liittyvä merkittävä uutisointi maailmanlaajuisesti ja kaikilla kielillä. Raportin kieli on suomi. Seuraa elokuvia, tekijöitä, tuotantoa, levitystä, esityksiä, festivaaleja, yhteistyöhankkeita ja kulttuurista vaikutusta."
+  },
+  "instruction": "docs/profiles/wakaliwood-global-news.md"
+}
