@@ -1,0 +1,101 @@
+{
+  "schema_version": "2.0.0",
+  "task_class": "tracking",
+  "run_id": "20261205-084544-p0200-muumit-news-report",
+  "task_request": {
+    "schema_version": "2.0.0",
+    "repository": "instance",
+    "path": "data/producer/tehtava.json",
+    "revision": "817d1949cc2e3db5010959e500836bbd806a96a7"
+  },
+  "software_revision": "4de0424dba66fea1331e4247172bc85c3f30765d",
+  "instance_revision": "9c1588e4ad77fbe7822902fc736fd33e68f8529e",
+  "issued_at": "2026-12-05T08:45:44+02:00",
+  "deadline_at": "2026-12-06T08:45:44+02:00",
+  "trigger": {
+    "mode": "scheduled",
+    "schedule": "tracking:muumit:1-day",
+    "scheduled_at": "2026-12-05T00:00:00+02:00",
+    "observed_at": "2026-12-05T08:45:44+02:00"
+  },
+  "task_lifecycle": "completed",
+  "receiver_status": "archived",
+  "producer_status": "partial",
+  "deliveries": [
+    {
+      "delivery_id": "df64c6b3-b474-4058-9684-1df79909ed5e",
+      "path": "deliveries/20261205-084544-p0200-muumit-news-report/df64c6b3-b474-4058-9684-1df79909ed5e/delivery.json",
+      "revision": "9bac034fc49c5a6bf7f89b5ee85414d1a38d579a",
+      "received_at": "2026-12-05T10:00:50+00:00",
+      "status": "accepted",
+      "validation_status": "passed"
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "check_id": "delivery-schema-and-task",
+        "status": "passed"
+      },
+      {
+        "check_id": "artifact-integrity-and-security",
+        "status": "passed"
+      }
+    ],
+    "errors": [],
+    "warnings": [
+      {
+        "type": "security_warning",
+        "message": "deliveries/df64c6b3-b474-4058-9684-1df79909ed5e/artifacts/item.xml:warning:insecure_http_url"
+      }
+    ],
+    "notes": []
+  },
+  "artifacts": [
+    {
+      "delivery_id": "df64c6b3-b474-4058-9684-1df79909ed5e",
+      "artifact_id": "muumit-news-item"
+    }
+  ],
+  "approval": [
+    {
+      "proposal_id": "15937d67-2a49-4f81-8f0a-22bccc06bdde",
+      "status": "approved",
+      "content_sha256": "166303a7882a80e42221386cc41d25b537c54d1777932401482d9df36d2b4c18",
+      "revision": "526ab011070ac37309e5197ea6876d777f827d5e",
+      "approved_by": "mikknikk",
+      "decided_at": "2026-12-05T11:38:49+00:00"
+    }
+  ],
+  "changes": [],
+  "publications": [
+    {
+      "publication_id": "e11e4338-e8de-4584-880e-3f5afc66da46",
+      "publication_request_id": "a1c10eb7-338e-4658-acb0-9c17d8b9488b",
+      "delivery_id": "df64c6b3-b474-4058-9684-1df79909ed5e",
+      "target_id": "muumit-rss",
+      "artifact_ids": [
+        "muumit-news-item"
+      ],
+      "status": "published",
+      "published_path": "feeds/muumit/news-report.xml",
+      "verification_status": "passed",
+      "revision": "9b10fdd6057892cef628a8a7f03140e1cd15e9ee",
+      "published_at": "2026-12-05T12:01:47+00:00",
+      "published_url": "https://mikknikk.github.io/aiheseuranta/feeds/muumit/news-report.xml",
+      "verified_at": "2026-12-05T12:17:29+00:00"
+    }
+  ],
+  "task_ref": {
+    "tracking_id": "651a2371-13db-4e4b-a27f-5ad5224c0920",
+    "topic_id": "muumit",
+    "task_type": "news-report"
+  },
+  "last_event_sequence": 15,
+  "created_at": "2026-12-05T08:45:44+02:00",
+  "updated_at": "2026-12-05T12:17:47+00:00",
+  "accepted_delivery_id": "df64c6b3-b474-4058-9684-1df79909ed5e",
+  "outcome": "partial",
+  "completed_at": "2026-12-05T12:00:00+02:00"
+}
