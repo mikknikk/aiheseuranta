@@ -1,5 +1,35 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>Muumit – uutiset</title><link>https://www.moomin.com/</link><description>Muumit-aiheeseen liittyvät uutiset maailmanlaajuisesti. Koosteet suomeksi.</description><language>fi</language><item><title>Muumit – uutisraportti 1.–4.12.2026</title><description>Muumien maailmanlaajuisen uutisseurannan ensimmäinen raportti suomeksi.</description><pubDate>Fri, 04 Dec 2026 23:54:00 +0200</pubDate><guid isPermaLink="false">b0990fca-8955-41b4-8279-823e996d7a6b</guid><content:encoded>&lt;h2&gt;Muumien uutisseuranta 1.–4.12.2026&lt;/h2&gt;
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>
+      Muumit – uutiset
+    </title>
+    <description>
+      Muumit-aiheeseen liittyvät uutiset maailmanlaajuisesti. Koosteet suomeksi.
+    </description>
+    <language>
+      fi
+    </language>
+    <generator>
+      Aiheseurain
+    </generator>
+    <lastBuildDate>
+      Fri, 04 Dec 2026 23:54:00 +0200
+    </lastBuildDate>
+    <item>
+      <title>
+        Muumit – uutisraportti 1.–4.12.2026
+      </title>
+      <description>
+        Muumien maailmanlaajuisen uutisseurannan ensimmäinen raportti suomeksi.
+      </description>
+      <pubDate>
+        Fri, 04 Dec 2026 23:54:00 +0200
+      </pubDate>
+      <guid isPermaLink="false">
+        b0990fca-8955-41b4-8279-823e996d7a6b
+      </guid>
+      <content:encoded>&lt;h2&gt;Muumien uutisseuranta 1.–4.12.2026&lt;/h2&gt;
 &lt;p&gt;Ensimmäinen raportti kattaa avoimen seurantajakson 1.12.2026 alkaen tiedonkeruun päättymiseen 4.12.2026 klo 23.48 Suomen aikaa. Aiemmin hyväksyttyjä raportteja ei löytynyt instanssirepositorion main-haarasta, joten alla olevia havaintoja ei voitu verrata aiempaan raporttihistoriaan.&lt;/p&gt;
 &lt;h3&gt;Tampere tuo Taikatalven valotaiteen Keskustorille&lt;/h3&gt;
 &lt;p&gt;Tampereen kaupunki kertoi 4.12., että Tove Janssonin alkuperäistaiteeseen ja romaaniin &lt;em&gt;Taikatalvi&lt;/em&gt; (1957) perustuvat Muumien talven taikaa -valaistukset syttyvät Keskustorilla itsenäisyyspäivänä 6.12. ja ovat nähtävissä päivittäin klo 16–22 aina 3.1.2027 asti. Teoksia projisoidaan neljän rakennuksen julkisivuille. Muumimuseo järjestää lisäksi maksuttomat opastukset 17., 22. ja 29.12. klo 18. Hanke on osa Tampereen Valoviikkoja ja kaupungin Muumivisiota; sisällöt perustuvat Muumimuseon kokoelman teoksiin.&lt;/p&gt;
@@ -15,4 +45,8 @@
 &lt;p&gt;Muumien virallinen sivusto julkaisi 4.12. raportin 19.11. järjestetystä &lt;em&gt;Muumilaakson komeetta&lt;/em&gt; -teemaisesta lukukokemus- ja kuvituskilpailun palkintotilaisuudesta. Kilpailuun tuli 1 049 työtä, joista valittiin yksi pääpalkinto ja 30 muuta palkittua. Tilaisuuteen osallistui 17 palkittua; Muumipeikko esiintyi tapahtumassa. Pääpalkintona oli kahden hengen meno-paluumatka Suomen ja Japanin välillä Finnairilla. Tapahtuma itsessään oli ennen seurantajaksoa, mutta tulos- ja tilaisuusraportti julkaistiin nyt.&lt;/p&gt;
 &lt;p&gt;Lähde: &lt;a href="https://www.moomin.co.jp/index.php/news/blogs/6b06afdd0abbe"&gt;Muumien virallinen sivusto, 4.12.2026&lt;/a&gt;.&lt;/p&gt;
 &lt;h3&gt;Arvio ja kattavuus&lt;/h3&gt;
-&lt;p&gt;Jakson selkein julkinen kulttuuriuutinen on Tampereen Keskustorin valotaidekokonaisuus. Lisäksi Tampereen Muumivisio ja museon tuleva uudistus muodostavat seurannan kannalta olennaisen pidemmän kehityslinjan. Japanin sarjahanke on merkittävä tuleva lisensointi- ja tapahtumakokonaisuus; kilpailutulokset ovat yhteisö- ja lukemiskulttuurin uutinen. Japanilaiselta viralliselta sivustolta löytyi runsaasti myös yksittäisiä kaupallisia tuoteuutisia, mutta niitä ei nostettu tähän koosteeseen, ellei niissä ollut laajempaa tapahtuma- tai kulttuurimerkitystä. Lähderekisteriä ei muutettu.&lt;/p&gt;</content:encoded></item></channel></rss>
+&lt;p&gt;Jakson selkein julkinen kulttuuriuutinen on Tampereen Keskustorin valotaidekokonaisuus. Lisäksi Tampereen Muumivisio ja museon tuleva uudistus muodostavat seurannan kannalta olennaisen pidemmän kehityslinjan. Japanin sarjahanke on merkittävä tuleva lisensointi- ja tapahtumakokonaisuus; kilpailutulokset ovat yhteisö- ja lukemiskulttuurin uutinen. Japanilaiselta viralliselta sivustolta löytyi runsaasti myös yksittäisiä kaupallisia tuoteuutisia, mutta niitä ei nostettu tähän koosteeseen, ellei niissä ollut laajempaa tapahtuma- tai kulttuurimerkitystä. Lähderekisteriä ei muutettu.&lt;/p&gt;
+      </content:encoded>
+    </item>
+  </channel>
+</rss>
