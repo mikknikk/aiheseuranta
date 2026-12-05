@@ -1,7 +1,7 @@
 # Instanssirepositorion rakenne
 
-**Päivitetty:** 4.12.2026  
-**Tila:** V2-only-migraatio valmis; Muumi-seuranta aktivoitu 4.12.2026 ja ensimmäinen V2-tehtävä odottaa ulkoisen cronin normaalia käsittelyä.
+**Päivitetty:** 5.12.2026  
+**Tila:** V2-only-migraatio valmis; Muumi- ja Wakaliwood-seurannat aktivoitu.
 
 ## Tarkoitus
 
@@ -76,3 +76,10 @@ Lähdehaku voi käyttää rekisterin ulkopuolisia lähteitä kyseisessä ajossa.
 ## V1:n poistaminen
 
 V1:n aktiiviset tehtävä-, ajo-, toimitus-, skeema-, validointi- ja workflow-polut on poistettu. Git-historiaa ei kirjoiteta uudelleen. Vanhat RSS-syötteet, arkistoidut ajot, toimitustiedot ja jonotarkistusten historia voidaan poistaa; 4.12.2026 vanhat instanssin ajo- ja arkistotiedot tyhjennettiin ennen Muumi-pilottia. Uudet V2-ajot alkavat puhtaalta pöydältä.
+
+
+## Toinen V2-seuranta: Wakaliwood
+
+Wakaliwood-seuranta on aktivoitu samoilla perusasetuksilla kuin Muumi-seuranta. Aiheen määritys on `config/topics/wakaliwood.json`, profiili `config/profiles/wakaliwood-global-news.json` ja tehtävätyyppi `news-report`. Seuranta kattaa Wakaliwoodin, Wakaligan elokuvayhteisön ja ugandalaisen toimintaelokuvakulttuurin maailmanlaajuisesti ja kaikilla kielillä. Raportit laaditaan suomeksi, raportointiväli on yksi päivä ja julkaisukohteena on RSS-syöte osoitteessa `https://mikknikk.github.io/aiheseuranta/feeds/wakaliwood/news-report.xml`.
+
+Ensimmäinen raportointijakso alkaa 1.12.2026 ilman ennalta määrättyä päättymispäivää. Lähdehaku voi käyttää rekisterin ulkopuolisia lähteitä kyseisessä ajossa. Pysyvät lähderekisterimuutokset ovat pois käytöstä, kunnes ihmisen hyväksyntään perustuva ylläpitoketju (#334) on toteutettu.
