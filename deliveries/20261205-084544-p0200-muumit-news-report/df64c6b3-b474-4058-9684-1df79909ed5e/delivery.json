@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.3.0",
+  "task_class": "tracking",
+  "run_id": "20261205-084544-p0200-muumit-news-report",
+  "delivery_id": "df64c6b3-b474-4058-9684-1df79909ed5e",
+  "software_revision": "4de0424dba66fea1331e4247172bc85c3f30765d",
+  "instance_revision": "9c1588e4ad77fbe7822902fc736fd33e68f8529e",
+  "producer": {"id": "aiheseurain-general-producer", "model": "GPT-6", "provider": "OpenAI"},
+  "result": {
+    "started_at": "2026-12-05T11:55:00+02:00",
+    "completed_at": "2026-12-05T12:00:00+02:00",
+    "summary": "Tutkimuksessa löytyi yksi olennainen uusi täydennys aiemmin raportoituun Japanin Moomin Market 2027 -kokonaisuuteen. Raportti sisältää uuden virallisen tiedotteen tiedot Bon Bon -yhteistyöstä, Fazerin valmistamista tuotteista ja 11.12. tapaamistilaisuuksista.",
+    "limitations": ["Lähdehaku painottui virallisiin Muumi- ja museolähteisiin sekä englannin- ja japaninkielisiin hakuihin. Kaikkien kielten ja paikallisten uutislähteiden kattavaa läpikäyntiä ei voida taata."],
+    "uncertainties": ["Virallinen tiedote kertoo tapaamistilaisuuksien vaativan ennakkolipun; tämän tutkimuksen aikana ei varmennettu lippujen saatavuutta."]
+  },
+  "artifacts": [{
+    "artifact_id": "muumit-news-item",
+    "artifact_type": "rss_item",
+    "media_type": "application/xml",
+    "repository": "instance",
+    "path": "deliveries/df64c6b3-b474-4058-9684-1df79909ed5e/artifacts/item.xml",
+    "title": "Muumit – uutisraportti 5.12.2026",
+    "description": "RSS-item, joka sisältää uuden tiedon Japanin Moomin Market 2027 -tapahtumasta.",
+    "size_bytes": 2418,
+    "sha256": "df55047f237aa061c8e8240188344b871918feaf76603d03bb58421a1b3f7ebb"
+  }],
+  "publication_requests": [{
+    "publication_request_id": "a1c10eb7-338e-4658-acb0-9c17d8b9488b",
+    "target_id": "muumit-rss",
+    "artifact_ids": ["muumit-news-item"],
+    "publication_id": "e11e4338-e8de-4584-880e-3f5afc66da46"
+  }],
+  "quality_checks": [
+    {"check_id":"task-scope","status":"passed","details":"Raportti käsittelee tehtävän mukaista maailmanlaajuista Muumi-uutisointia suomeksi."},
+    {"check_id":"prior-report-deduplication","status":"passed","details":"Vertailtu edelliseen RSS-raporttiin; mukana vain 5.12. julkaistu olennainen täydennys aiemmin mainittuun Japanin kokonaisuuteen."},
+    {"check_id":"source-traceability","status":"passed","details":"Havainnon lähteet ja aiempi ennakkotiedote on linkitetty RSS-itemiin."},
+    {"check_id":"period-boundary","status":"passed","details":"Periodi alkaa tehtäväpyynnön period.from-arvosta ja päättyy tiedonkeruun ilmoitettuun päättymisaikaan."},
+    {"check_id":"rss-item-xml","status":"passed","details":"RSS-itemin XML-rakenne ja content:encoded-elementti tarkistettiin ennen toimitusta."},
+    {"check_id":"rss-item-no-link","status":"passed","details":"Itemissä ei ole link-elementtiä; lähdelinkit ovat content:encoded-sisällössä."},
+    {"check_id":"artifact-integrity","status":"passed","details":"Manifestin SHA-256- ja tavukokotarkistus suoritettiin finalisointityökalun --check-tilassa."},
+    {"check_id":"delivery-structure","status":"passed","details":"Toimituksen pakolliset kentät, tunnisteet, viittaukset ja periodirakenne tarkistettiin ohjelmallisesti."},
+    {"check_id":"full-json-schema-validation","status":"not_applicable","details":"Koko toimitusskeeman ulkoisten $ref-viittausten ratkaisemista ei voitu tehdä tässä ympäristössä; toimitus validoitiin rakenteellisesti eikä täydellistä JSON Schema -validointia väitetä."}
+  ],
+  "task_ref": {"tracking_id":"651a2371-13db-4e4b-a27f-5ad5224c0920","topic_id":"muumit","task_type":"news-report"},
+  "class_result": {
+    "result_status": "partial",
+    "period": {"from":"2026-12-04T23:54:00+02:00","to":"2026-12-05T12:00:00+02:00"},
+    "source_checks": [
+      {"check_attempt_id":"4353c20b-a0b0-47fb-90b0-32aa12bebee7","source_id":"moomin-official-jp","channel_id":"news","run_id":"20261205-084544-p0200-muumit-news-report","attempted_at":"2026-12-05T11:58:00+02:00","requested_url":"https://www.moomin.co.jp/news/events/6b0d4614efe69","open_result":"opened","readability":"readable"},
+      {"check_attempt_id":"2bddbd77-72af-4e3c-9f8b-f93dbbaa0768","source_id":"moomin-museum","channel_id":"news","run_id":"20261205-084544-p0200-muumit-news-report","attempted_at":"2026-12-05T11:58:00+02:00","requested_url":"https://www.muumimuseo.fi/","open_result":"opened","readability":"readable"}
+    ],
+    "observations": [{
+      "observation_id":"moomin-market-2027-japan-update",
+      "title":"Japanin Moomin Market 2027 -tapahtuman ohjelma tarkentui",
+      "summary":"Moomin Charactersin 5.12. julkaisema japaninkielinen tiedote täydentää 28.11. jo raportoitua Moomin Market 2027 -tapahtumaa: se vahvistaa Bon Bon A Swedish Candy -yhteistyön Japanin ensiesittelyn, Fazerin valmistamat kaksi makeistuotetta sekä Muumipeikon kolme tapaamistilaisuutta 11.12. Tapahtuma järjestetään Matsuya Ginzan 8. kerroksessa 11.–27.12.2026. Tämä on aiemman uutisen olennainen täydennys, ei uusi erillinen tapahtuma.",
+      "observed_at":"2026-12-05T12:00:00+02:00",
+      "category":"events",
+      "importance":"medium",
+      "sources":[
+        {"source_id":"moomin-official-jp","channel_id":"news","url":"https://www.moomin.co.jp/news/events/6b0d4614efe69","accessed_at":"2026-12-05T11:58:00+02:00"},
+        {"source_id":"moomin-official-jp","channel_id":"news","url":"https://www.moomin.co.jp/news/events/6b093a1d57805","accessed_at":"2026-12-05T11:58:00+02:00"}
+      ],
+      "published_at":"2026-12-05T00:00:00+02:00",
+      "language":"ja"
+    }]
+  }
+}
