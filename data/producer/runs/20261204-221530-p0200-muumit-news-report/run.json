@@ -18,16 +18,41 @@
     "scheduled_at": "2026-12-04T00:00:00+02:00",
     "observed_at": "2026-12-04T22:15:30+02:00"
   },
-  "task_lifecycle": "pending",
-  "receiver_status": "pending",
-  "producer_status": "not_started",
-  "deliveries": [],
+  "task_lifecycle": "completed",
+  "receiver_status": "accepted",
+  "producer_status": "success",
+  "deliveries": [
+    {
+      "delivery_id": "1e1233ef-e53d-4c68-80d9-5ae22893e4ec",
+      "path": "deliveries/20261204-221530-p0200-muumit-news-report/1e1233ef-e53d-4c68-80d9-5ae22893e4ec/delivery.json",
+      "revision": "ffb32850068875f863086405601a98c19449544c",
+      "received_at": "2026-12-05T06:35:20+00:00",
+      "status": "accepted",
+      "validation_status": "passed"
+    }
+  ],
   "validation": {
-    "status": "not_run",
-    "checks": [],
-    "errors": []
+    "status": "passed",
+    "checks": [
+      {
+        "check_id": "delivery-schema-and-task",
+        "status": "passed"
+      },
+      {
+        "check_id": "artifact-integrity-and-security",
+        "status": "passed"
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "notes": []
   },
-  "artifacts": [],
+  "artifacts": [
+    {
+      "delivery_id": "1e1233ef-e53d-4c68-80d9-5ae22893e4ec",
+      "artifact_id": "muumit-news-report"
+    }
+  ],
   "approval": [],
   "changes": [],
   "publications": [],
@@ -36,7 +61,10 @@
     "topic_id": "muumit",
     "task_type": "news-report"
   },
-  "last_event_sequence": 2,
+  "last_event_sequence": 6,
   "created_at": "2026-12-04T22:15:30+02:00",
-  "updated_at": "2026-12-04T22:15:30+02:00"
+  "updated_at": "2026-12-05T06:35:20+00:00",
+  "accepted_delivery_id": "1e1233ef-e53d-4c68-80d9-5ae22893e4ec",
+  "outcome": "success",
+  "completed_at": "2026-12-04T23:54:00+02:00"
 }
