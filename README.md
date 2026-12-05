@@ -24,6 +24,18 @@ Aihekohtainen määritys on `config/topics/muumit.json`, profiili `config/profil
 
 Lähdehaku saa käyttää myös lähderekisterin ulkopuolisia lähteitä kyseisessä ajossa. Pysyvät lähderekisterimuutokset eivät ole käytössä ennen erillisen hyväksyntäketjun valmistumista (#334).
 
+## Wakaliwood-seuranta
+
+Wakaliwood-seuranta on aktivoitu V2-mallissa samoilla perusasetuksilla kuin Muumi-seuranta:
+
+- maailmanlaajuinen seuranta, kaikki kielet ja alueet;
+- raportointijakson ensimmäinen alku 1.12.2026, ei ennalta määrättyä päättymispäivää;
+- raportointiväli yksi päivä;
+- raportit suomeksi;
+- RSS-julkaisukohde on määritetty.
+
+Aihekohtainen määritys on `config/topics/wakaliwood.json`, profiili `config/profiles/wakaliwood-global-news.json` ja tehtävätyyppi `news-report`. RSS-syöte julkaistaan osoitteeseen `https://mikknikk.github.io/aiheseuranta/feeds/wakaliwood/news-report.xml`. Seuranta kattaa Wakaliwoodin, Wakaligan elokuvayhteisön ja ugandalaisen toimintaelokuvakulttuurin. Lähdehaku saa käyttää myös lähderekisterin ulkopuolisia lähteitä kyseisessä ajossa; pysyvät lähderekisterimuutokset eivät ole käytössä ennen erillisen hyväksyntäketjun valmistumista (#334).
+
 ## Repositorion vastuuraja
 
 - **Tämä repositorio** sisältää vain instanssikohtaiset määritykset ja tiedot.
