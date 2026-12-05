@@ -80,7 +80,10 @@
       ],
       "status": "pending",
       "published_path": "feeds/muumit/news-report.xml",
-      "verification_status": "not_run"
+      "verification_status": "not_run",
+      "revision": "9b10fdd6057892cef628a8a7f03140e1cd15e9ee",
+      "published_at": "2026-12-05T12:01:47+00:00",
+      "published_url": "https://mikknikk.github.io/aiheseuranta/feeds/muumit/news-report.xml"
     }
   ],
   "task_ref": {
@@ -88,9 +91,9 @@
     "topic_id": "muumit",
     "task_type": "news-report"
   },
-  "last_event_sequence": 10,
+  "last_event_sequence": 11,
   "created_at": "2026-12-05T08:45:44+02:00",
-  "updated_at": "2026-12-05T12:01:41+00:00",
+  "updated_at": "2026-12-05T12:01:47+00:00",
   "accepted_delivery_id": "df64c6b3-b474-4058-9684-1df79909ed5e",
   "outcome": "partial",
   "completed_at": "2026-12-05T12:00:00+02:00"
