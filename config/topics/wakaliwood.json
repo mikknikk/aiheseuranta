@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.0.0",
+  "topic_id": "wakaliwood",
+  "tracking_id": "3c15cc61-7ba3-42f0-a332-1712f93aad8f",
+  "task_type": "news-report",
+  "enabled": true,
+  "profiles": [
+    "wakaliwood-global-news"
+  ],
+  "interval": {
+    "value": 1,
+    "unit": "day"
+  },
+  "settings": {
+    "search_terms": [
+      "Wakaliwood",
+      "Wakaliwood action cinema",
+      "Wakaliwood films",
+      "Wakaliga",
+      "Wakaliga Uganda",
+      "Ramon Film Productions",
+      "Nabwana I.G.G.",
+      "Isaac Nabwana",
+      "Ugandan action cinema",
+      "Ugandan action films",
+      "Who Killed Captain Alex",
+      "Bad Black",
+      "Crazy World",
+      "Once Upon a Time in Uganda",
+      "Wakaliwood actors",
+      "Wakaliwood movie production",
+      "Wakaliwood film festival",
+      "Wakaliwood screening",
+      "Wakaliwood distribution",
+      "Wakaliwood international release"
+    ],
+    "date_scope": "Tarkastele normaalisti edellisen hyväksytyn raportin päättymisen jälkeistä uutta uutisointia. Sisällytä myös vanhempi tapahtuma, jos sitä ei ole aiemmin raportoitu tai siihen liittyy olennainen uusi tieto tai korjaus. Erota tapahtuman ajankohta uuden tiedon julkaisu- tai havaintoajasta.",
+    "source_discovery": {
+      "mode": "use_unregistered"
+    },
+    "source_registry_addition": {
+      "mode": "disabled"
+    }
+  },
+  "source_registry": {
+    "repository": "instance",
+    "path": "data/sources/registry.json"
+  },
+  "source_selection": {
+    "mode": "inherit",
+    "entries": []
+  },
+  "instruction": "docs/topics/wakaliwood.md",
+  "initial_due_at": "2026-12-01T00:00:00+02:00",
+  "publication_targets": [
+    {
+      "id": "wakaliwood-rss",
+      "format": "rss",
+      "enabled": true,
+      "settings": {
+        "topic_id": "wakaliwood",
+        "task_type_id": "news-report",
+        "title": "Wakaliwood – uutiset",
+        "description": "Wakaliwoodiin ja ugandalaiseen toimintaelokuvakulttuuriin liittyvät uutiset maailmanlaajuisesti. Koosteet suomeksi.",
+        "language": "fi"
+      }
+    }
+  ]
+}
